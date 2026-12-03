@@ -1,0 +1,50 @@
+/* Composição editorial exclusiva da página O Projeto. */
+.project-page .page-intro{padding:44px 0 50px;border-bottom:0}
+.project-page .page-intro .back-link{margin-bottom:26px}
+.project-page #projeto{background:transparent;color:#253f50;border:0;padding:76px 0 64px}
+.project-page #projeto .editorial{max-width:1080px;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.project-page #projeto .editorial-heading h2{color:#153552;text-align:left;line-height:1.12}
+.project-page #projeto .eyebrow{color:#97703f;text-align:left}
+.project-page #projeto .editorial-body{max-width:560px}
+.project-page #projeto .pilot{background:linear-gradient(120deg,#102d48,#173d58);color:#e1e9ef;border-left:2px solid #b58a55;padding:22px 26px;margin-top:30px;line-height:1.8}
+@media(max-width:900px){.project-page #projeto .editorial{grid-template-columns:1fr;gap:28px}.project-page #projeto .editorial-body{max-width:none}}
+@media(max-width:650px){.project-page .page-intro{padding:30px 0 38px}.project-page .page-intro .back-link{margin-bottom:22px}.project-page #projeto{padding:48px 0}.project-page #projeto .editorial{gap:24px}.project-page #projeto .pilot{padding:20px;margin-top:24px}}
+
+.project-page .related .route-grid{max-width:1220px;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:stretch}
+@media(max-width:650px){.project-page .related .route-grid{grid-template-columns:1fr;gap:25px}}
+
+.project-page #projeto .pilot{transform:none}
+
+.project-page .page-intro .lead{text-align:left}
+@media(max-width:650px){.project-page #projeto .editorial-heading h2{font-size:40px}}
+
+.project-page .page-intro .eyebrow{text-align:center}
+@media(max-width:900px){.project-page .related .route-grid{grid-template-columns:1fr}}
+
+/* Apresentação, percurso e aprofundamentos: refinamento pontual. */
+.project-page .page-intro .lead{text-align:center;max-width:680px;margin-left:auto;margin-right:auto}
+.project-page #projeto::after{content:"";position:absolute;top:0;left:50%;width:64px;height:1px;transform:translateX(-50%);background:#b58a5540;pointer-events:none}
+.project-page #projeto .editorial{gap:64px;align-items:start}
+.project-page #projeto .editorial-heading h2{margin-bottom:0}
+.project-page #projeto .editorial-body{text-align:left;max-width:560px}
+.project-page #projeto .pilot{background:#e4edf1;color:#253f50;border-left:2px solid #b58a554d;border-radius:10px;padding:22px 26px;margin-top:26px;font-size:14px;line-height:1.8}
+@media(max-width:900px){.project-page #projeto .editorial{grid-template-columns:1fr;gap:22px}.project-page #projeto .editorial-body{max-width:none}}
+@media(max-width:650px){.project-page .page-intro{padding:28px 0 30px}.project-page .page-intro h1{font-size:2.4rem;line-height:1.16;margin-bottom:22px}.project-page .page-intro .eyebrow{margin-bottom:20px}.project-page .page-intro .lead{max-width:32ch;text-align:center}.project-page #projeto{padding:38px 0 42px}.project-page #projeto .editorial{gap:20px}.project-page #projeto .editorial-heading h2{font-size:36px;line-height:1.16}.project-page #projeto .pilot{padding:20px;margin-top:22px}.project-page .related .route-grid{gap:25px}}
+
+/* Fotografia do percurso integrada à composição existente. */
+.project-page #projeto .editorial{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:24px 54px;max-width:1220px}
+.project-page #projeto .editorial-heading{grid-column:1/-1}
+.project-page #projeto .editorial-body{grid-column:1;grid-row:2;max-width:610px}
+.project-percurso-photo{grid-column:2;grid-row:2;margin:0;align-self:center;min-width:0}
+.project-percurso-photo img{display:block;width:100%;height:auto;object-fit:contain;border:0;border-radius:0;box-shadow:none}
+@media(max-width:900px){.project-page #projeto .editorial{grid-template-columns:1fr;gap:24px}.project-page #projeto .editorial-body{grid-column:1;grid-row:2;max-width:none}.project-percurso-photo{grid-column:1;grid-row:3;width:100%;max-width:680px}}
+
+/* Passagem editorial curva no lugar do traço reto existente. */
+.project-page #projeto::after{top:18px;width:128px;height:20px;border-top:1px solid #97703f38;border-radius:54% 78% 0 0;background:none;transform:translateX(-50%) rotate(-4deg)}
+@media(max-width:650px){.project-page #projeto::after{top:11px;width:92px;height:15px}}
+
+.project-page #projeto::after{width:170px;height:24px;border-top-width:1.5px;border-color:#97703f70}
+@media(max-width:650px){.project-page #projeto::after{width:126px;height:18px}}
+
+.project-page #projeto::after{content:none;display:none}
+

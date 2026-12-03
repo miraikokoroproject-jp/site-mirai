@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "partners": [
+    {
+      "id": "alquimia-das-virtudes",
+      "name": "Alquimia das Virtudes",
+      "logo": "images/alquimia-das-virtudes-oficial.png",
+      "url": "https://alquimiadasvirtudes.com/",
+      "authorized": true,
+      "order": 0
+    },
+    {
+      "id": "daisuki-confeitaria",
+      "name": "Daisuki Confeitaria",
+      "logo": "images/daisuki-confeitaria-oficial.jpeg",
+      "url": "https://www.instagram.com/daisuki_confeitariajp/",
+      "authorized": true,
+      "order": 1
+    },
+    {
+      "id": "aimei-garage",
+      "name": "AIMEI Garage",
+      "logo": "images/aimei-oficial.jpg",
+      "authorized": true,
+      "order": 2,
+      "url": "https://www.instagram.com/aimei_garage/"
+    }
+  ]
+}

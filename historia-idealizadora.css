@@ -1,0 +1,7 @@
+.history-founder .editorial{align-items:center}.history-founder .editorial-heading{align-self:center;margin-top:24px}.history-founder .editorial-heading h2{margin-bottom:0}.history-founder .editorial-body{align-self:center}@media(max-width:900px){.history-founder .editorial-heading{margin-top:0}.history-founder .editorial{gap:24px}}
+
+/* Apresentação textual: sem coluna vazia após retirar a foto circular. */
+.history-founder .editorial-heading{display:block;margin-top:0}
+.history-founder .editorial-heading .eyebrow{margin:0 0 8px;text-align:left}
+.history-founder .editorial-heading h2{margin:0;text-align:left}
+@media(max-width:650px){.history-founder .editorial-heading h2{font-size:32px}.history-founder .editorial-heading .eyebrow{font-size:12px}}
