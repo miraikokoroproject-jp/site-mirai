@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transforme a Forma</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/logo.png">
+<meta name="description" content="Atividade de desenho para crianças: uma história em quadrinhos de seis quadros, desenhada com o dedo ou o mouse sobre ilustrações. Cada quadro traz uma forma (círculo, linha, pontos, arco) para transformar no desenho. No final a criança vê a história completa em uma imagem. Parecido com um caderno de desenho digital ou livro de colorir interativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedor, calmo, para crianças de 6 a 10 anos e famílias
+   IDEA: um caderno de quadrinhos aberto sobre a mesa, uma página por vez
+   PICTURE: o quadro ilustrado grande, onde a criança desenha
+   COLOUR and TYPE: creme do material Mirai, azul-marinho, dourado; Lora + Nunito
+   LAYOUT: título pequeno, quadro grande, ferramentas grandes embaixo */
+:root{color-scheme:light dark;--bg:light-dark(#f7f1e6,#17222e);--card:light-dark(#fffdf8,#213040);--ink:light-dark(#1d3a57,#eef2f6);--soft:light-dark(#5b6b7c,#b8c4d0);--gold:#c08a2e;--line:light-dark(#e4dccd,#33475b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:960px;margin:0 auto;padding:clamp(14px,3vw,28px) max(4vw,12px) 40px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.top h1{font-size:clamp(26px,4vw,36px)}
+.top small{color:var(--soft);font-size:14px}
+.big{background:var(--gold);color:#fff;font-weight:800;padding:0 26px;font-size:18px}
+.ghost{background:var(--card);border:2px solid var(--line);padding:0 18px;font-weight:700}
+</style>
+<div class="wrap">
+<div class="top"><h1>Transforme a Forma</h1><small>Responsabilidade · Encontro II · Mirai Kokoro Project</small></div>
+
+<style>
+.start{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,40px);display:grid;gap:18px;max-width:640px}
+.start h2{font-size:clamp(24px,3.4vw,32px)}
+.start p{margin:0;color:var(--soft)}
+.start input{font:inherit;font-size:20px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+</style>
+<section id="vStart" class="start">
+  <h2>Vamos criar uma história!</h2>
+  <p>São 6 quadros. Em cada quadro tem uma forma. Desenhe com o dedo ou com o mouse e transforme a forma em parte da sua história.</p>
+  <label for="nome"><b>Qual é o seu nome?</b></label>
+  <input id="nome" autocomplete="off" placeholder="Seu nome">
+  <div><button class="big" id="bStart">Começar</button></div>
+</section>
+
+<style>
+.steps{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.steps button{width:44px;min-height:44px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-weight:800}
+.steps button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.steps button.done{border-color:var(--gold)}
+.task{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.num{flex:none;width:40px;height:40px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:800}
+.task h2{font-size:clamp(22px,3vw,28px)}
+.task p{margin:2px 0 0;font-size:clamp(16px,2.2vw,19px)}
+.board{position:relative;width:100%;aspect-ratio:508/315;border-radius:18px;overflow:hidden;border:3px solid var(--line);background:#f6eedf;touch-action:none;box-shadow:0 10px 30px -18px rgba(20,40,60,.5)}
+.board canvas{position:absolute;inset:0;width:100%;height:100%}
+#cv{cursor:crosshair}
+</style>
+<section id="vDraw" class="hide">
+  <div class="steps" id="steps"></div>
+  <div class="task"><div class="num" id="num">1</div><div><h2 id="tt"></h2><p id="td"></p></div></div>
+  <div class="board" id="board"><canvas id="bg" width="1016" height="630"></canvas><canvas id="cv" width="1016" height="630"></canvas></div>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;padding:12px;background:var(--card);border:2px solid var(--line);border-radius:18px}
+.sw{width:44px;min-height:44px;border-radius:50%;border:3px solid transparent;box-shadow:inset 0 0 0 2px rgba(0,0,0,.12)}
+.sw.on{border-color:var(--ink);transform:scale(1.12)}
+.sep{width:2px;height:36px;background:var(--line)}
+.tb{background:var(--bg);padding:0 14px;font-weight:700;border:2px solid transparent;display:flex;align-items:center;gap:8px}
+.tb.on{border-color:var(--ink)}
+.dot{display:inline-block;border-radius:50%;background:currentColor}
+.fala{display:flex;gap:8px;flex:1 1 260px;align-items:center}
+.fala input{flex:1;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.fala span{font-size:14px;color:var(--soft)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+</style>
+  <div class="tools" id="tools">
+    <div id="cols" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    <div class="sep"></div>
+    <button class="tb on" data-s="5" aria-label="Lápis fino"><span class="dot" style="width:8px;height:8px"></span>Fino</button>
+    <button class="tb" data-s="12" aria-label="Lápis grosso"><span class="dot" style="width:16px;height:16px"></span>Grosso</button>
+    <button class="tb" id="tEr">Borracha</button>
+    <button class="tb" id="tTx">Balão de fala</button>
+    <div class="sep"></div>
+    <button class="tb" id="tUn">Desfazer</button>
+    <button class="tb" id="tCl">Apagar tudo</button>
+    <div class="fala hide" id="fala"><input id="ftx" maxlength="40" placeholder="O que o personagem fala?"><span>Depois toque no desenho</span></div>
+  </div>
+  <div class="nav"><button class="ghost" id="bPrev">Voltar</button><button class="big" id="bNext">Próximo</button></div>
+</section>
+
+<style>
+.pause{background:var(--ink);color:var(--bg);border-radius:24px;padding:clamp(32px,7vw,80px) clamp(20px,5vw,60px);text-align:center;display:grid;gap:26px;justify-items:center}
+.pause h2{font-size:clamp(30px,5.5vw,52px);color:var(--bg)}
+.pause p{margin:0;opacity:.85;max-width:34em}
+.breath{width:90px;height:90px;border-radius:50%;background:var(--gold);animation:br 8s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.7);opacity:.7}50%{transform:scale(1);opacity:1}}
+</style>
+<section id="vPause" class="pause hide">
+  <div class="breath" aria-hidden="true"></div>
+  <p>Seu personagem esqueceu a coisa. Antes do último quadro, pare e pense:</p>
+  <h2>O que eu posso fazer a partir daqui?</h2>
+  <button class="big" id="bGo6">Agora vou desenhar</button>
+</section>
+
+<style>
+.end{display:grid;gap:16px}
+.end h2{font-size:clamp(26px,4vw,36px)}
+.end img{width:100%;border-radius:18px;border:3px solid var(--line);display:block}
+.end p{margin:0;color:var(--soft)}
+.end .nav{margin-top:0}
+.friend{background:var(--card);border:2px dashed var(--gold);border-radius:18px;padding:16px 18px;display:grid;gap:12px;justify-items:start}
+.friend span{color:var(--soft)}
+</style>
+<section id="vEnd" class="end hide">
+  <h2>Sua história está pronta!</h2>
+  <img id="final" alt="A história em seis quadros">
+  <div class="friend"><div><b>Um amigo deu outra ideia para o último quadro?</b><br><span>Se quiser, desenhe a ideia dele também. Ela aparece junto na sua história.</span></div><button class="big" id="bFr">Desenhar a ideia do meu amigo</button></div>
+  <p>Quer guardar? No tablet ou celular: segure o dedo em cima da imagem e toque em salvar. No computador: clique com o botão direito e escolha salvar imagem.</p>
+  <div class="nav"><button class="ghost" id="bBack">Voltar para os desenhos</button><button class="ghost" id="bNew">Fazer outra história</button></div>
+</section>
+</div>
+
+<script>
+{
+const Q=[
+ {t:'O combinado',d:'Seu personagem combinou de levar uma coisa. Transforme a bolinha nessa coisa.',c:'#bc8a2e'},
+ {t:'O caminho',d:'Agora ele vai para o encontro. Transforme a linha no caminho.',c:'#4a86b0'},
+ {t:'O encontro',d:'Onde o grupo vai se encontrar? Transforme a forma nesse lugar.',c:'#b5665a'},
+ {t:'O plano',d:'O que o grupo vai fazer junto? Transforme os três pontinhos em coisas dessa atividade.',c:'#7279a8'},
+ {t:'O imprevisto',d:'Ih! Seu personagem esqueceu a coisa que combinou de levar. Transforme a forma e mostre o que aconteceu.',c:'#b07150'},
+ {t:'O próximo passo',d:'E agora, o que ele faz? Transforme o arco e mostre. O que muda para o grupo?',c:'#3f7a9a'},
+ {t:'A ideia do meu amigo',d:'Seu amigo pensou em outra coisa que o personagem pode fazer. Desenhe a ideia dele aqui.',c:'#8a6bb0'}];
+const COLS=['#1d3a57','#d9473b','#f08a24','#f2c230','#3fa34d','#2f7fd1','#8a56c2','#e87aa8','#8b5a2b','#ffffff'];
+const W=1016,H=630,KEY='mirai-transforme-forma-v1';
+const $=id=>document.getElementById(id);
+const bg=$('bg'),cv=$('cv'),bx=bg.getContext('2d'),cx=cv.getContext('2d');
+const imgs=Q.map((q,i)=>{const m=new Image();m.src='q'+(Math.min(i,5)+1)+'.jpg';return m});
+let st={nome:'',cur:0,draw:[null,null,null,null,null,null]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.draw)st=s}catch(e){}
+while(st.draw.length<7)st.draw.push(null);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let color=COLS[0],size=5,mode='pen',hist=[];
+
+function shape(c,i){
+  const q=Q[i].c;c.save();c.fillStyle=q;c.strokeStyle=q;c.lineCap='round';c.lineJoin='round';c.lineWidth=11;
+  if(i==0){c.beginPath();c.arc(W*.5,H*.62,W*.058,0,7);c.fill()}
+  if(i==1){c.beginPath();c.moveTo(W*.35,H*.64);c.bezierCurveTo(W*.43,H*.71,W*.5,H*.55,W*.65,H*.6);c.stroke()}
+  if(i==2){c.beginPath();c.moveTo(W*.41,H*.71);c.lineTo(W*.5,H*.55);c.lineTo(W*.59,H*.71);c.stroke()}
+  if(i==3){[.43,.5,.57].forEach(x=>{c.beginPath();c.arc(W*x,H*.63,W*.021,0,7);c.fill()})}
+  if(i==4){const p=[[.4,.6],[.45,.55],[.5,.58],[.56,.54],[.6,.61],[.57,.68],[.6,.73],[.52,.71],[.46,.75],[.42,.69]];c.beginPath();p.forEach(([x,y],k)=>k?c.lineTo(W*x,H*y):c.moveTo(W*x,H*y));c.closePath();c.fill()}
+  if(i>=5){c.beginPath();c.ellipse(W*.5,H*.7,W*.11,H*.13,0,Math.PI,0);c.stroke()}
+  c.restore()}
+function paintBg(i,c){const m=imgs[i];const go=()=>{c.drawImage(m,0,0,W,H);shape(c,i)};m.complete&&m.naturalWidth?go():m.onload=go}
+
+function show(v){['vStart','vDraw','vPause','vEnd'].forEach(x=>$(x).classList.toggle('hide',x!=v));scrollTo({top:0})}
+function steps(){$('steps').innerHTML=Q.slice(0,6).map((q,i)=>`<button class="${i==st.cur?'on':''} ${st.draw[i]?'done':''}" data-i="${i}" aria-label="Quadro ${i+1}">${i+1}</button>`).join('')}
+function keep(){st.draw[st.cur]=cv.toDataURL('image/png');save()}
+function open(i){
+  st.cur=i;save();hist=[];const q=Q[i];
+  $('num').textContent=i+1;$('num').style.background=q.c;$('tt').textContent=q.t;$('td').textContent=q.d;
+  cx.clearRect(0,0,W,H);bx.clearRect(0,0,W,H);paintBg(i,bx);
+  if(st.draw[i]){const m=new Image();m.onload=()=>cx.drawImage(m,0,0);m.src=st.draw[i]}
+  $('bPrev').style.visibility=i?'visible':'hidden';$('bNext').textContent=i>=5?'Ver minha história':'Próximo';
+  $('steps').classList.toggle('hide',i==6);
+  steps();show('vDraw')}
+
+$('cols').innerHTML=COLS.map((c,i)=>`<button class="sw ${i?'':'on'}" style="background:${c}" data-c="${c}" aria-label="Cor ${i+1}"></button>`).join('');
+const setMode=m=>{mode=m;$('tEr').classList.toggle('on',m=='er');$('tTx').classList.toggle('on',m=='tx');$('fala').classList.toggle('hide',m!='tx');if(m=='tx')$('ftx').focus()};
+$('cols').onclick=e=>{const b=e.target.closest('.sw');if(!b)return;color=b.dataset.c;document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x==b));if(mode=='er')setMode('pen')};
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{size=+b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x==b));if(mode=='er')setMode('pen')});
+$('tEr').onclick=()=>setMode(mode=='er'?'pen':'er');
+$('tTx').onclick=()=>setMode(mode=='tx'?'pen':'tx');
+const snap=()=>{hist.push(cx.getImageData(0,0,W,H));if(hist.length>25)hist.shift()};
+$('tUn').onclick=()=>{if(hist.length){cx.putImageData(hist.pop(),0,0);keep();steps()}};
+$('tCl').onclick=()=>{snap();cx.clearRect(0,0,W,H);keep();steps()};
+
+const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+let down=false,last=null;
+function bubble(x,y,t){
+  cx.save();cx.font='700 30px Nunito, sans-serif';const w=cx.measureText(t).width+36,h=54;
+  x=Math.min(Math.max(x-w/2,6),W-w-6);y=Math.min(Math.max(y-h-22,6),H-h-30);
+  cx.fillStyle='#fff';cx.strokeStyle='#1d3a57';cx.lineWidth=3;cx.beginPath();cx.roundRect(x,y,w,h,22);cx.fill();cx.stroke();
+  cx.beginPath();cx.moveTo(x+w/2-10,y+h-1);cx.lineTo(x+w/2,y+h+18);cx.lineTo(x+w/2+10,y+h-1);cx.fill();cx.stroke();
+  cx.fillRect(x+w/2-11,y+h-4,22,4);
+  cx.fillStyle='#1d3a57';cx.textBaseline='middle';cx.fillText(t,x+18,y+h/2+1);cx.restore()}
+cv.addEventListener('pointerdown',e=>{
+  e.preventDefault();const p=pt(e);
+  if(mode=='tx'){const t=$('ftx').value.trim();if(!t){$('ftx').focus();return}snap();bubble(p[0],p[1],t);$('ftx').value='';setMode('pen');keep();steps();return}
+  snap();down=true;last=p;cv.setPointerCapture(e.pointerId);
+  cx.globalCompositeOperation=mode=='er'?'destination-out':'source-over';
+  cx.fillStyle=color;cx.beginPath();cx.arc(p[0],p[1],(mode=='er'?size*3:size)/1,0,7);cx.fill()});
+cv.addEventListener('pointermove',e=>{
+  if(!down)return;const p=pt(e);
+  cx.strokeStyle=color;cx.lineWidth=(mode=='er'?size*6:size*2);cx.lineCap='round';cx.lineJoin='round';
+  cx.beginPath();cx.moveTo(last[0],last[1]);cx.lineTo(p[0],p[1]);cx.stroke();last=p});
+const up=()=>{if(!down)return;down=false;cx.globalCompositeOperation='source-over';keep();steps()};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+
+$('steps').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)};
+$('bPrev').onclick=()=>open(st.cur-1);
+$('bNext').onclick=()=>{if(st.cur==4)show('vPause');else if(st.cur>=5)finish();else open(st.cur+1)};
+$('bGo6').onclick=()=>open(5);
+$('bStart').onclick=()=>{st.nome=$('nome').value.trim();save();open(st.cur||0)};
+$('bBack').onclick=()=>open(5);
+$('bFr').onclick=()=>open(6);
+$('bNew').onclick=()=>{st={nome:st.nome,cur:0,draw:[null,null,null,null,null,null,null]};save();open(0)};
+
+function load(src){return new Promise(r=>{if(!src)return r(null);const m=new Image();m.onload=()=>r(m);m.onerror=()=>r(null);m.src=src})}
+async function finish(){
+  const fw=508,fh=315,g=18,top=110,bot=70,c=document.createElement('canvas');
+  const L=[0,1,2,3,4,5].concat(st.draw[6]?[6]:[]),rows=Math.ceil(L.length/2);
+  c.width=fw*2+g*3;c.height=top+(fh+g+40)*rows+bot;const x=c.getContext('2d');
+  x.fillStyle='#f7f1e6';x.fillRect(0,0,c.width,c.height);
+  x.fillStyle='#1d3a57';x.font='600 44px Lora, Georgia, serif';x.fillText('Transforme a Forma',g,62);
+  x.font='700 24px Nunito, sans-serif';x.fillStyle='#5b6b7c';x.fillText(st.nome?'História de '+st.nome:'Minha história',g,96);
+  const ds=await Promise.all(st.draw.map(load));
+  L.forEach(i=>{const q=Q[i];
+    const px=g+(i%2)*(fw+g),py=top+Math.floor(i/2)*(fh+g+40);
+    x.fillStyle=q.c;x.beginPath();x.arc(px+16,py+16,15,0,7);x.fill();
+    x.fillStyle='#fff';x.font='800 18px Nunito, sans-serif';x.textAlign='center';x.fillText(i+1,px+16,py+22);x.textAlign='left';
+    x.fillStyle='#1d3a57';x.font='800 22px Nunito, sans-serif';x.fillText(q.t,px+40,py+24);
+    const t=document.createElement('canvas');t.width=W;t.height=H;const tc=t.getContext('2d');
+    tc.drawImage(imgs[i],0,0,W,H);shape(tc,i);if(ds[i])tc.drawImage(ds[i],0,0);
+    x.save();x.beginPath();x.roundRect(px,py+38,fw,fh,14);x.clip();x.drawImage(t,px,py+38,fw,fh);x.restore()});
+  x.fillStyle='#1d3a57';x.font='700 28px Nunito, sans-serif';x.fillText('O que eu posso fazer a partir daqui?',g,c.height-28);
+  $('final').src=c.toDataURL('image/jpeg',.9);show('vEnd')}
+
+$('nome').value=st.nome||'';
+}
+</script>
+</body>
+</html>
