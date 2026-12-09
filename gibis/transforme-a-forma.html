@@ -21,11 +21,30 @@
 .zin{max-width:1100px;margin:auto;background:#f3f6f7;border-radius:20px;padding:20px clamp(14px,3vw,28px)}
 .zhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.zhead h3{margin:0;font:600 20px Montserrat,Arial,sans-serif;color:#153552}
 .zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.zgrid figure{margin:0}.zgrid img{width:100%;border-radius:10px;display:block}.zgrid figcaption{font-size:13px;font-weight:600;margin-top:4px}
+.como{background:#fffdf8;border:1px solid #e3d3b8;border-radius:20px;padding:18px clamp(18px,3vw,32px);margin-bottom:22px}
+.como summary{cursor:pointer;font-weight:600;color:#153552;font-size:16px}.como ol{margin:12px 0 6px;padding-left:22px}.como li{margin:5px 0}.como h4{margin:14px 0 4px;font-size:14px;color:#153552}.como ul{margin:0;padding-left:20px;font-size:14px}
 .sora-cover{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:14px;margin:0 0 24px;border:1px solid #c8d6df}
 </style></head><body><header><a class="brand" href="../index.html"><img src="../logo.png" alt=""><span>MIRAI KOKORO<small>PROJECT</small></span></a><div class="links"><a class="back" href="/biblioteca/">Voltar à Biblioteca</a><button id="voltarPainel" class="sec" hidden style="margin:0;padding:10px 16px">Voltar ao painel</button><button id="sair" hidden>Sair</button></div></header>
 <main id="acesso"><div class="card"><span class="eyebrow">RESPONSABILIDADE · 6–10 ANOS · ENCONTRO II</span><h1>Transforme a Forma</h1><img class="sora-cover" style="aspect-ratio:508/315;object-fit:cover" src="transforme-a-forma/q1.jpg" width="508" height="315" alt="Menino em casa, perto da mochila, pensando no que combinou de levar."><p class="description">Jogo de desenho para fazer junto com as crianças durante o encontro: uma história em seis quadros sobre o que cabe a cada um e qual é o próximo passo.</p><p class="login-lead">Entre com o mesmo e-mail e senha que você usa na Biblioteca do Mirai.</p><form id="login"><label for="email">E-mail<input id="email" type="email" autocomplete="username" required></label><label for="senha">Senha<input id="senha" type="password" autocomplete="current-password" required></label><button id="entrar" type="submit" disabled>Preparando acesso…</button></form><p class="note">Acesso destinado a administradores e facilitadores com cadastro ativo. Se precisar de liberação, entre em contato com a administração do Mirai.</p><p id="status" class="status" role="status" aria-live="polite"></p><noscript>Ative o JavaScript para abrir o jogo.</noscript></div><p class="page-note">BIBLIOTECA DO FACILITADOR · MIRAI KOKORO PROJECT</p></main>
 <section id="painel" hidden><div class="pwrap">
  <div class="ptop"><div><span class="eyebrow">RESPONSABILIDADE · 6–10 ANOS · ENCONTRO II</span><h2>Transforme a Forma</h2></div><button id="testar" class="sec">Abrir o jogo para testar</button></div>
+<details class="como" open><summary>Como usar no encontro online (Google Meet ou Zoom)</summary>
+ <ol>
+  <li>Toque em <b>"Criar link para a turma"</b>.</li>
+  <li>Toque em <b>"Copiar link"</b> e cole o link no chat da chamada.</li>
+  <li>Cada criança abre o link no próprio tablet, celular ou computador. Ela não precisa de senha.</li>
+  <li>Conduza a história quadro a quadro, lendo cada instrução com a turma. Antes do quadro 6, faça uma pausa com a pergunta: <b>"O que eu posso fazer a partir daqui?"</b></li>
+  <li>Acompanhe os desenhos em <b>"Desenhos da turma"</b>. Toque num desenho para ver todos os quadros daquela criança.</li>
+  <li>Se quiser, compartilhe esta tela na chamada, para a turma ver os desenhos de todos.</li>
+  <li>No fim, toque em <b>"Encerrar a turma agora"</b>. Se esquecer, o link para de funcionar sozinho depois de 3 horas.</li>
+ </ol>
+ <h4>Dicas</h4>
+ <ul>
+  <li>Para conhecer o jogo antes do encontro, use "Abrir o jogo para testar".</li>
+  <li>A parte "A ideia do meu amigo" é opcional: aparece no fim, para quem quiser desenhar a ideia de um colega.</li>
+  <li>No encontro presencial, use a versão para imprimir, que está na Biblioteca.</li>
+ </ul>
+</details>
  <div id="semSala" class="box"><h3>Jogar com a turma online</h3><p>Crie um link para as crianças. Cada criança abre o link no próprio tablet ou computador, sem senha. Você vê os desenhos aqui, enquanto elas desenham.</p><button id="criar">Criar link para a turma</button></div>
  <div id="comSala" class="box" hidden><h3>Link da turma</h3><p class="small">Cole este link no chat da chamada. Ele funciona até <b id="ate"></b>. Depois disso, para de abrir.</p><div class="linkrow"><input id="link" readonly aria-label="Link da turma"><button id="copiar">Copiar link</button></div><button id="encerrar" class="sec">Encerrar a turma agora</button></div>
  <div id="galeriaBox" hidden><h3>Desenhos da turma <span id="cont"></span></h3><p id="vazio" class="small">Quando as crianças abrirem o link, os desenhos aparecem aqui. Toque num desenho para ver todos os quadros daquela criança.</p><div id="galeria" class="gal"></div></div>
