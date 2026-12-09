@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Transforme a Forma</title>
 <meta name="robots" content="noindex,nofollow">
-<script>if(window.self===window.top)location.replace('../transforme-a-forma.html')</script>
+<script>if(window.self===window.top&&!/^[a-f0-9]{32}$/.test(new URLSearchParams(location.search).get('sala')||''))location.replace('../transforme-a-forma.html')</script>
 <link rel="icon" href="/logo.png">
 <meta name="description" content="Atividade de desenho para crianças: uma história em quadrinhos de seis quadros, desenhada com o dedo ou o mouse sobre ilustrações. Cada quadro traz uma forma (círculo, linha, pontos, arco) para transformar no desenho. No final a criança vê a história completa em uma imagem. Parecido com um caderno de desenho digital ou livro de colorir interativo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,9 +36,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .top small{color:var(--soft);font-size:14px}
 .big{background:var(--gold);color:#fff;font-weight:800;padding:0 26px;font-size:18px}
 .ghost{background:var(--card);border:2px solid var(--line);padding:0 18px;font-weight:700}
+.turma{margin:0 0 14px;padding:8px 14px;border-radius:12px;background:var(--card);border:2px solid var(--line);font-size:15px;font-weight:700;display:inline-block}
 </style>
 <div class="wrap">
 <div class="top"><h1>Transforme a Forma</h1><small>Responsabilidade · Encontro II · Mirai Kokoro Project</small></div>
+<p id="turma" class="turma hide">Conectando com a turma…</p>
+<section id="vFim" class="start hide"><h2>Este link já terminou</h2><p>Peça um novo link para a sua facilitadora.</p></section>
 
 <style>
 .start{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,40px);display:grid;gap:18px;max-width:640px}
@@ -143,7 +146,8 @@ const Q=[
  {t:'O próximo passo',d:'E agora, o que ele faz? Transforme o arco e mostre. O que muda para o grupo?',c:'#3f7a9a'},
  {t:'A ideia do meu amigo',d:'Seu amigo pensou em outra coisa que o personagem pode fazer. Desenhe a ideia dele aqui.',c:'#8a6bb0'}];
 const COLS=['#1d3a57','#d9473b','#f08a24','#f2c230','#3fa34d','#2f7fd1','#8a56c2','#e87aa8','#8b5a2b','#ffffff'];
-const W=1016,H=630,KEY='mirai-transforme-forma-v1';
+const SALA=(new URLSearchParams(location.search).get('sala')||'').toLowerCase();
+const W=1016,H=630,KEY='mirai-transforme-forma-v1'+SALA;
 const $=id=>document.getElementById(id);
 const bg=$('bg'),cv=$('cv'),bx=bg.getContext('2d'),cx=cv.getContext('2d');
 const imgs=Q.map((q,i)=>{const m=new Image();m.src='q'+(Math.min(i,5)+1)+'.jpg';return m});
@@ -164,9 +168,9 @@ function shape(c,i){
   c.restore()}
 function paintBg(i,c){const m=imgs[i];const go=()=>{c.drawImage(m,0,0,W,H);shape(c,i)};m.complete&&m.naturalWidth?go():m.onload=go}
 
-function show(v){['vStart','vDraw','vPause','vEnd'].forEach(x=>$(x).classList.toggle('hide',x!=v));scrollTo({top:0})}
+function show(v){['vStart','vDraw','vPause','vEnd','vFim'].forEach(x=>$(x).classList.toggle('hide',x!=v));scrollTo({top:0})}
 function steps(){$('steps').innerHTML=Q.slice(0,6).map((q,i)=>`<button class="${i==st.cur?'on':''} ${st.draw[i]?'done':''}" data-i="${i}" aria-label="Quadro ${i+1}">${i+1}</button>`).join('')}
-function keep(){st.draw[st.cur]=cv.toDataURL('image/png');save()}
+function keep(){st.draw[st.cur]=cv.toDataURL('image/png');save();if(window.tfSync)window.tfSync()}
 function open(i){
   st.cur=i;save();hist=[];const q=Q[i];
   $('num').textContent=i+1;$('num').style.background=q.c;$('tt').textContent=q.t;$('td').textContent=q.d;
@@ -174,7 +178,7 @@ function open(i){
   if(st.draw[i]){const m=new Image();m.onload=()=>cx.drawImage(m,0,0);m.src=st.draw[i]}
   $('bPrev').style.visibility=i?'visible':'hidden';$('bNext').textContent=i>=5?'Ver minha história':'Próximo';
   $('steps').classList.toggle('hide',i==6);
-  steps();show('vDraw')}
+  steps();show('vDraw');if(window.tfSync)window.tfSync()}
 
 $('cols').innerHTML=COLS.map((c,i)=>`<button class="sw ${i?'':'on'}" style="background:${c}" data-c="${c}" aria-label="Cor ${i+1}"></button>`).join('');
 const setMode=m=>{mode=m;$('tEr').classList.toggle('on',m=='er');$('tTx').classList.toggle('on',m=='tx');$('fala').classList.toggle('hide',m!='tx');if(m=='tx')$('ftx').focus()};
@@ -212,7 +216,7 @@ $('steps').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i
 $('bPrev').onclick=()=>open(st.cur-1);
 $('bNext').onclick=()=>{if(st.cur==4)show('vPause');else if(st.cur>=5)finish();else open(st.cur+1)};
 $('bGo6').onclick=()=>open(5);
-$('bStart').onclick=()=>{st.nome=$('nome').value.trim();save();open(st.cur||0)};
+$('bStart').onclick=()=>{st.nome=$('nome').value.trim().slice(0,30);save();open(st.cur||0)};
 $('bBack').onclick=()=>open(5);
 $('bFr').onclick=()=>open(6);
 $('bNew').onclick=()=>{st={nome:st.nome,cur:0,draw:[null,null,null,null,null,null,null]};save();open(0)};
@@ -238,6 +242,41 @@ async function finish(){
   $('final').src=c.toDataURL('image/jpeg',.9);show('vEnd')}
 
 $('nome').value=st.nome||'';
+
+async function compose(i){
+  const t=document.createElement('canvas');t.width=508;t.height=315;const c=t.getContext('2d');
+  try{await imgs[i].decode()}catch(e){}
+  c.drawImage(imgs[i],0,0,508,315);c.save();c.scale(.5,.5);shape(c,i);c.restore();
+  const d=await load(st.draw[i]);if(d)c.drawImage(d,0,0,508,315);
+  return t.toDataURL('image/jpeg',.6)}
+async function salaInit(){
+  try{
+    const [{initializeApp},fs]=await Promise.all([
+      import('https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js')]);
+    const app=initializeApp({apiKey:'AIzaSyCuUQi_s4v0Iat3FkzEfY06lX1NIaDAJ3Y',authDomain:'mirai-kokoro.firebaseapp.com',projectId:'mirai-kokoro',storageBucket:'mirai-kokoro.firebasestorage.app',messagingSenderId:'601277675162',appId:'1:601277675162:web:b2ab41cbb4709b008a9123'},'mirai-sala');
+    const db=fs.getFirestore(app);
+    let ok=false;
+    try{const s=await fs.getDoc(fs.doc(db,'salasJogo',SALA));ok=s.exists()&&s.data().expiraEm.toMillis()>Date.now()}catch(e){ok=false}
+    if(!ok){$('turma').classList.add('hide');show('vFim');return}
+    let cid=null;try{cid=localStorage.getItem('tf-cid-'+SALA)}catch(e){}
+    if(!cid){cid=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('tf-cid-'+SALA,cid)}catch(e){}}
+    const ref=fs.doc(db,'salasJogo',SALA,'criancas',cid);
+    $('turma').classList.remove('hide');
+    let timer=null,busy=false,again=false;
+    const send=async()=>{
+      if(busy){again=true;return}busy=true;
+      try{
+        const quadros={};for(let i=0;i<7;i++)if(st.draw[i])quadros['q'+i]=await compose(i);
+        await fs.setDoc(ref,{nome:(st.nome||'').slice(0,30),atual:Math.min(Math.max(st.cur|0,0),6),quadros,atualizadoEm:fs.serverTimestamp()});
+        $('turma').textContent='Conectado com a turma: sua facilitadora vê o seu desenho';
+      }catch(e){$('turma').textContent='Sem conexão com a turma agora. Pode continuar desenhando.'}
+      busy=false;if(again){again=false;window.tfSync()}};
+    window.tfSync=()=>{clearTimeout(timer);timer=setTimeout(send,1200)};
+    window.tfSync();
+  }catch(e){$('turma').classList.remove('hide');$('turma').textContent='Sem conexão com a turma agora. Pode continuar desenhando.'}
+}
+if(/^[a-f0-9]{32}$/.test(SALA))salaInit();
 }
 </script>
 </body>
