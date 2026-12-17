@@ -373,19 +373,27 @@ function cartaoEncontro(e, comAdmin) {
   c.append(el("div", { className: "cab" }, el("div", { className: "numero", textContent: e.numero || "" }), el("div", {}, el("div", { className: "rotulo", textContent: "ENCONTRO " + (e.numero || "") }), el("h3", { textContent: e.titulo || "" }))));
   const corpo = el("div", { className: "corpo" });
   if (e.descricao) corpo.append(el("p", { className: "sub", textContent: e.descricao }));
-  if (e.videoLink && linkPlayer(e.videoLink)) {
-    const b = bloco("▶", "Assistir ao vídeo", "Toque no vídeo para começar");
-    b.append(el("div", { className: "video" }, el("iframe", { src: linkPlayer(e.videoLink), title: "Vídeo do encontro", allow: "autoplay; fullscreen", allowFullscreen: true })));
+  const emBreve = texto => el("div", { className: "acao" }, el("p", { className: "sub", style: "margin:0", textContent: texto }));
+  const botao = (link, texto) => el("div", { className: "acao" }, el("a", { className: "btn", href: link, target: "_blank", rel: "noopener", textContent: texto }));
+  {
+    const b = bloco("▶", "Assistir ao vídeo", e.videoLink ? "Toque no vídeo para começar" : "Em breve");
+    const yt = String(e.videoLink || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+    if (e.videoLink && linkPlayer(e.videoLink)) b.append(el("div", { className: "video" }, el("iframe", { src: linkPlayer(e.videoLink), title: "Vídeo do encontro", allow: "autoplay; fullscreen", allowFullscreen: true })));
+    else if (yt) b.append(el("div", { className: "video" }, el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + yt[1], title: "Vídeo do encontro", allow: "autoplay; fullscreen", allowFullscreen: true })));
+    else if (e.videoLink) b.append(botao(e.videoLink, "Assistir ao vídeo"));
+    else b.append(emBreve("O vídeo deste encontro vai aparecer aqui."));
     corpo.append(b);
   }
-  if (e.materialLink) {
-    const b = bloco("📖", "Material para ler", "Abre em uma nova aba");
-    b.append(el("div", { className: "acao" }, el("a", { className: "btn", href: linkVer(e.materialLink), target: "_blank", rel: "noopener", textContent: "Abrir material" })));
+  {
+    const b = bloco("📖", "Material para ler", e.materialLink ? "Abre em uma nova aba" : "Em breve");
+    b.append(e.materialLink ? botao(linkVer(e.materialLink), "Abrir material") : emBreve("O material deste encontro vai aparecer aqui."));
     corpo.append(b);
   }
-  if (e.audioLink && linkPlayer(e.audioLink)) {
-    const b = bloco("🎧", "Ouvir em podcast", "O mesmo conteúdo, em áudio");
-    b.append(el("div", { className: "audio" }, el("iframe", { src: linkPlayer(e.audioLink), title: "Áudio do encontro", allow: "autoplay" })));
+  {
+    const b = bloco("🎧", "Ouvir em podcast", e.audioLink ? "O mesmo conteúdo, em áudio" : "Em breve");
+    if (e.audioLink && linkPlayer(e.audioLink)) b.append(el("div", { className: "audio" }, el("iframe", { src: linkPlayer(e.audioLink), title: "Áudio do encontro", allow: "autoplay" })));
+    else if (e.audioLink) b.append(botao(e.audioLink, "Ouvir o podcast"));
+    else b.append(emBreve("O áudio deste encontro vai aparecer aqui."));
     corpo.append(b);
   }
   if (!comAdmin) {
