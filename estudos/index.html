@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Página de Estudos — Formação Mirai</title>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#153b67;--navy2:#294f73;--navy3:#0f2c4f;--azul-claro:#e8eff7;--gold:#9A642B;--gold2:#c49a5e;--olive:#66724D;--cream:#f7f5f0;--paper:#fff;--ink:#27323a;--muted:#46535c;--line:#D8D3C9;--erro:#9A4A3B;--ok:#3A6650}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;font-size:17px;line-height:1.6}
+.topo{background:linear-gradient(160deg,var(--navy3),var(--navy) 55%,var(--navy2));color:#fff;padding:26px 16px 70px;text-align:center;position:relative;overflow:hidden}
+.topo::after{content:"";position:absolute;inset:auto -10% -60px -10%;height:120px;background:var(--cream);border-radius:50% 50% 0 0}
+.topo .selo{width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-items:center;margin:0 auto 12px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.topo .selo img{width:74px;height:74px;object-fit:contain}
+.topo .kicker{font-family:Cinzel,serif;color:var(--gold2);letter-spacing:.16em;font-size:13px}
+.topo h1{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:42px;line-height:1.05;margin:6px 0 6px;color:#fff}
+.topo p{margin:0 auto;max-width:520px;color:#d9e3ef;font-size:16px}
+.wrap{max-width:860px;margin:-40px auto 0;padding:0 16px 60px;position:relative;z-index:1}
+h2{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--navy);font-size:31px;line-height:1.15;margin:0 0 10px}
+h3{font-family:"Cormorant Garamond",serif;font-size:27px;line-height:1.15;color:var(--navy);margin:4px 0 8px}
+p{margin:0 0 12px}
+.sub{color:var(--muted);font-weight:500}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px;margin:0 0 20px;box-shadow:0 15px 48px rgba(30,48,59,.08)}
+.secao{font-family:Cinzel,serif;color:var(--gold);letter-spacing:.14em;font-size:14px;margin:30px 4px 12px;display:flex;align-items:center;gap:12px}
+.secao::after{content:"";flex:1;height:1px;background:var(--line)}
+label{display:block;font-weight:600;font-size:16px;margin:14px 0 6px;color:var(--navy)}
+input,textarea{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1.5px solid #c4bdb0;border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid #c9d6e6;border-color:var(--navy)}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:16px;padding:13px 22px;border-radius:999px;border:0;background:var(--navy);color:#fff;cursor:pointer;text-decoration:none;min-height:50px}
+button:hover,.btn:hover{background:var(--navy2)}
+button.sec,.btn.sec{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+button.perigo{background:#fff;color:var(--erro);border:1.5px solid var(--erro)}
+button:disabled{opacity:.55;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.msg{display:none;margin-top:12px;font-weight:600}
+.hide{display:none!important}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 20px;margin-bottom:20px;box-shadow:0 8px 24px rgba(30,48,59,.06)}
+.barra span{font-weight:600;color:var(--navy)}
+.barra button{min-height:42px;padding:8px 18px}
+.boasvindas{background:var(--azul-claro);border:0}
+.boasvindas p{color:var(--navy3)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tabs button{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.tabs button[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.encontro{padding:0;overflow:hidden}
+.encontro .cab{display:flex;gap:16px;align-items:center;padding:22px 24px 6px}
+.encontro .numero{flex:none;width:64px;height:64px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:32px;font-weight:700;box-shadow:0 0 0 5px var(--azul-claro)}
+.encontro .rotulo{font-family:Cinzel,serif;color:var(--gold);font-size:13px;letter-spacing:.12em}
+.encontro .corpo{padding:6px 24px 24px}
+.bloco{border-radius:16px;margin-top:14px;overflow:hidden;border:1px solid var(--line)}
+.bloco .tit{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--azul-claro);color:var(--navy);font-weight:700}
+.bloco .tit .ic{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:16px}
+.bloco .tit small{display:block;font-weight:500;color:var(--muted);font-size:14px}
+.video{position:relative;aspect-ratio:16/9;background:#0f2c4f}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.audio iframe{display:block;width:100%;height:80px;border:0;background:#f7f5f0}
+.bloco .acao{padding:14px 16px}
+.vazio{color:var(--muted);font-weight:500;padding:8px 0}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:440px;overflow-y:auto;padding:14px;background:var(--azul-claro);border-radius:16px}
+.bolha{max-width:85%;padding:12px 15px;border-radius:18px;white-space:pre-wrap;word-wrap:break-word}
+.bolha small{display:block;font-size:13px;margin-top:4px;opacity:.8}
+.bolha.minha{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:6px}
+.bolha.dela{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+.lista-conv button{width:100%;justify-content:space-between;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;margin-bottom:8px;text-align:left}
+.ponto{background:var(--gold);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px}
+.item{border-top:1px solid var(--line);padding:14px 0}
+.item:first-child{border-top:0}
+.ajuda{font-size:15px;color:var(--muted);font-weight:500;margin-top:6px}
+.rodape{text-align:center;color:var(--muted);font-size:14px;margin-top:30px;font-family:Cinzel,serif;letter-spacing:.1em}
+#login{max-width:520px;margin:0 auto 20px}
+/* ===== versão lúdica: céu e mar ===== */
+.topo .arte{display:block;width:100%;max-width:560px;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.topo .arteWrap{position:relative;max-width:560px;margin:0 auto}
+.topo .arteWrap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,rgba(92,101,120,0),#5c6578)}
+.topo .titulo{padding:4px 16px 46px;background:linear-gradient(180deg,#5c6578,#46516b)}
+.topo{background:linear-gradient(180deg,#16314f 0%,#3c5274 55%,#5c6578 100%);padding:0;overflow:hidden}
+.topo::after{display:none}
+.topo .mar{display:block;width:calc(100% + 32px);margin-left:-16px!important;height:120px;object-fit:cover;margin-top:22px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%)}
+.topo .estrelas{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 18%,#fff8,transparent),radial-gradient(2px 2px at 82% 12%,#fff9,transparent),radial-gradient(1.5px 1.5px at 66% 30%,#fff7,transparent),radial-gradient(2px 2px at 30% 8%,#fff8,transparent),radial-gradient(1.5px 1.5px at 92% 38%,#fff6,transparent),radial-gradient(1.5px 1.5px at 6% 40%,#fff6,transparent)}
+.topo > *:not(.estrelas){position:relative}
+.topo .kicker{color:#f6d9a8}
+.topo p{color:#eef2fb}
+.wrap{margin-top:-18px}
+.onda{display:block;width:min(300px,70%);margin:26px auto 4px;opacity:.9}
+.boasvindas{display:grid;gap:16px;background:linear-gradient(135deg,#eaf1fa,#fdf3e8);border:0;overflow:hidden}
+.boasvindas img{width:100%;border-radius:16px;display:block}
+@media(min-width:700px){.boasvindas{grid-template-columns:1.1fr 1fr;align-items:center}}
+.trilha{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.trilha{flex-wrap:nowrap}.trilha span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;background:#fff;color:var(--navy);border:2px dashed #9fb3cc}
+.trilha span.feito{background:var(--navy);color:#fff;border:2px solid var(--navy)}
+.trilha i{flex:1 1 8px;max-width:16px;height:2px;background:#9fb3cc}
+.secao{font-size:15px}
+.secao .emo{font-size:22px}
+.encontro{border:0;box-shadow:0 18px 44px rgba(21,59,103,.13)}
+.encontro .cab{background:var(--cor-fundo,#eaf1fa);padding:20px 22px 18px;position:relative}
+.encontro .cab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;background:radial-gradient(circle at 10px -4px,transparent 12px,#fff 13px) repeat-x;background-size:20px 14px}
+.encontro .numero{background:var(--cor,#153b67);box-shadow:0 0 0 5px #fff;transform:rotate(-6deg)}
+.encontro .corpo{padding:18px 22px 24px}
+.bloco{border:0;background:#f8f6f1}
+.bloco .tit{background:transparent;font-size:17px}
+.bloco .tit .ic{width:42px;height:42px;font-size:20px;background:var(--cor,#153b67)}
+.bloco .video{margin:0 12px 12px;border-radius:12px;overflow:hidden}
+.bloco .audio{margin:0 12px 12px;border-radius:12px;overflow:hidden}
+.bloco .acao{padding:0 16px 16px}
+.bloco .acao .btn{background:var(--cor,#153b67)}
+.duvidas{background:linear-gradient(160deg,#fff,#f3f7fc)}
+.duvidas .chat{background:#fff;border:1.5px dashed #b9c8dc}
+.duvidas h2::before{content:"💬 "}
+.notas textarea{background:#fffdf6;border:1.5px solid #e2d6bd;background-image:repeating-linear-gradient(180deg,transparent 0 31px,#efe6d3 31px 32px);line-height:32px;padding:6px 14px;min-height:140px}
+.notas .salvo{font-size:14px;color:var(--olive);font-weight:600;margin-top:6px;min-height:20px}
+.caderno{background:linear-gradient(160deg,#fffdf6,#fbf3e3)}
+.caderno h2::before{content:"📝 "}
+.rodape img{display:block;width:180px;margin:0 auto 8px;opacity:.7}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="arteWrap"><img class="arte" src="formacao-topo.jpg" alt="Formação Mirai — Facilitadores, 1ª turma"></div>
+  <div class="titulo">
+    <h1>Página de Estudos</h1>
+    <p>Seu espaço para rever os encontros, assistir, ouvir e tirar dúvidas.</p>
+  </div>
+</header>
+<div class="wrap">
+
+  <!-- LOGIN -->
+  <section id="login" class="card hide">
+    <h2>Entrar</h2>
+    <p class="sub">Use o e-mail e a senha que você recebeu para a Formação.</p>
+    <label for="email">E-mail</label>
+    <input id="email" type="email" autocomplete="username">
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" autocomplete="current-password">
+    <div class="row">
+      <button id="entrar">Entrar</button>
+      <button id="esqueci" class="sec">Esqueci minha senha</button>
+    </div>
+    <p id="loginMsg" class="msg"></p>
+  </section>
+
+  <p id="carregando" class="vazio" style="text-align:center">Carregando…</p>
+
+  <!-- ÁREA LOGADA -->
+  <section id="area" class="hide">
+    <div class="barra">
+      <span id="quem"></span>
+      <button id="sair" class="sec">Sair</button>
+    </div>
+
+    <!-- VISÃO DO PARTICIPANTE -->
+    <div id="vParticipante" class="hide">
+      <div class="card boasvindas">
+        <div>
+          <h2>Que bom ter você aqui ✨</h2>
+          <p>Depois de cada encontro, aparecem aqui o vídeo, o material para ler e o áudio em podcast. Se surgir alguma dúvida, é só escrever lá embaixo.</p>
+          <p style="margin:14px 0 0;font-weight:700">Sua trilha</p>
+          <div class="trilha" id="trilha"></div>
+        </div>
+        <img src="formacao-criancas.jpg" alt="Ilustração de uma criança e uma adolescente respirando com as mãos no coração">
+      </div>
+      <img class="onda" src="formacao-onda.png" alt="">
+      <div class="secao"><span class="emo">🌊</span> ENCONTROS</div>
+      <div id="listaEncontros"></div>
+      <img class="onda" src="formacao-onda.png" alt="">
+      <div class="secao"><span class="emo">✏️</span> MINHAS ANOTAÇÕES</div>
+      <div class="card caderno notas">
+        <h2>Meu caderno</h2>
+        <p class="sub">Um espaço só seu, para guardar ideias e reflexões. Só você vê o que escreve aqui. Salva sozinho.</p>
+        <textarea data-nota="geral" placeholder="Escreva aqui…"></textarea>
+        <div class="salvo"></div>
+      </div>
+      <img class="onda" src="formacao-onda.png" alt="">
+      <div class="secao"><span class="emo">🌟</span> DÚVIDAS</div>
+      <div class="card duvidas">
+        <h2>Tire suas dúvidas</h2>
+        <p class="sub">Esta conversa é só entre você e a Thais.</p>
+        <div id="chatParticipante" class="chat"></div>
+        <label for="txtParticipante">Sua mensagem</label>
+        <textarea id="txtParticipante" placeholder="Escreva sua dúvida aqui"></textarea>
+        <div class="row"><button id="enviarParticipante">Enviar</button></div>
+        <p id="msgParticipante" class="msg"></p>
+      </div>
+    </div>
+
+    <!-- VISÃO DA THAIS -->
+    <div id="vAdmin" class="hide">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-aba="abaEncontros" aria-selected="true">Encontros</button>
+        <button role="tab" data-aba="abaMensagens" aria-selected="false">Mensagens <span id="totalNaoLidas"></span></button>
+        <button role="tab" data-aba="abaPessoas" aria-selected="false">Participantes</button>
+      </div>
+
+      <div id="abaEncontros">
+        <div class="card">
+          <h2 id="tituloFormEncontro">Colocar material de um encontro</h2>
+          <input type="hidden" id="encId">
+          <label for="encNumero">Número do encontro</label>
+          <input id="encNumero" type="number" min="1" max="99" placeholder="Ex.: 1">
+          <label for="encTitulo">Título</label>
+          <input id="encTitulo" placeholder="Ex.: Encontro 1 — O que são virtudes">
+          <label for="encDesc">Texto curto (opcional)</label>
+          <textarea id="encDesc" placeholder="Um resumo do que foi visto no encontro"></textarea>
+          <label for="encVideo">Link do vídeo (Google Drive)</label>
+          <input id="encVideo" placeholder="Cole aqui o link do vídeo no Drive">
+          <label for="encMaterial">Link do material (Google Drive)</label>
+          <input id="encMaterial" placeholder="Cole aqui o link do PDF no Drive">
+          <label for="encAudio">Link do áudio em podcast (Google Drive)</label>
+          <input id="encAudio" placeholder="Cole aqui o link do áudio no Drive">
+          <p class="ajuda">Para subir o vídeo, o PDF ou o áudio: coloque o arquivo na pasta da Formação no Google Drive, copie o link e cole aqui. Pode deixar vazio o que ainda não tiver. No Drive, compartilhe a pasta da Formação só com o e-mail de cada participante. Assim o material não fica aberto para qualquer pessoa.</p>
+          <div class="row">
+            <button id="salvarEncontro">Salvar e publicar</button>
+            <button id="cancelarEncontro" class="sec hide">Cancelar edição</button>
+          </div>
+          <p id="msgEncontro" class="msg"></p>
+        </div>
+        <div class="secao">ENCONTROS PUBLICADOS</div>
+        <div id="adminEncontros"></div>
+      </div>
+
+      <div id="abaMensagens" class="hide">
+        <div class="card">
+          <h2>Conversas</h2>
+          <div id="listaConversas" class="lista-conv"></div>
+        </div>
+        <div id="cardConversa" class="card hide">
+          <h2 id="tituloConversa"></h2>
+          <div id="chatAdmin" class="chat"></div>
+          <label for="txtAdmin">Sua resposta</label>
+          <textarea id="txtAdmin"></textarea>
+          <div class="row"><button id="enviarAdmin">Enviar resposta</button></div>
+          <p id="msgAdmin" class="msg"></p>
+        </div>
+      </div>
+
+      <div id="abaPessoas" class="hide">
+        <div class="card">
+          <h2>Adicionar participante</h2>
+          <p class="sub">A pessoa recebe um e-mail para criar a própria senha. Ela entra só nesta página, não na Biblioteca.</p>
+          <label for="pNome">Nome</label>
+          <input id="pNome">
+          <label for="pEmail">E-mail</label>
+          <input id="pEmail" type="email">
+          <div class="row"><button id="addPessoa">Adicionar</button></div>
+          <p id="msgPessoa" class="msg"></p>
+        </div>
+        <div class="card">
+          <h2>Participantes</h2>
+          <div id="listaPessoas"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <p class="rodape"><img src="formacao-onda.png" alt="">MIRAI KOKORO PROJECT</p>
+</div>
+
+<script type="module">
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, setDoc, addDoc, deleteDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCuUQi_s4v0Iat3FkzEfY06lX1NIaDAJ3Y",
+  authDomain: "mirai-kokoro.firebaseapp.com",
+  projectId: "mirai-kokoro",
+  storageBucket: "mirai-kokoro.firebasestorage.app",
+  messagingSenderId: "601277675162",
+  appId: "1:601277675162:web:b2ab41cbb4709b008a9123"
+};
+const UID_ADMIN = "4jnMbmwV2JbSmKkzcJLBum7ybyK2";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+auth.languageCode = "pt-BR";
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+const mostrar = (el, sim) => el.classList.toggle("hide", !sim);
+function aviso(el, texto, ok = false) {
+  el.textContent = texto;
+  el.style.color = ok ? "var(--ok)" : "var(--erro)";
+  el.style.display = texto ? "block" : "none";
+}
+function idDrive(link) {
+  const s = String(link || "");
+  const m = s.match(/\/d\/([\w-]{10,})/) || s.match(/[?&]id=([\w-]{10,})/);
+  return m ? m[1] : "";
+}
+const linkVer = l => idDrive(l) ? `https://drive.google.com/file/d/${idDrive(l)}/view` : l;
+const linkPlayer = l => idDrive(l) ? `https://drive.google.com/file/d/${idDrive(l)}/preview` : "";
+function dataHora(ts) {
+  const d = ts?.toDate?.();
+  return d ? d.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+}
+function el(tag, props = {}, ...filhos) {
+  const e = document.createElement(tag);
+  Object.assign(e, props);
+  filhos.forEach(f => e.append(f));
+  return e;
+}
+
+let paraParar = [];
+function pararOuvintes() { paraParar.forEach(f => f()); paraParar = []; }
+
+/* ---------- LOGIN ---------- */
+$("entrar").onclick = async () => {
+  const email = $("email").value.trim(), senha = $("senha").value;
+  if (!email || !senha) return aviso($("loginMsg"), "Digite seu e-mail e sua senha.");
+  $("entrar").disabled = true;
+  try { await signInWithEmailAndPassword(auth, email, senha); }
+  catch { aviso($("loginMsg"), "Não foi possível entrar. Confira o e-mail e a senha."); }
+  finally { $("entrar").disabled = false; }
+};
+$("senha").addEventListener("keydown", e => { if (e.key === "Enter") $("entrar").click(); });
+$("esqueci").onclick = async () => {
+  const email = $("email").value.trim();
+  if (!email) return aviso($("loginMsg"), "Digite seu e-mail acima e toque de novo em “Esqueci minha senha”.");
+  try { await sendPasswordResetEmail(auth, email); aviso($("loginMsg"), "Enviamos um e-mail para criar uma nova senha. Veja também o Spam.", true); }
+  catch { aviso($("loginMsg"), "Não foi possível enviar o e-mail agora."); }
+};
+$("sair").onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, async user => {
+  pararOuvintes();
+  mostrar($("carregando"), false);
+  if (!user) { mostrar($("area"), false); mostrar($("login"), true); return; }
+
+  if (user.uid === UID_ADMIN) {
+    $("quem").textContent = "Você está como: Thais (administração)";
+    mostrar($("login"), false); mostrar($("area"), true);
+    mostrar($("vParticipante"), false); mostrar($("vAdmin"), true);
+    iniciarAdmin();
+    return;
+  }
+
+  let dados = null;
+  try { const s = await getDoc(doc(db, "formacao", user.uid)); if (s.exists()) dados = s.data(); } catch {}
+  if (!dados || dados.ativo === false) {
+    await signOut(auth);
+    aviso($("loginMsg"), "Este acesso não está liberado para a Página de Estudos. Fale com a Thais.");
+    return;
+  }
+  $("quem").textContent = "Olá, " + (dados.nome || user.email);
+  mostrar($("login"), false); mostrar($("area"), true);
+  mostrar($("vAdmin"), false); mostrar($("vParticipante"), true);
+  iniciarParticipante(user, dados);
+});
+
+/* ---------- ENCONTROS (lista) ---------- */
+function bloco(icone, titulo, dica) {
+  const b = el("div", { className: "bloco" });
+  b.append(el("div", { className: "tit" }, el("span", { className: "ic", textContent: icone }), el("span", {}, titulo, el("small", { textContent: dica }))));
+  return b;
+}
+const CORES = [["#153b67","#e6eef8"],["#2f7f86","#e3f3f2"],["#c97a4e","#fbeee4"],["#66724D","#eef1e6"],["#6a5f9c","#efecf7"],["#9A642B","#f8efe2"]];
+function cartaoEncontro(e, comAdmin) {
+  const c = el("article", { className: "card encontro" });
+  const [cor, fundo] = CORES[((Number(e.numero) || 1) - 1) % CORES.length];
+  c.style.setProperty("--cor", cor); c.style.setProperty("--cor-fundo", fundo);
+  c.append(el("div", { className: "cab" }, el("div", { className: "numero", textContent: e.numero || "" }), el("div", {}, el("div", { className: "rotulo", textContent: "ENCONTRO " + (e.numero || "") }), el("h3", { textContent: e.titulo || "" }))));
+  const corpo = el("div", { className: "corpo" });
+  if (e.descricao) corpo.append(el("p", { className: "sub", textContent: e.descricao }));
+  if (e.videoLink && linkPlayer(e.videoLink)) {
+    const b = bloco("▶", "Assistir ao vídeo", "Toque no vídeo para começar");
+    b.append(el("div", { className: "video" }, el("iframe", { src: linkPlayer(e.videoLink), title: "Vídeo do encontro", allow: "autoplay; fullscreen", allowFullscreen: true })));
+    corpo.append(b);
+  }
+  if (e.materialLink) {
+    const b = bloco("📖", "Material para ler", "Abre em uma nova aba");
+    b.append(el("div", { className: "acao" }, el("a", { className: "btn", href: linkVer(e.materialLink), target: "_blank", rel: "noopener", textContent: "Abrir material" })));
+    corpo.append(b);
+  }
+  if (e.audioLink && linkPlayer(e.audioLink)) {
+    const b = bloco("🎧", "Ouvir em podcast", "O mesmo conteúdo, em áudio");
+    b.append(el("div", { className: "audio" }, el("iframe", { src: linkPlayer(e.audioLink), title: "Áudio do encontro", allow: "autoplay" })));
+    corpo.append(b);
+  }
+  if (!comAdmin) {
+    const b = bloco("✏️", "Minhas anotações", "Só você vê. Salva sozinho.");
+    const area = el("div", { className: "acao notas" });
+    area.append(el("textarea", { placeholder: "Anote aqui o que quiser lembrar deste encontro…" }), el("div", { className: "salvo" }));
+    area.firstChild.dataset.nota = e.id;
+    b.append(area); corpo.append(b);
+  }
+  if (comAdmin) {
+    const r = el("div", { className: "row" });
+    const ed = el("button", { className: "sec", textContent: "Editar" });
+    ed.onclick = () => editarEncontro(e);
+    const ap = el("button", { className: "perigo", textContent: "Apagar" });
+    ap.onclick = async () => {
+      if (!confirm("Apagar o " + (e.titulo || "encontro") + "? Os participantes deixam de ver.")) return;
+      await deleteDoc(doc(db, "formacaoEncontros", e.id));
+    };
+    r.append(ed, ap); corpo.append(r);
+  }
+  c.append(corpo);
+  return c;
+}
+function ouvirEncontros(destino, comAdmin) {
+  const q = query(collection(db, "formacaoEncontros"), orderBy("numero"));
+  paraParar.push(onSnapshot(q, snap => {
+    destino.replaceChildren();
+    if (snap.empty) destino.append(el("div", { className: "card" }, el("p", { className: "vazio", textContent: "Ainda não há materiais. Eles aparecem aqui depois de cada encontro." })));
+    const feitos = new Set();
+    snap.forEach(d => { const e = { id: d.id, ...d.data() }; feitos.add(Number(e.numero)); destino.append(cartaoEncontro(e, comAdmin)); });
+    if (!comAdmin) carregarNotas(destino);
+    const t = $("trilha");
+    if (t && !comAdmin) {
+      t.replaceChildren();
+      for (let i = 1; i <= 6; i++) {
+        if (i > 1) t.append(el("i"));
+        t.append(el("span", { className: feitos.has(i) ? "feito" : "", textContent: i, title: "Encontro " + i }));
+      }
+    }
+  }, () => destino.replaceChildren(el("p", { className: "vazio", textContent: "Não foi possível carregar os materiais agora." }))));
+}
+
+/* ---------- CHAT ---------- */
+function ouvirChat(uid, destino, souAdmin) {
+  const q = query(collection(db, "formacaoConversas", uid, "mensagens"), orderBy("em"));
+  return onSnapshot(q, snap => {
+    destino.replaceChildren();
+    if (snap.empty) destino.append(el("p", { className: "vazio", textContent: souAdmin ? "Nenhuma mensagem ainda." : "Nenhuma mensagem ainda. Escreva sua primeira dúvida abaixo." }));
+    snap.forEach(d => {
+      const m = d.data();
+      const minha = souAdmin ? m.de === "thais" : m.de === "participante";
+      const quem = m.de === "thais" ? "Thais" : (souAdmin ? "Participante" : "Você");
+      destino.append(el("div", { className: "bolha " + (minha ? "minha" : "dela") }, m.texto || "", el("small", { textContent: quem + " · " + dataHora(m.em) })));
+    });
+    destino.scrollTop = destino.scrollHeight;
+  });
+}
+async function enviar(uid, texto, de, extra) {
+  await addDoc(collection(db, "formacaoConversas", uid, "mensagens"), { texto, de, em: serverTimestamp() });
+  await setDoc(doc(db, "formacaoConversas", uid), { ultimaEm: serverTimestamp(), ultimaDe: de, ...extra }, { merge: true });
+}
+
+/* ---------- ANOTAÇÕES ---------- */
+let uidNotas = null;
+const timersNotas = {};
+async function carregarNotas(raiz) {
+  if (!uidNotas) return;
+  for (const t of raiz.querySelectorAll("textarea[data-nota]")) {
+    if (t.dataset.ligada) continue;
+    t.dataset.ligada = "1";
+    const aviso = t.nextElementSibling;
+    try {
+      const sn = await getDoc(doc(db, "formacaoAnotacoes", uidNotas, "notas", t.dataset.nota));
+      if (sn.exists() && !t.value) t.value = sn.data().texto || "";
+    } catch {}
+    t.addEventListener("input", () => {
+      aviso.textContent = "Salvando…";
+      clearTimeout(timersNotas[t.dataset.nota]);
+      timersNotas[t.dataset.nota] = setTimeout(async () => {
+        try {
+          await setDoc(doc(db, "formacaoAnotacoes", uidNotas, "notas", t.dataset.nota), { texto: t.value, em: serverTimestamp() });
+          aviso.textContent = "✓ Salvo";
+        } catch { aviso.textContent = "Não foi possível salvar agora."; }
+      }, 900);
+    });
+  }
+}
+
+/* ---------- PARTICIPANTE ---------- */
+function iniciarParticipante(user, dados) {
+  uidNotas = user.uid;
+  ouvirEncontros($("listaEncontros"), false);
+  carregarNotas($("vParticipante"));
+  paraParar.push(ouvirChat(user.uid, $("chatParticipante"), false));
+  setDoc(doc(db, "formacaoConversas", user.uid), { novaParaParticipante: false }, { merge: true }).catch(() => {});
+  $("enviarParticipante").onclick = async () => {
+    const t = $("txtParticipante").value.trim();
+    if (!t) return;
+    $("enviarParticipante").disabled = true;
+    try {
+      await enviar(user.uid, t, "participante", { nome: dados.nome || "", email: user.email, novaParaThais: true });
+      $("txtParticipante").value = ""; aviso($("msgParticipante"), "Mensagem enviada. A Thais responde por aqui.", true);
+    } catch { aviso($("msgParticipante"), "Não foi possível enviar agora. Tente de novo."); }
+    finally { $("enviarParticipante").disabled = false; }
+  };
+}
+
+/* ---------- ADMIN ---------- */
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => { x.setAttribute("aria-selected", x === b); mostrar($(x.dataset.aba), x === b); });
+});
+
+function limparFormEncontro() {
+  ["encId", "encNumero", "encTitulo", "encDesc", "encVideo", "encMaterial", "encAudio"].forEach(i => $(i).value = "");
+  $("tituloFormEncontro").textContent = "Colocar material de um encontro";
+  mostrar($("cancelarEncontro"), false);
+}
+function editarEncontro(e) {
+  $("encId").value = e.id; $("encNumero").value = e.numero || ""; $("encTitulo").value = e.titulo || "";
+  $("encDesc").value = e.descricao || ""; $("encVideo").value = e.videoLink || ""; $("encMaterial").value = e.materialLink || ""; $("encAudio").value = e.audioLink || "";
+  $("tituloFormEncontro").textContent = "Editar encontro";
+  mostrar($("cancelarEncontro"), true);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("cancelarEncontro").onclick = limparFormEncontro;
+$("salvarEncontro").onclick = async () => {
+  const numero = Number($("encNumero").value), titulo = $("encTitulo").value.trim();
+  if (!numero || !titulo) return aviso($("msgEncontro"), "Preencha o número e o título do encontro.");
+  const dados = { numero, titulo, descricao: $("encDesc").value.trim(), videoLink: $("encVideo").value.trim(), materialLink: $("encMaterial").value.trim(), audioLink: $("encAudio").value.trim(), atualizadoEm: serverTimestamp() };
+  $("salvarEncontro").disabled = true;
+  try {
+    const id = $("encId").value;
+    if (id) await setDoc(doc(db, "formacaoEncontros", id), dados, { merge: true });
+    else await addDoc(collection(db, "formacaoEncontros"), { ...dados, criadoEm: serverTimestamp() });
+    limparFormEncontro(); aviso($("msgEncontro"), "Pronto! O material já aparece para os participantes.", true);
+  } catch { aviso($("msgEncontro"), "Não foi possível salvar. Confira se as regras de acesso já foram atualizadas."); }
+  finally { $("salvarEncontro").disabled = false; }
+};
+
+let pararConversaAberta = null;
+function abrirConversa(uid, nome) {
+  if (pararConversaAberta) pararConversaAberta();
+  mostrar($("cardConversa"), true);
+  $("tituloConversa").textContent = "Conversa com " + nome;
+  pararConversaAberta = ouvirChat(uid, $("chatAdmin"), true);
+  paraParar.push(() => pararConversaAberta && pararConversaAberta());
+  setDoc(doc(db, "formacaoConversas", uid), { novaParaThais: false }, { merge: true }).catch(() => {});
+  $("enviarAdmin").onclick = async () => {
+    const t = $("txtAdmin").value.trim();
+    if (!t) return;
+    $("enviarAdmin").disabled = true;
+    try { await enviar(uid, t, "thais", { novaParaParticipante: true, novaParaThais: false }); $("txtAdmin").value = ""; aviso($("msgAdmin"), ""); }
+    catch { aviso($("msgAdmin"), "Não foi possível enviar agora."); }
+    finally { $("enviarAdmin").disabled = false; }
+  };
+  $("cardConversa").scrollIntoView({ behavior: "smooth" });
+}
+
+function iniciarAdmin() {
+  ouvirEncontros($("adminEncontros"), true);
+
+  paraParar.push(onSnapshot(query(collection(db, "formacaoConversas"), orderBy("ultimaEm", "desc")), snap => {
+    const lista = $("listaConversas"); lista.replaceChildren();
+    let novas = 0;
+    if (snap.empty) lista.append(el("p", { className: "vazio", textContent: "Nenhuma mensagem ainda." }));
+    snap.forEach(d => {
+      const c = d.data(); const nome = c.nome || c.email || "Participante";
+      if (c.novaParaThais) novas++;
+      const b = el("button", {}, el("span", { textContent: nome + " · " + dataHora(c.ultimaEm) }));
+      if (c.novaParaThais) b.append(el("span", { className: "ponto", textContent: "nova" }));
+      b.onclick = () => abrirConversa(d.id, nome);
+      lista.append(b);
+    });
+    $("totalNaoLidas").textContent = novas ? "(" + novas + ")" : "";
+  }));
+
+  paraParar.push(onSnapshot(collection(db, "formacao"), snap => {
+    const lista = $("listaPessoas"); lista.replaceChildren();
+    if (snap.empty) lista.append(el("p", { className: "vazio", textContent: "Nenhum participante ainda." }));
+    snap.forEach(d => {
+      const p = d.data();
+      const item = el("div", { className: "item" });
+      item.append(el("h3", { textContent: p.nome || "(sem nome)" }), el("p", { className: "sub", textContent: p.email + (p.ativo === false ? " · acesso pausado" : " · acesso liberado") }));
+      const r = el("div", { className: "row" });
+      const t = el("button", { className: p.ativo === false ? "" : "perigo", textContent: p.ativo === false ? "Liberar acesso" : "Pausar acesso" });
+      t.onclick = () => setDoc(doc(db, "formacao", d.id), { ativo: p.ativo === false }, { merge: true });
+      const s = el("button", { className: "sec", textContent: "Reenviar e-mail de senha" });
+      s.onclick = async () => { try { await sendPasswordResetEmail(auth, p.email); alertaPessoa("E-mail de senha enviado para " + p.email + ".", true); } catch { alertaPessoa("Não foi possível enviar agora."); } };
+      r.append(t, s); item.append(r); lista.append(item);
+    });
+  }));
+}
+const alertaPessoa = (t, ok) => aviso($("msgPessoa"), t, ok);
+
+$("addPessoa").onclick = async () => {
+  const nome = $("pNome").value.trim(), email = $("pEmail").value.trim().toLowerCase();
+  if (!nome || !email) return alertaPessoa("Preencha o nome e o e-mail.");
+  $("addPessoa").disabled = true;
+  const appAux = getApps().find(a => a.name === "AuxFormacao") || initializeApp(firebaseConfig, "AuxFormacao");
+  const authAux = getAuth(appAux); authAux.languageCode = "pt-BR";
+  try {
+    const senhaTemp = Math.random().toString(36).slice(-10) + "Aa1!";
+    const cred = await createUserWithEmailAndPassword(authAux, email, senhaTemp);
+    await setDoc(doc(db, "formacao", cred.user.uid), { nome, email, ativo: true, criadoEm: serverTimestamp() });
+    await sendPasswordResetEmail(authAux, email);
+    await signOut(authAux);
+    $("pNome").value = ""; $("pEmail").value = "";
+    alertaPessoa("✅ " + nome + " foi adicionada. Ela vai receber um e-mail para criar a senha.", true);
+  } catch (e) {
+    if (e?.code === "auth/email-already-in-use") alertaPessoa("Este e-mail já tem conta no Mirai (por exemplo, na Biblioteca). Me avise que eu libero essa pessoa por outro caminho.");
+    else alertaPessoa("Não foi possível adicionar agora. Confira se as regras de acesso já foram atualizadas.");
+  } finally { $("addPessoa").disabled = false; }
+};
+</script>
+</body>
+</html>
