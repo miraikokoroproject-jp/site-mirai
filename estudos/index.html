@@ -74,8 +74,9 @@ button:disabled{opacity:.55;cursor:default}
 .rodape{text-align:center;color:var(--muted);font-size:14px;margin-top:30px;font-family:Cinzel,serif;letter-spacing:.1em}
 #login{max-width:520px;margin:0 auto 20px}
 /* ===== versão lúdica: céu e mar ===== */
-.topo .arte{display:block;width:100%;max-width:560px;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.topo .arteWrap{position:relative;max-width:560px;margin:0 auto}
+.topo .arte{display:block;width:100%;max-width:640px;margin:0 auto;position:relative}
+.topo .titulo{position:relative}
+.topo .arteWrap{position:relative;max-width:640px;margin:0 auto}
 .topo .arteWrap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,rgba(92,101,120,0),#5c6578)}
 .topo .titulo{padding:4px 16px 46px;background:linear-gradient(180deg,#5c6578,#46516b)}
 .topo{background:linear-gradient(180deg,#16314f 0%,#3c5274 55%,#5c6578 100%);padding:0;overflow:hidden}
@@ -116,11 +117,12 @@ button:disabled{opacity:.55;cursor:default}
 .caderno{background:linear-gradient(160deg,#fffdf6,#fbf3e3)}
 .caderno h2::before{content:"📝 "}
 .rodape img{display:block;width:180px;margin:0 auto 8px;opacity:.7}
+@media(min-width:700px){.topo .arteWrap{max-width:none}.topo .arteWrap picture{display:block}.topo .arte{width:100%;max-width:none;height:clamp(380px,40vw,640px);object-fit:cover}}
 </style>
 </head>
 <body>
 <header class="topo">
-  <div class="arteWrap"><img class="arte" src="formacao-topo.jpg" alt="Formação Mirai — Facilitadores, 1ª turma"></div>
+  <div class="arteWrap"><picture><source media="(min-width: 700px)" srcset="formacao-topo-largo.jpg"><img class="arte" src="formacao-topo.jpg" alt="Formação Mirai — Facilitadores, 1ª turma"></picture></div>
   <div class="titulo">
     <h1>Página de Estudos</h1>
     <p>Seu espaço para rever os encontros, assistir, ouvir e tirar dúvidas.</p>
@@ -149,10 +151,16 @@ button:disabled{opacity:.55;cursor:default}
   <section id="area" class="hide">
     <div class="barra">
       <span id="quem"></span>
-      <button id="sair" class="sec">Sair</button>
+      <span class="row" style="margin:0">
+        <button id="verComo" class="sec hide">Ver como facilitador</button>
+        <button id="sair" class="sec">Sair</button>
+      </span>
     </div>
 
     <!-- VISÃO DO PARTICIPANTE -->
+    <div id="avisoPrevia" class="card hide" style="background:#fff6e5;border-color:#e8c98f">
+      <p style="margin:0;font-weight:600;color:#7a5520">👀 Você está vendo a página como um facilitador vê. Aqui nada é salvo nem enviado.</p>
+    </div>
     <div id="vParticipante" class="hide">
       <div class="card boasvindas">
         <div>
@@ -326,12 +334,14 @@ $("sair").onclick = () => signOut(auth);
 onAuthStateChanged(auth, async user => {
   pararOuvintes();
   mostrar($("carregando"), false);
+  emPrevia = false; previaCarregada = false; mostrar($("avisoPrevia"), false); mostrar($("verComo"), false);
   if (!user) { mostrar($("area"), false); mostrar($("login"), true); return; }
 
   if (user.uid === UID_ADMIN) {
     $("quem").textContent = "Você está como: Thais (administração)";
     mostrar($("login"), false); mostrar($("area"), true);
     mostrar($("vParticipante"), false); mostrar($("vAdmin"), true);
+    mostrar($("verComo"), true);
     iniciarAdmin();
     return;
   }
@@ -482,6 +492,25 @@ function iniciarParticipante(user, dados) {
     finally { $("enviarParticipante").disabled = false; }
   };
 }
+
+/* ---------- VER COMO FACILITADOR (só para a Thais) ---------- */
+let emPrevia = false, previaCarregada = false;
+$("verComo").onclick = () => {
+  emPrevia = !emPrevia;
+  mostrar($("vAdmin"), !emPrevia);
+  mostrar($("vParticipante"), emPrevia);
+  mostrar($("avisoPrevia"), emPrevia);
+  $("verComo").textContent = emPrevia ? "Voltar para a minha tela" : "Ver como facilitador";
+  if (emPrevia && !previaCarregada) {
+    previaCarregada = true;
+    ouvirEncontros($("listaEncontros"), false);
+    $("chatParticipante").replaceChildren(
+      el("div", { className: "bolha minha" }, "Exemplo: Oi Thais, tenho uma dúvida sobre o encontro.", el("small", { textContent: "Facilitador" })),
+      el("div", { className: "bolha dela" }, "Exemplo: Oi! Que bom que perguntou…", el("small", { textContent: "Thais" })));
+    $("enviarParticipante").disabled = true;
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
 
 /* ---------- ADMIN ---------- */
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
