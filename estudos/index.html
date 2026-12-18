@@ -126,6 +126,7 @@ button:disabled{opacity:.55;cursor:default}
 .tabs{flex-wrap:nowrap;gap:6px}
 .tabs button{flex:1;padding:10px 6px;font-size:14px;min-height:46px}
 }
+.extra{padding:10px 0;border-top:1px solid var(--line)}.extra:first-child{border-top:0;padding-top:0}
 </style>
 </head>
 <body>
@@ -223,6 +224,9 @@ button:disabled{opacity:.55;cursor:default}
           <textarea id="encDesc" placeholder="Um resumo do que foi visto no encontro"></textarea>
           <label for="encVideo">Link do vídeo (Google Drive)</label>
           <input id="encVideo" placeholder="Cole aqui o link do vídeo no Drive">
+          <label for="encExtras">Vídeos de parceiros e outros vídeos (opcional)</label>
+          <textarea id="encExtras" placeholder="Um vídeo por linha: nome | link&#10;Ex.: Isa Becker — Respiração e emoções | https://youtube.com/..."></textarea>
+          <p class="ajuda">Pode ser YouTube, Instagram, Vimeo ou outro site. Vídeo do YouTube toca dentro da página; os outros abrem em uma nova aba.</p>
           <label for="encMaterial">Link do material (Google Drive)</label>
           <input id="encMaterial" placeholder="Cole aqui o link do PDF no Drive">
           <label for="encAudio">Link do áudio em podcast (Google Drive)</label>
@@ -404,6 +408,25 @@ function cartaoEncontro(e, comAdmin) {
     else b.append(emBreve("O vídeo deste encontro vai aparecer aqui."));
     corpo.append(b);
   }
+  if (e.extras) {
+    const itens = e.extras.split("\n").map(l => l.trim()).filter(Boolean).map(l => {
+      const i = l.lastIndexOf("|"); const nome = i > 0 ? l.slice(0, i).trim() : ""; const link = (i > 0 ? l.slice(i + 1) : l).trim();
+      return { nome: nome || "Vídeo complementar", link };
+    }).filter(x => /^https?:\/\//.test(x.link));
+    if (itens.length) {
+      const b = bloco("🌱", "Para assistir também", "Vídeos de parceiros e indicações");
+      const lista = el("div", { className: "acao" });
+      for (const x of itens) {
+        const yt = x.link.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+        const item = el("div", { className: "extra" });
+        item.append(el("p", { style: "font-weight:700;color:var(--navy);margin:0 0 8px", textContent: x.nome }));
+        if (yt) item.append(el("div", { className: "video", style: "margin:0 0 6px" }, el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + yt[1], title: x.nome, allow: "autoplay; fullscreen", allowFullscreen: true })));
+        else item.append(el("a", { className: "btn sec", href: x.link, target: "_blank", rel: "noopener", textContent: "Assistir" }));
+        lista.append(item);
+      }
+      b.append(lista); corpo.append(b);
+    }
+  }
   {
     const b = bloco("📖", "Material para ler", e.materialLink ? "Abre em uma nova aba" : "Em breve");
     b.append(e.materialLink ? botao(linkVer(e.materialLink), "Abrir material") : emBreve("O material deste encontro vai aparecer aqui."));
@@ -546,13 +569,13 @@ document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
 });
 
 function limparFormEncontro() {
-  ["encId", "encNumero", "encTitulo", "encDesc", "encVideo", "encMaterial", "encAudio"].forEach(i => $(i).value = "");
+  ["encId", "encNumero", "encTitulo", "encDesc", "encVideo", "encExtras", "encMaterial", "encAudio"].forEach(i => $(i).value = "");
   $("tituloFormEncontro").textContent = "Colocar material de um encontro";
   mostrar($("cancelarEncontro"), false);
 }
 function editarEncontro(e) {
   $("encId").value = e.id; $("encNumero").value = e.numero || ""; $("encTitulo").value = e.titulo || "";
-  $("encDesc").value = e.descricao || ""; $("encVideo").value = e.videoLink || ""; $("encMaterial").value = e.materialLink || ""; $("encAudio").value = e.audioLink || "";
+  $("encDesc").value = e.descricao || ""; $("encVideo").value = e.videoLink || ""; $("encExtras").value = e.extras || ""; $("encMaterial").value = e.materialLink || ""; $("encAudio").value = e.audioLink || "";
   $("tituloFormEncontro").textContent = "Editar encontro";
   mostrar($("cancelarEncontro"), true);
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -561,7 +584,7 @@ $("cancelarEncontro").onclick = limparFormEncontro;
 $("salvarEncontro").onclick = async () => {
   const numero = Number($("encNumero").value), titulo = $("encTitulo").value.trim();
   if (!numero || !titulo) return aviso($("msgEncontro"), "Preencha o número e o título do encontro.");
-  const dados = { numero, titulo, descricao: $("encDesc").value.trim(), videoLink: $("encVideo").value.trim(), materialLink: $("encMaterial").value.trim(), audioLink: $("encAudio").value.trim(), atualizadoEm: serverTimestamp() };
+  const dados = { numero, titulo, descricao: $("encDesc").value.trim(), videoLink: $("encVideo").value.trim(), extras: $("encExtras").value.trim(), materialLink: $("encMaterial").value.trim(), audioLink: $("encAudio").value.trim(), atualizadoEm: serverTimestamp() };
   $("salvarEncontro").disabled = true;
   try {
     const id = $("encId").value;
