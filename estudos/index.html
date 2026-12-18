@@ -256,7 +256,7 @@ button:disabled{opacity:.55;cursor:default}
       <div id="abaPessoas" class="hide">
         <div class="card">
           <h2>Adicionar participante</h2>
-          <p class="sub">A pessoa recebe um e-mail para criar a própria senha. Ela entra só nesta página, não na Biblioteca.</p>
+          <p class="sub">Se a pessoa ainda não tem conta no Mirai, ela recebe um e-mail para criar a senha. Se já tem (por exemplo, na Biblioteca), ela entra com o mesmo e-mail e a mesma senha que já usa.</p>
           <label for="pNome">Nome</label>
           <input id="pNome">
           <label for="pEmail">E-mail</label>
@@ -267,6 +267,7 @@ button:disabled{opacity:.55;cursor:default}
         <div class="card">
           <h2>Participantes</h2>
           <div id="listaPessoas"></div>
+          <div id="listaConvites"></div>
         </div>
       </div>
     </div>
@@ -356,6 +357,17 @@ onAuthStateChanged(auth, async user => {
 
   let dados = null;
   try { const s = await getDoc(doc(db, "formacao", user.uid)); if (s.exists()) dados = s.data(); } catch {}
+  if (!dados && user.email) {
+    // Quem já tem conta no Mirai (ex.: Biblioteca) e foi convidada pela Thais entra com o mesmo e-mail e senha.
+    try {
+      const email = user.email.toLowerCase();
+      const c = await getDoc(doc(db, "formacaoConvites", email));
+      if (c.exists()) {
+        dados = { nome: c.data().nome || "", email, ativo: true };
+        await setDoc(doc(db, "formacao", user.uid), { ...dados, criadoEm: serverTimestamp() });
+      }
+    } catch { dados = null; }
+  }
   if (!dados || dados.ativo === false) {
     await signOut(auth);
     aviso($("loginMsg"), "Este acesso não está liberado para a Página de Estudos. Fale com a Thais.");
@@ -597,6 +609,18 @@ function iniciarAdmin() {
     $("totalNaoLidas").textContent = novas ? "(" + novas + ")" : "";
   }));
 
+  paraParar.push(onSnapshot(collection(db, "formacaoConvites"), snap => {
+    const box = $("listaConvites"); if (!box) return; box.replaceChildren();
+    snap.forEach(d => {
+      const c = d.data();
+      const item = el("div", { className: "item" });
+      item.append(el("h3", { textContent: c.nome || "(sem nome)" }), el("p", { className: "sub", textContent: c.email + " · já tem conta no Mirai · entra com o mesmo e-mail e senha" }));
+      const r = el("div", { className: "row" });
+      const rm = el("button", { className: "perigo", textContent: "Cancelar convite" });
+      rm.onclick = () => deleteDoc(doc(db, "formacaoConvites", d.id));
+      r.append(rm); item.append(r); box.append(item);
+    });
+  }, () => {}));
   paraParar.push(onSnapshot(collection(db, "formacao"), snap => {
     const lista = $("listaPessoas"); lista.replaceChildren();
     if (snap.empty) lista.append(el("p", { className: "vazio", textContent: "Nenhum participante ainda." }));
@@ -630,7 +654,13 @@ $("addPessoa").onclick = async () => {
     $("pNome").value = ""; $("pEmail").value = "";
     alertaPessoa("✅ " + nome + " foi adicionada. Ela vai receber um e-mail para criar a senha.", true);
   } catch (e) {
-    if (e?.code === "auth/email-already-in-use") alertaPessoa("Este e-mail já tem conta no Mirai (por exemplo, na Biblioteca). Me avise que eu libero essa pessoa por outro caminho.");
+    if (e?.code === "auth/email-already-in-use") {
+      try {
+        await setDoc(doc(db, "formacaoConvites", email), { nome, email, criadoEm: serverTimestamp() });
+        $("pNome").value = ""; $("pEmail").value = "";
+        alertaPessoa("✅ " + nome + " já tem conta no Mirai. Liberei o acesso: ela entra com o mesmo e-mail e a mesma senha que já usa.", true);
+      } catch { alertaPessoa("Este e-mail já tem conta no Mirai, mas não consegui liberar agora. Confira se as regras de acesso já foram atualizadas."); }
+    }
     else alertaPessoa("Não foi possível adicionar agora. Confira se as regras de acesso já foram atualizadas.");
   } finally { $("addPessoa").disabled = false; }
 };
