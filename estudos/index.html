@@ -118,6 +118,14 @@ button:disabled{opacity:.55;cursor:default}
 .caderno h2::before{content:"📝 "}
 .rodape img{display:block;width:180px;margin:0 auto 8px;opacity:.7}
 @media(min-width:700px){.topo .arteWrap{max-width:none}.topo .arteWrap picture{display:block}.topo .arte{width:100%;max-width:none;height:clamp(380px,40vw,640px);object-fit:cover}}
+@media(max-width:699px){
+.barra{border-radius:20px;padding:14px 16px;flex-direction:column;align-items:stretch;gap:10px;text-align:center}
+.barra span#quem{font-size:16px}
+.barra .row{display:flex;gap:8px;flex-wrap:nowrap}
+.barra .row button{flex:1;min-height:46px;padding:8px 10px;font-size:15px;white-space:nowrap}.barra .row #verComo{flex:2.2}
+.tabs{flex-wrap:nowrap;gap:6px}
+.tabs button{flex:1;padding:10px 6px;font-size:14px;min-height:46px}
+}
 </style>
 </head>
 <body>
@@ -338,7 +346,7 @@ onAuthStateChanged(auth, async user => {
   if (!user) { mostrar($("area"), false); mostrar($("login"), true); return; }
 
   if (user.uid === UID_ADMIN) {
-    $("quem").textContent = "Você está como: Thais (administração)";
+    $("quem").textContent = "Olá, Thais · administração";
     mostrar($("login"), false); mostrar($("area"), true);
     mostrar($("vParticipante"), false); mostrar($("vAdmin"), true);
     mostrar($("verComo"), true);
