@@ -57,6 +57,7 @@ h3{font-size:28px;margin:4px 0 0}
 .onda{display:block;width:min(300px,70%);margin:26px auto 4px;opacity:.9}
 .rodape{text-align:center;color:var(--muted);font-size:14px;margin-top:30px;font-family:Cinzel,serif;letter-spacing:.1em}
 .rodape img{display:block;width:180px;margin:0 auto 8px;opacity:.7}
+.voltar{display:inline-block;margin:0 0 16px;font-weight:700;color:var(--navy3);text-decoration:none;font-size:18px}
 </style>
 </head>
 <body>
@@ -69,7 +70,8 @@ h3{font-size:28px;margin:4px 0 0}
 </header>
 
 <div class="wrap">
-  <div class="card aviso">✨ Esta é uma amostra. Na Formação, cada encontro ganha seu espaço aqui, com vídeo, material para ler e podcast.</div>
+  <a id="voltarEstudos" class="voltar" href="index.html" hidden>← Voltar para a Página de Estudos</a>
+  <div class="card aviso" id="avisoAmostra">✨ Esta é uma amostra. Na Formação, cada encontro ganha seu espaço aqui, com vídeo, material para ler e podcast.</div>
 
   <img class="onda" src="formacao-onda.png" alt="">
   <div class="secao">🌱 UMA HISTÓRIA PARA REFLETIR</div>
@@ -178,7 +180,7 @@ h3{font-size:28px;margin:4px 0 0}
     <div class="bloco"><span class="ic">💬</span><span>Espaço de dúvidas<small>Uma conversa direta com a Thais</small></span></div>
   </div>
 
-  <div class="card convite">
+  <div class="card convite" id="convite">
     <h2>Quer estudar com a gente? 💙</h2>
     <p>Na Formação de Facilitadores Mirai, vamos estudar como as virtudes se constroem, no adulto e na criança.</p>
     <p style="margin:0">Todas as informações estão no grupo.</p>
@@ -196,5 +198,13 @@ h3{font-size:28px;margin:4px 0 0}
 
   <p class="rodape"><img src="formacao-onda.png" alt="">MIRAI KOKORO PROJECT</p>
 </div>
+<script>
+if (new URLSearchParams(location.search).get("formacao") === "1") {
+  document.getElementById("voltarEstudos").hidden = false;
+  ["avisoAmostra", "convite"].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
+  document.title = "Laura, Alice e o biscoito — Página de Estudos";
+  var sub = document.querySelector(".topo .titulo p"); if (sub) sub.textContent = "Uma história para refletir.";
+}
+</script>
 </body>
 </html>
