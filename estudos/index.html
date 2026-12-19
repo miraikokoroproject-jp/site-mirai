@@ -117,6 +117,9 @@ button:disabled{opacity:.55;cursor:default}
 .caderno{background:linear-gradient(160deg,#fffdf6,#fbf3e3)}
 .caderno h2::before{content:"📝 "}
 .rodape img{display:block;width:180px;margin:0 auto 8px;opacity:.7}
+.leitor{position:fixed;inset:0;z-index:50;background:#f4ede4;display:flex;flex-direction:column}
+.leitorTopo{padding:10px 14px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(30,48,59,.08)}
+.leitor iframe{flex:1;width:100%;border:0;background:#f4ede4}
 @media(min-width:700px){.topo .arteWrap{max-width:none}.topo .arteWrap picture{display:block}.topo .arte{width:100%;max-width:none;height:clamp(380px,40vw,640px);object-fit:cover}}
 @media(max-width:699px){
 .barra{border-radius:20px;padding:14px 16px;flex-direction:column;align-items:stretch;gap:10px;text-align:center}
@@ -244,6 +247,9 @@ button:disabled{opacity:.55;cursor:default}
           <p class="ajuda">Pode ser YouTube, Instagram, Vimeo ou outro site. Vídeo do YouTube toca dentro da página; os outros abrem em uma nova aba.</p>
           <label for="encMaterial">Link do material (Google Drive)</label>
           <input id="encMaterial" placeholder="Cole aqui o link do PDF no Drive">
+          <label for="encPagina">Página da aula (arquivo que o Claude preparou)</label>
+          <input id="encPagina" type="file" accept=".html,text/html">
+          <p class="ajuda" id="encPaginaInfo">Escolha o arquivo da aula. Ele fica guardado aqui dentro e só abre com login.</p>
           <label for="encAudio">Link do áudio em podcast (Google Drive)</label>
           <input id="encAudio" placeholder="Cole aqui o link do áudio no Drive">
           <p class="ajuda">Para subir o vídeo, o PDF ou o áudio: coloque o arquivo na pasta da Formação no Google Drive, copie o link e cole aqui. Pode deixar vazio o que ainda não tiver. No Drive, compartilhe a pasta da Formação só com o e-mail de cada participante. Assim o material não fica aberto para qualquer pessoa.</p>
@@ -398,6 +404,22 @@ onAuthStateChanged(auth, async user => {
   iniciarParticipante(user, dados);
 });
 
+/* ---------- LEITOR DA AULA ---------- */
+function abrirAula(e) {
+  const v = el("div", { className: "leitor" });
+  const voltar = el("button", { className: "sec", textContent: "← Voltar para a Página de Estudos" });
+  const fr = el("iframe", { title: e.titulo || "Aula" });
+  fr.setAttribute("sandbox", "allow-scripts allow-popups");
+  fr.srcdoc = e.pagina;
+  v.append(el("div", { className: "leitorTopo" }, voltar), fr);
+  const fechar = () => { v.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", tecla); };
+  const tecla = ev => { if (ev.key === "Escape") fechar(); };
+  voltar.onclick = fechar;
+  document.addEventListener("keydown", tecla);
+  document.body.style.overflow = "hidden";
+  document.body.append(v);
+}
+
 /* ---------- ENCONTROS (lista) ---------- */
 function bloco(icone, titulo, dica) {
   const b = el("div", { className: "bloco" });
@@ -443,8 +465,15 @@ function cartaoEncontro(e, comAdmin) {
     }
   }
   {
-    const b = bloco("📖", "Material para ler", e.materialLink ? "Abre em uma nova aba" : "Em breve");
-    b.append(e.materialLink ? botao(linkVer(e.materialLink), "Abrir material") : emBreve("O material deste encontro vai aparecer aqui."));
+    const temAlgo = e.pagina || e.materialLink;
+    const b = bloco("📖", "Material para ler", e.pagina ? "A aula completa, escrita" : (e.materialLink ? "Abre em uma nova aba" : "Em breve"));
+    if (e.pagina) {
+      const ler = el("button", { textContent: "Ler a aula" });
+      ler.onclick = () => abrirAula(e);
+      b.append(el("div", { className: "acao" }, ler));
+    }
+    if (e.materialLink) b.append(botao(linkVer(e.materialLink), "Abrir material"));
+    if (!temAlgo) b.append(emBreve("O material deste encontro vai aparecer aqui."));
     corpo.append(b);
   }
   {
@@ -584,13 +613,16 @@ document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
 });
 
 function limparFormEncontro() {
-  ["encId", "encNumero", "encTitulo", "encDesc", "encVideo", "encExtras", "encMaterial", "encAudio"].forEach(i => $(i).value = "");
+  ["encId", "encNumero", "encTitulo", "encDesc", "encVideo", "encExtras", "encMaterial", "encAudio", "encPagina"].forEach(i => $(i).value = "");
+  $("encPaginaInfo").textContent = "Escolha o arquivo da aula. Ele fica guardado aqui dentro e só abre com login.";
   $("tituloFormEncontro").textContent = "Colocar material de um encontro";
   mostrar($("cancelarEncontro"), false);
 }
 function editarEncontro(e) {
   $("encId").value = e.id; $("encNumero").value = e.numero || ""; $("encTitulo").value = e.titulo || "";
   $("encDesc").value = e.descricao || ""; $("encVideo").value = e.videoLink || ""; $("encExtras").value = e.extras || ""; $("encMaterial").value = e.materialLink || ""; $("encAudio").value = e.audioLink || "";
+  $("encPagina").value = "";
+  $("encPaginaInfo").textContent = e.pagina ? "Este encontro já tem a página da aula. Escolha um arquivo só se quiser trocar." : "Escolha o arquivo da aula. Ele fica guardado aqui dentro e só abre com login.";
   $("tituloFormEncontro").textContent = "Editar encontro";
   mostrar($("cancelarEncontro"), true);
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -600,6 +632,11 @@ $("salvarEncontro").onclick = async () => {
   const numero = Number($("encNumero").value), titulo = $("encTitulo").value.trim();
   if (!numero || !titulo) return aviso($("msgEncontro"), "Preencha o número e o título do encontro.");
   const dados = { numero, titulo, descricao: $("encDesc").value.trim(), videoLink: $("encVideo").value.trim(), extras: $("encExtras").value.trim(), materialLink: $("encMaterial").value.trim(), audioLink: $("encAudio").value.trim(), atualizadoEm: serverTimestamp() };
+  const arq = $("encPagina").files[0];
+  if (arq) {
+    if (arq.size > 900000) return aviso($("msgEncontro"), "O arquivo da aula é grande demais para guardar aqui.");
+    dados.pagina = await arq.text();
+  }
   $("salvarEncontro").disabled = true;
   try {
     const id = $("encId").value;
