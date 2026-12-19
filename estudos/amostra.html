@@ -59,6 +59,7 @@ h3{font-size:28px;margin:4px 0 0}
 .rodape img{display:block;width:180px;margin:0 auto 8px;opacity:.7}
 .voltar{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:0 0 18px;padding:12px 20px;background:#fff;border:1.5px solid var(--line);border-radius:999px;box-shadow:0 8px 24px rgba(30,48,59,.10);font-weight:700;color:var(--navy3);text-decoration:none;font-size:18px}
 .voltar:hover{background:#f3f7fc}
+.voltar.fim{margin:8px auto 22px}
 </style>
 </head>
 <body>
@@ -187,6 +188,7 @@ h3{font-size:28px;margin:4px 0 0}
     <p style="margin:0">Todas as informações estão no grupo.</p>
   </div>
 
+  <a id="voltarEstudosFim" class="voltar fim" href="index.html" hidden>← Voltar para a Página de Estudos</a>
   <div class="card creditos">
     <h2>Créditos</h2>
     <p>Este conteúdo é baseado na <b>Virtologia</b>, campo de estudo criado por <b>Eduardo Casarotto</b>, e adaptado pelo Mirai Kokoro Project.</p>
@@ -202,6 +204,7 @@ h3{font-size:28px;margin:4px 0 0}
 <script>
 if (new URLSearchParams(location.search).get("formacao") === "1") {
   document.getElementById("voltarEstudos").hidden = false;
+  document.getElementById("voltarEstudosFim").hidden = false;
   ["avisoAmostra", "convite"].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
   document.title = "Laura, Alice e o biscoito — Página de Estudos";
   var sub = document.querySelector(".topo .titulo p"); if (sub) sub.textContent = "Uma história para refletir.";
