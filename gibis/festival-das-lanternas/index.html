@@ -66,6 +66,20 @@ nav button:disabled{opacity:.25}
 #msg .flame{margin-bottom:14px}
 #msg p{font-size:21px;line-height:1.5;font-weight:700}
 .more{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#f6c66b;color:#153552;font-weight:900;font-size:16px;padding:8px 16px;border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,.35);pointer-events:none;transition:opacity .3s;z-index:5}
+
+.breath{text-align:center;margin:6px 0 18px}
+.lamp{width:150px;height:200px;margin:4px auto 0;position:relative}
+.lamp svg{width:100%;height:100%;overflow:visible}
+.lamp .glow{position:absolute;left:50%;top:56%;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,196,90,.85) 0%,rgba(255,150,60,.35) 40%,rgba(255,150,60,0) 70%);opacity:.12;transform:scale(.6);
+  transition:opacity 4s ease-in-out,transform 4s ease-in-out}
+.lamp .light{opacity:.25;transition:opacity 4s ease-in-out}
+.lamp.on .glow{opacity:1;transform:scale(1.05)}
+.lamp.on .light{opacity:1}
+.phase{font-size:26px;font-weight:900;color:#153552;margin-top:6px;min-height:36px}
+.num{font-size:54px;font-weight:900;color:#e0662f;line-height:1;min-height:56px}
+.go{border:0;border-radius:30px;background:#153552;color:#fff4dc;font:900 19px Nunito,sans-serif;padding:13px 26px;margin-top:8px}
+.go[hidden]{display:none}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -116,6 +130,7 @@ if(Date.now()>new Date(data.exp)){say('Este gibi ficou disponível até 31 de de
 const pages=data.pages,N=pages.length,vp=$('viewport');
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const NAMES={k:'Kenji',l:'Lanterninha',m:'Menina'};
+const BREATH='<div class="breath"><div class="lamp"><div class="glow"></div><svg viewBox="0 0 150 200"><defs><radialGradient id="lg" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".55" stop-color="#ff9a4a"/><stop offset="1" stop-color="#e2502a"/></radialGradient></defs><path d="M75 6v14" stroke="#7a5230" stroke-width="3"/><rect x="45" y="20" width="60" height="14" rx="4" fill="#2b2b2b"/><ellipse cx="75" cy="105" rx="62" ry="72" fill="#c9442a"/><ellipse class="light" cx="75" cy="105" rx="62" ry="72" fill="url(#lg)"/><g stroke="#a8361f" stroke-width="2" fill="none" opacity=".45"><path d="M17 70h116M14 90h122M13 110h124M15 130h120M20 150h110"/></g><rect x="45" y="172" width="60" height="14" rx="4" fill="#2b2b2b"/><circle cx="56" cy="100" r="7" fill="#2b1d16"/><circle cx="94" cy="100" r="7" fill="#2b1d16"/><circle cx="58" cy="97" r="2.2" fill="#fff"/><circle cx="96" cy="97" r="2.2" fill="#fff"/><ellipse cx="45" cy="118" rx="8" ry="5" fill="#ff8fa0" opacity=".7"/><ellipse cx="105" cy="118" rx="8" ry="5" fill="#ff8fa0" opacity=".7"/><path d="M66 120q9 9 18 0" stroke="#2b1d16" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="phase">Pronto para começar?</div><div class="num"></div><button class="go">▶ Começar</button></div>';
 const els=pages.map((p,i)=>{
   const d=document.createElement('section');d.className='page right'+(p.end?' end':'');
   let h='';
@@ -130,8 +145,9 @@ const els=pages.map((p,i)=>{
     t==='f'?`<div class="fin">${esc(s)}</div>`:
     t==='h'?`<h2>${esc(s)}</h2>`:
     t==='q'?`<div class="q">${esc(s)}</div>`:
+    t==='b'?BREATH:
     `<div class="bub ${t}"><b>${NAMES[t]}</b><p>${esc(s)}</p></div>`).join('');
-  if(p.end)h+='<div class="flame">🏮</div><div class="card">'+body+'</div>';
+  if(p.end)h+='<div class="card">'+body+'</div>';
   else h+='<div class="txt">'+body+'</div>';
   if(i===0)h+='<div class="hint">Deslize para o lado ou toque na seta ›</div>';
   if(p.end)h+='<button class="again">↺ Ler de novo</button><div class="sig">MIRAI KOKORO PROJECT</div>';
@@ -144,11 +160,35 @@ const els=pages.map((p,i)=>{
   return d;
 });
 vp.querySelector('.again').onclick=()=>go(0);
+const br=vp.querySelector('.breath');
+if(br){
+  const lamp=br.querySelector('.lamp'),ph=br.querySelector('.phase'),nu=br.querySelector('.num'),bt=br.querySelector('.go');
+  let timer=null;
+  const stop=()=>{clearTimeout(timer);lamp.classList.remove('on')};
+  bt.onclick=()=>{
+    bt.hidden=true;setTimeout(checkMore,50);let cycle=0,step=0;
+    const tick=()=>{
+      const inh=step<4,n=step%4+1;
+      if(step===0)lamp.classList.add('on');
+      if(step===4)lamp.classList.remove('on');
+      ph.textContent=inh?'Inspire pelo nariz…':'Solte pelo nariz…';
+      nu.textContent=n;
+      step++;
+      if(step===8){step=0;cycle++}
+      if(cycle===3){timer=setTimeout(()=>{ph.textContent='A chama ficou tranquila 🏮';nu.textContent='';bt.textContent='↺ Fazer de novo';bt.hidden=false;checkMore()},1000);return}
+      timer=setTimeout(tick,1000);
+    };
+    tick();
+  };
+  br.stop=()=>{stop();ph.textContent='Pronto para começar?';nu.textContent='';bt.textContent='▶ Começar';bt.hidden=false};
+}
+
 
 let cur=0;
 function go(n){
   if(n<0||n>=N)return;
   els.forEach((e,i)=>{e.classList.toggle('left',i<n);e.classList.toggle('right',i>n);if(i===n)e.scrollTop=0});
+  if(br&&n!==N-1)br.stop();
   cur=n;$('count').textContent=`${n+1} / ${N}`;$('prog').style.width=`${(n+1)/N*100}%`;
   $('prev').disabled=n===0;$('next').disabled=n===N-1;
   setTimeout(checkMore,420);
