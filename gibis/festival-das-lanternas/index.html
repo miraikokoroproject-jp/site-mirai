@@ -27,24 +27,28 @@ header{display:flex;align-items:center;justify-content:space-between;padding:cal
 .brand img{width:30px;height:30px;filter:grayscale(1) invert(1) brightness(2.5);mix-blend-mode:screen}
 .count{font-weight:900;font-size:17px;background:rgba(255,255,255,.12);padding:5px 14px;border-radius:20px}
 #viewport{flex:1;position:relative;overflow:hidden;touch-action:pan-y}
-.page{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 14px 18px;
+.page{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 18px;
   transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .38s;will-change:transform}
 .page.left{transform:translateX(-100%);opacity:0}
 .page.right{transform:translateX(100%);opacity:0}
 .title{font-weight:900;color:#f6c66b;font-size:clamp(28px,7.6vw,42px);line-height:1.08;text-align:center;margin:6px 6px 14px;text-shadow:0 2px 14px rgba(246,160,60,.35)}
 .title small{display:block;font-size:14px;letter-spacing:3px;color:#f4e6cf;font-weight:800;margin-bottom:6px;text-shadow:none}
-canvas.pic{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;border:3px solid #f2d9a8;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#24496b;pointer-events:none}
+.frame{position:relative}
+canvas.pic{display:block;width:100%;aspect-ratio:2/3;background:#24496b;pointer-events:none}
+.frame .title{position:absolute;top:0;left:0;right:0;margin:0;padding:14px 12px 46px;background:linear-gradient(#10283fe6 40%,#10283f00)}
+.txt{position:relative;margin-top:-30%;padding:70px 14px 6px;background:linear-gradient(#10283f00,#10283fd9 70px,#10283f 150px)}
+.txt>p{color:#fff7e8;font-size:20px;line-height:1.45;font-weight:800;margin:0 4px 12px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
 .card{background:#fff9ef;border-radius:20px;margin-top:14px;padding:18px 18px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .card p{font-size:21px;line-height:1.5;font-weight:700;margin-bottom:12px}
 .bub{position:relative;border-radius:18px;padding:12px 15px 12px;margin:6px 0 16px;border:2.5px solid}
-.bub p{margin:0;font-size:21px}
+.bub p{margin:0;font-size:20px;line-height:1.42;font-weight:700}
 .bub b{position:absolute;top:-13px;left:14px;font-size:14px;font-weight:900;padding:1px 10px;border-radius:10px;color:#fff;letter-spacing:.5px}
 .k{background:#e6f0fb;border-color:#3a6c9c}.k b{background:#3a6c9c}
 .l{background:#fff0df;border-color:#e0662f}.l b{background:#e0662f}
 .m{background:#fde9ef;border-color:#cf6d8c}.m b{background:#cf6d8c}
-.snd{font-size:40px;font-weight:900;font-style:italic;color:#3a6c9c;text-align:center;transform:rotate(-4deg);margin:2px 0 12px;letter-spacing:2px}
-.fin{font-size:30px;font-weight:900;color:#c9862f;text-align:center;margin:10px 0 6px}
-.end .card{margin-top:6px}
+.snd{font-size:44px;font-weight:900;font-style:italic;color:#9fd0ff;text-shadow:0 3px 10px rgba(0,0,0,.6);text-align:center;transform:rotate(-4deg);margin:2px 0 12px;letter-spacing:2px}
+.fin{font-size:32px;font-weight:900;color:#f6c66b;text-shadow:0 2px 12px rgba(246,160,60,.4);text-align:center;margin:10px 0 6px}
+.end{padding:8px 14px 18px}.end .card{margin-top:6px}
 .end h2{font-size:26px;font-weight:900;color:#153552;margin:4px 0 12px}
 .end h2+p{margin-top:0}
 .end .q{background:#153552;color:#fff4dc;border-radius:16px;padding:16px;font-size:22px;font-weight:800;text-align:center}
@@ -56,11 +60,12 @@ nav button{width:64px;height:64px;border-radius:50%;border:0;background:#f6c66b;
 nav button:disabled{opacity:.25}
 .bar{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.18);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:#f6c66b;border-radius:8px;transition:width .3s}
-.hint{color:#f4e6cf;text-align:center;font-weight:700;font-size:15px;margin-top:10px;opacity:.8}
+.hint{color:#f4e6cf;padding:0 14px;text-align:center;font-weight:700;font-size:15px;margin-top:10px;opacity:.8}
 #msg{flex:1;display:grid;place-items:center;padding:28px;text-align:center;color:#f4e6cf}
 #msg div{max-width:420px}
 #msg .flame{margin-bottom:14px}
 #msg p{font-size:21px;line-height:1.5;font-weight:700}
+.more{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#f6c66b;color:#153552;font-weight:900;font-size:16px;padding:8px 16px;border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,.35);pointer-events:none;transition:opacity .3s;z-index:5}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -72,6 +77,7 @@ nav button:disabled{opacity:.25}
   </header>
   <div id="msg"><div><div class="flame">🏮</div><p id="msgText">Acendendo as lanternas…</p></div></div>
   <div id="viewport" hidden></div>
+  <div class="more" id="more" hidden>↓ continue lendo</div>
   <nav id="nav" hidden>
     <button id="prev" aria-label="Página anterior">‹</button>
     <div class="bar"><i id="prog"></i></div>
@@ -113,19 +119,20 @@ const NAMES={k:'Kenji',l:'Lanterninha',m:'Menina'};
 const els=pages.map((p,i)=>{
   const d=document.createElement('section');d.className='page right'+(p.end?' end':'');
   let h='';
-  if(p.title)h+='<h1 class="title"><small>MIRAI KOKORO PROJECT</small>O festival das lanternas dançantes</h1>';
-  if(p.img)h+='<canvas class="pic"></canvas>';
-  if(p.end)h+='<div class="flame">🏮</div>';
-  h+='<div class="card">';
-  for(const [t,s] of p.blocks){
-    if(t==='n')h+=`<p>${esc(s)}</p>`;
-    else if(t==='s')h+=`<div class="snd">${esc(s)}</div>`;
-    else if(t==='f')h+=`<div class="fin">${esc(s)}</div>`;
-    else if(t==='h')h+=`<h2>${esc(s)}</h2>`;
-    else if(t==='q')h+=`<div class="q">${esc(s)}</div>`;
-    else h+=`<div class="bub ${t}"><b>${NAMES[t]}</b><p>${esc(s)}</p></div>`;
+  if(p.img){
+    h+='<div class="frame"><canvas class="pic"></canvas>';
+    if(p.title)h+='<h1 class="title"><small>MIRAI KOKORO PROJECT</small>O festival das lanternas dançantes</h1>';
+    h+='</div>';
   }
-  h+='</div>';
+  const body=p.blocks.map(([t,s])=>
+    t==='n'?`<p>${esc(s)}</p>`:
+    t==='s'?`<div class="snd">${esc(s)}</div>`:
+    t==='f'?`<div class="fin">${esc(s)}</div>`:
+    t==='h'?`<h2>${esc(s)}</h2>`:
+    t==='q'?`<div class="q">${esc(s)}</div>`:
+    `<div class="bub ${t}"><b>${NAMES[t]}</b><p>${esc(s)}</p></div>`).join('');
+  if(p.end)h+='<div class="flame">🏮</div><div class="card">'+body+'</div>';
+  else h+='<div class="txt">'+body+'</div>';
   if(i===0)h+='<div class="hint">Deslize para o lado ou toque na seta ›</div>';
   if(p.end)h+='<button class="again">↺ Ler de novo</button><div class="sig">MIRAI KOKORO PROJECT</div>';
   d.innerHTML=h;vp.appendChild(d);
@@ -144,7 +151,10 @@ function go(n){
   els.forEach((e,i)=>{e.classList.toggle('left',i<n);e.classList.toggle('right',i>n);if(i===n)e.scrollTop=0});
   cur=n;$('count').textContent=`${n+1} / ${N}`;$('prog').style.width=`${(n+1)/N*100}%`;
   $('prev').disabled=n===0;$('next').disabled=n===N-1;
+  setTimeout(checkMore,420);
 }
+function checkMore(){const e=els[cur];$('more').hidden=!(e.scrollHeight-e.clientHeight-e.scrollTop>40)}
+els.forEach(e=>e.addEventListener('scroll',()=>{if(e===els[cur])checkMore()},{passive:true}));
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 let sx=0,sy=0,t0=0;
