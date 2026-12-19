@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="theme-color" content="#10283f">
+<title>O festival das lanternas dançantes · Mirai Kokoro Project</title>
+<link rel="icon" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:#10283f radial-gradient(120% 60% at 50% 0%,#24496b 0%,#10283f 60%,#0b1e30 100%) fixed;
+  color:#26384a;overflow:hidden;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+}
+#app{height:100dvh;display:flex;flex-direction:column;max-width:760px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 8px;color:#f4e6cf}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:1.5px;font-size:13px}
+.brand img{width:30px;height:30px;filter:grayscale(1) invert(1) brightness(2.5);mix-blend-mode:screen}
+.count{font-weight:900;font-size:17px;background:rgba(255,255,255,.12);padding:5px 14px;border-radius:20px}
+#viewport{flex:1;position:relative;overflow:hidden;touch-action:pan-y}
+.page{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 14px 18px;
+  transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .38s;will-change:transform}
+.page.left{transform:translateX(-100%);opacity:0}
+.page.right{transform:translateX(100%);opacity:0}
+.title{font-weight:900;color:#f6c66b;font-size:clamp(28px,7.6vw,42px);line-height:1.08;text-align:center;margin:6px 6px 14px;text-shadow:0 2px 14px rgba(246,160,60,.35)}
+.title small{display:block;font-size:14px;letter-spacing:3px;color:#f4e6cf;font-weight:800;margin-bottom:6px;text-shadow:none}
+canvas.pic{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;border:3px solid #f2d9a8;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#24496b;pointer-events:none}
+.card{background:#fff9ef;border-radius:20px;margin-top:14px;padding:18px 18px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.card p{font-size:21px;line-height:1.5;font-weight:700;margin-bottom:12px}
+.bub{position:relative;border-radius:18px;padding:12px 15px 12px;margin:6px 0 16px;border:2.5px solid}
+.bub p{margin:0;font-size:21px}
+.bub b{position:absolute;top:-13px;left:14px;font-size:14px;font-weight:900;padding:1px 10px;border-radius:10px;color:#fff;letter-spacing:.5px}
+.k{background:#e6f0fb;border-color:#3a6c9c}.k b{background:#3a6c9c}
+.l{background:#fff0df;border-color:#e0662f}.l b{background:#e0662f}
+.m{background:#fde9ef;border-color:#cf6d8c}.m b{background:#cf6d8c}
+.snd{font-size:40px;font-weight:900;font-style:italic;color:#3a6c9c;text-align:center;transform:rotate(-4deg);margin:2px 0 12px;letter-spacing:2px}
+.fin{font-size:30px;font-weight:900;color:#c9862f;text-align:center;margin:10px 0 6px}
+.end .card{margin-top:6px}
+.end h2{font-size:26px;font-weight:900;color:#153552;margin:4px 0 12px}
+.end h2+p{margin-top:0}
+.end .q{background:#153552;color:#fff4dc;border-radius:16px;padding:16px;font-size:22px;font-weight:800;text-align:center}
+.flame{font-size:48px;text-align:center;margin:8px 0 2px}
+.again{display:block;margin:18px auto 4px;border:0;border-radius:30px;background:#f6c66b;color:#153552;font:900 18px Nunito,sans-serif;padding:14px 28px}
+.sig{text-align:center;color:#f4e6cf;font-weight:800;font-size:14px;letter-spacing:2px;margin-top:16px;opacity:.85}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+nav button{width:64px;height:64px;border-radius:50%;border:0;background:#f6c66b;color:#153552;font-size:30px;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,.3);display:grid;place-items:center}
+nav button:disabled{opacity:.25}
+.bar{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#f6c66b;border-radius:8px;transition:width .3s}
+.hint{color:#f4e6cf;text-align:center;font-weight:700;font-size:15px;margin-top:10px;opacity:.8}
+#msg{flex:1;display:grid;place-items:center;padding:28px;text-align:center;color:#f4e6cf}
+#msg div{max-width:420px}
+#msg .flame{margin-bottom:14px}
+#msg p{font-size:21px;line-height:1.5;font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body oncontextmenu="return false">
+<div id="app">
+  <header>
+    <div class="brand"><img src="../../logo.png" alt="" draggable="false"><span>MIRAI KOKORO</span></div>
+    <div class="count" id="count" hidden></div>
+  </header>
+  <div id="msg"><div><div class="flame">🏮</div><p id="msgText">Acendendo as lanternas…</p></div></div>
+  <div id="viewport" hidden></div>
+  <nav id="nav" hidden>
+    <button id="prev" aria-label="Página anterior">‹</button>
+    <div class="bar"><i id="prog"></i></div>
+    <button id="next" aria-label="Próxima página">›</button>
+  </nav>
+</div>
+<script>
+(async()=>{
+const EXP=new Date('2026-12-26T23:59:59+09:00');
+const SK='mirai-lanternas-k';
+const $=id=>document.getElementById(id);
+const say=t=>{$('msgText').textContent=t;$('msg').hidden=false};
+
+// pega a chave do link e tira ela da barra de endereço
+let key=null;
+const m=location.hash.match(/k=([A-Za-z0-9_-]+)/);
+if(m){key=m[1];try{sessionStorage.setItem(SK,key)}catch(e){}history.replaceState(null,'',location.pathname)}
+else{try{key=sessionStorage.getItem(SK)}catch(e){}}
+
+if(Date.now()>EXP){say('Este gibi ficou disponível até 26 de dezembro. Obrigada por ler com a gente!');return}
+if(!key){say('Este gibi abre pelo link enviado no grupo do Mirai Kokoro Project.');return}
+
+let data;
+try{
+  const b64=key.replace(/-/g,'+').replace(/_/g,'/')+'=='.slice(0,(4-key.length%4)%4);
+  const raw=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+  const ck=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  const res=await fetch('conteudo.bin',{cache:'no-store'});
+  if(!res.ok)throw 0;
+  const buf=new Uint8Array(await res.arrayBuffer());
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12),additionalData:new TextEncoder().encode('mirai-lanternas')},ck,buf.slice(12));
+  data=JSON.parse(new TextDecoder().decode(plain));
+}catch(e){say('Este link não está completo. Abra o gibi pelo link enviado no grupo do Mirai Kokoro Project.');return}
+if(Date.now()>new Date(data.exp)){say('Este gibi ficou disponível até 26 de dezembro. Obrigada por ler com a gente!');return}
+
+const pages=data.pages,N=pages.length,vp=$('viewport');
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const NAMES={k:'Kenji',l:'Lanterninha',m:'Menina'};
+const els=pages.map((p,i)=>{
+  const d=document.createElement('section');d.className='page right'+(p.end?' end':'');
+  let h='';
+  if(p.title)h+='<h1 class="title"><small>MIRAI KOKORO PROJECT</small>O festival das lanternas dançantes</h1>';
+  if(p.img)h+='<canvas class="pic"></canvas>';
+  if(p.end)h+='<div class="flame">🏮</div>';
+  h+='<div class="card">';
+  for(const [t,s] of p.blocks){
+    if(t==='n')h+=`<p>${esc(s)}</p>`;
+    else if(t==='s')h+=`<div class="snd">${esc(s)}</div>`;
+    else if(t==='f')h+=`<div class="fin">${esc(s)}</div>`;
+    else if(t==='h')h+=`<h2>${esc(s)}</h2>`;
+    else if(t==='q')h+=`<div class="q">${esc(s)}</div>`;
+    else h+=`<div class="bub ${t}"><b>${NAMES[t]}</b><p>${esc(s)}</p></div>`;
+  }
+  h+='</div>';
+  if(i===0)h+='<div class="hint">Deslize para o lado ou toque na seta ›</div>';
+  if(p.end)h+='<button class="again">↺ Ler de novo</button><div class="sig">MIRAI KOKORO PROJECT</div>';
+  d.innerHTML=h;vp.appendChild(d);
+  if(p.img){
+    const c=d.querySelector('canvas'),im=new Image();
+    im.onload=()=>{c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0)};
+    im.src=p.img;p.img=null;
+  }
+  return d;
+});
+vp.querySelector('.again').onclick=()=>go(0);
+
+let cur=0;
+function go(n){
+  if(n<0||n>=N)return;
+  els.forEach((e,i)=>{e.classList.toggle('left',i<n);e.classList.toggle('right',i>n);if(i===n)e.scrollTop=0});
+  cur=n;$('count').textContent=`${n+1} / ${N}`;$('prog').style.width=`${(n+1)/N*100}%`;
+  $('prev').disabled=n===0;$('next').disabled=n===N-1;
+}
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let sx=0,sy=0,t0=0;
+vp.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;t0=Date.now()},{passive:true});
+vp.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3&&Date.now()-t0<800)go(cur+(dx<0?1:-1))},{passive:true});
+addEventListener('dragstart',e=>e.preventDefault());
+
+$('msg').hidden=true;vp.hidden=false;$('nav').hidden=false;$('count').hidden=false;
+requestAnimationFrame(()=>go(0));
+})();
+</script>
+</body>
+</html>
