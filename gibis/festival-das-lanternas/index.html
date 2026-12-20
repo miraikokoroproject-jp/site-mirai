@@ -80,6 +80,8 @@ nav button:disabled{opacity:.25}
 .num{font-size:54px;font-weight:900;color:#e0662f;line-height:1;min-height:56px}
 .go{border:0;border-radius:30px;background:#153552;color:#fff4dc;font:900 19px Nunito,sans-serif;padding:13px 26px;margin-top:8px}
 .go[hidden]{display:none}
+.vir{font-size:19px!important;line-height:1.45}.vir strong{color:#c9862f}
+.end h2{margin-top:10px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -146,6 +148,7 @@ const els=pages.map((p,i)=>{
     t==='h'?`<h2>${esc(s)}</h2>`:
     t==='q'?`<div class="q">${esc(s)}</div>`:
     t==='b'?BREATH:
+    t==='v'?(()=>{const [a,b]=s.split('|');return `<p class="vir"><strong>🌟 ${esc(a)}:</strong> ${esc(b)}</p>`})():
     `<div class="bub ${t}"><b>${NAMES[t]}</b><p>${esc(s)}</p></div>`).join('');
   if(p.end)h+='<div class="card">'+body+'</div>';
   else h+='<div class="txt">'+body+'</div>';
