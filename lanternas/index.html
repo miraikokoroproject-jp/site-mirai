@@ -168,14 +168,14 @@ const br=vp.querySelector('.breath');
 if(br){
   const lamp=br.querySelector('.lamp'),ph=br.querySelector('.phase'),nu=br.querySelector('.num'),bt=br.querySelector('.go');
   let timer=null,musOn=true;
-  const au=new Audio('musica-japao3.mp3');au.preload='auto';
+  const au=new Audio('musica-japao4.mp3');au.preload='auto';
   const mb=br.querySelector('.mus');
   mb.onclick=()=>{musOn=!musOn;mb.textContent='🎵 Música: '+(musOn?'ligada':'desligada');if(!musOn&&!au.paused){stop();br.stop()}};
   const stop=()=>{clearTimeout(timer);lamp.classList.remove('on');au.pause();au.currentTime=0};
   const EV=[[0,'Preparados?','']];
   [3,2,1].forEach((n,i)=>EV.push([1+i,'Preparados?',n]));
-  for(let c=0;c<4;c++)for(let k=0;k<8;k++)EV.push([4+8*c+k,k<4?'Inspire pelo nariz…':'Solte pelo nariz…',k%4+1,k===0?'on':k===4?'off':null]);
-  EV.push([36,'A chama ficou tranquila 🏮','','off','end']);
+  for(let c=0;c<8;c++)for(let k=0;k<8;k++)EV.push([4+8*c+k,k<4?'Inspire pelo nariz…':'Solte pelo nariz…',k%4+1,k===0?'on':k===4?'off':null]);
+  EV.push([68,'A chama ficou tranquila 🏮','','off','end']);
   bt.onclick=()=>{
     bt.hidden=true;setTimeout(checkMore,50);
     let i=0,t0=performance.now(),useAu=false;
