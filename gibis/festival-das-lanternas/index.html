@@ -168,31 +168,31 @@ const br=vp.querySelector('.breath');
 if(br){
   const lamp=br.querySelector('.lamp'),ph=br.querySelector('.phase'),nu=br.querySelector('.num'),bt=br.querySelector('.go');
   let timer=null,musOn=true;
-  const au=new Audio('musica-japao2.mp3');au.preload='auto';
+  const au=new Audio('musica-japao3.mp3');au.preload='auto';
   const mb=br.querySelector('.mus');
-  mb.onclick=()=>{musOn=!musOn;mb.textContent='🎵 Música: '+(musOn?'ligada':'desligada');if(!musOn)au.pause()};
+  mb.onclick=()=>{musOn=!musOn;mb.textContent='🎵 Música: '+(musOn?'ligada':'desligada');if(!musOn&&!au.paused){stop();br.stop()}};
   const stop=()=>{clearTimeout(timer);lamp.classList.remove('on');au.pause();au.currentTime=0};
+  const EV=[[0,'Preparados?','']];
+  [3,2,1].forEach((n,i)=>EV.push([1+i,'Preparados?',n]));
+  for(let c=0;c<4;c++)for(let k=0;k<8;k++)EV.push([4+8*c+k,k<4?'Inspire pelo nariz…':'Solte pelo nariz…',k%4+1,k===0?'on':k===4?'off':null]);
+  EV.push([36,'A chama ficou tranquila 🏮','','off','end']);
   bt.onclick=()=>{
-    bt.hidden=true;setTimeout(checkMore,50);let cycle=0,step=0;
-    if(musOn){try{au.currentTime=0;au.play().catch(()=>{})}catch(e){}}
-    const tick=()=>{
-      const inh=step<4,n=step%4+1;
-      if(step===0)lamp.classList.add('on');
-      if(step===4)lamp.classList.remove('on');
-      ph.textContent=inh?'Inspire pelo nariz…':'Solte pelo nariz…';
-      nu.textContent=n;
-      step++;
-      if(step===8){step=0;cycle++}
-      if(cycle===4){timer=setTimeout(()=>{ph.textContent='A chama ficou tranquila 🏮';nu.textContent='';bt.textContent='↺ Fazer de novo';bt.hidden=false;checkMore()},1000);return}
-      timer=setTimeout(tick,1000);
+    bt.hidden=true;setTimeout(checkMore,50);
+    let i=0,t0=performance.now(),useAu=false;
+    if(musOn){try{au.currentTime=0;const pr=au.play();useAu=true;if(pr)pr.catch(()=>{useAu=false;t0=performance.now()})}catch(e){useAu=false}}
+    const now=()=>useAu&&!au.paused?au.currentTime:(performance.now()-t0)/1000;
+    const loop=()=>{
+      const t=now();
+      while(i<EV.length&&EV[i][0]<=t){
+        const [,p1,n1,l1,end]=EV[i];ph.textContent=p1;nu.textContent=n1;
+        if(l1==='on')lamp.classList.add('on');if(l1==='off')lamp.classList.remove('on');
+        i++;
+        if(end){bt.textContent='↺ Fazer de novo';bt.hidden=false;checkMore();return}
+      }
+      timer=setTimeout(loop,30);
     };
     ph.textContent='Preparados?';nu.textContent='';
-    const cd=[3,2,1];let ci=0;
-    const count=()=>{
-      if(ci<3){ph.textContent='Preparados?';nu.textContent=cd[ci];ci++;timer=setTimeout(count,1000)}
-      else tick();
-    };
-    timer=setTimeout(count,1000);
+    if(useAu&&au.paused){au.addEventListener('playing',function f(){au.removeEventListener('playing',f);loop()})}else loop();
   };
   br.stop=()=>{stop();ph.textContent='Pronto para começar?';nu.textContent='';bt.textContent='▶ Começar';bt.hidden=false};
 }
