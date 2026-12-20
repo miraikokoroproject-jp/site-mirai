@@ -103,7 +103,7 @@ nav button:disabled{opacity:.25}
 </div>
 <script>
 (async()=>{
-const EXP=new Date('2026-12-31T23:59:59+09:00');
+const EXP=new Date('2027-01-31T23:59:59+09:00');
 const SK='mirai-lanternas-k';
 const $=id=>document.getElementById(id);
 const say=t=>{$('msgText').textContent=t;$('msg').hidden=false};
@@ -114,7 +114,7 @@ const m=location.hash.match(/k=([A-Za-z0-9_-]+)/);
 if(m){key=m[1];try{localStorage.setItem(SK,key)}catch(e){}try{sessionStorage.setItem(SK,key)}catch(e){}history.replaceState(null,'',location.pathname)}
 else{try{key=localStorage.getItem(SK)||sessionStorage.getItem(SK)}catch(e){}}
 
-if(Date.now()>EXP){say('Este gibi ficou disponível até 31 de dezembro. Obrigada por ler com a gente!');return}
+if(Date.now()>EXP){say('Este gibi ficou disponível até 31 de janeiro. Obrigada por ler com a gente!');return}
 if(!key){say('Este gibi abre pelo link enviado no grupo do Mirai Kokoro Project.');return}
 
 let data;
@@ -128,7 +128,7 @@ try{
   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12),additionalData:new TextEncoder().encode('mirai-lanternas')},ck,buf.slice(12));
   data=JSON.parse(new TextDecoder().decode(plain));
 }catch(e){say('Este link não está completo. Abra o gibi pelo link enviado no grupo do Mirai Kokoro Project.');return}
-if(Date.now()>new Date(data.exp)){say('Este gibi ficou disponível até 31 de dezembro. Obrigada por ler com a gente!');return}
+if(Date.now()>new Date(data.exp)){say('Este gibi ficou disponível até 31 de janeiro. Obrigada por ler com a gente!');return}
 
 const pages=data.pages,N=pages.length,vp=$('viewport');
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
