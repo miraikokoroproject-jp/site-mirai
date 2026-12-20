@@ -168,7 +168,7 @@ const br=vp.querySelector('.breath');
 if(br){
   const lamp=br.querySelector('.lamp'),ph=br.querySelector('.phase'),nu=br.querySelector('.num'),bt=br.querySelector('.go');
   let timer=null,musOn=true;
-  const au=new Audio('respiracao.mp3');au.preload='auto';
+  const au=new Audio('musica-japao.mp3');au.preload='auto';
   const mb=br.querySelector('.mus');
   mb.onclick=()=>{musOn=!musOn;mb.textContent='🎵 Música: '+(musOn?'ligada':'desligada');if(!musOn)au.pause()};
   const stop=()=>{clearTimeout(timer);lamp.classList.remove('on');au.pause();au.currentTime=0};
