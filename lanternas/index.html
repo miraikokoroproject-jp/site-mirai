@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="theme-color" content="#10283f">
+<title>O festival das lanternas dançantes · Mirai Kokoro Project</title>
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:#10283f radial-gradient(120% 60% at 50% 0%,#24496b 0%,#10283f 60%,#0b1e30 100%) fixed;
+  color:#26384a;overflow:hidden;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+}
+#app{height:100dvh;display:flex;flex-direction:column;max-width:760px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 8px;color:#f4e6cf}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:1.5px;font-size:13px}
+.brand img{width:30px;height:30px;filter:grayscale(1) invert(1) brightness(2.5);mix-blend-mode:screen}
+.count{font-weight:900;font-size:17px;background:rgba(255,255,255,.12);padding:5px 14px;border-radius:20px}
+#viewport{flex:1;position:relative;overflow:hidden;touch-action:pan-y}
+.page{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 18px;
+  transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .38s;will-change:transform}
+.page.left{transform:translateX(-100%);opacity:0}
+.page.right{transform:translateX(100%);opacity:0}
+.title{font-weight:900;color:#f6c66b;font-size:clamp(28px,7.6vw,42px);line-height:1.08;text-align:center;margin:6px 6px 14px;text-shadow:0 2px 14px rgba(246,160,60,.35)}
+.title small{display:block;font-size:14px;letter-spacing:3px;color:#f4e6cf;font-weight:800;margin-bottom:6px;text-shadow:none}
+.frame{position:relative}
+canvas.pic{display:block;width:100%;aspect-ratio:2/3;background:#24496b;pointer-events:none}
+.frame .title{position:absolute;top:0;left:0;right:0;margin:0;padding:14px 12px 46px;background:linear-gradient(#10283fe6 40%,#10283f00)}
+.txt{position:relative;margin-top:-30%;padding:70px 14px 6px;background:linear-gradient(#10283f00,#10283fd9 70px,#10283f 150px)}
+.txt>p{color:#fff7e8;font-size:20px;line-height:1.45;font-weight:800;margin:0 4px 12px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.card{background:#fff9ef;border-radius:20px;margin-top:14px;padding:18px 18px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.card p{font-size:21px;line-height:1.5;font-weight:700;margin-bottom:12px}
+.bub{position:relative;border-radius:18px;padding:12px 15px 12px;margin:6px 0 16px;border:2.5px solid}
+.bub p{margin:0;font-size:20px;line-height:1.42;font-weight:700}
+.bub b{position:absolute;top:-13px;left:14px;font-size:14px;font-weight:900;padding:1px 10px;border-radius:10px;color:#fff;letter-spacing:.5px}
+.k{background:#e6f0fb;border-color:#3a6c9c}.k b{background:#3a6c9c}
+.l{background:#fff0df;border-color:#e0662f}.l b{background:#e0662f}
+.m{background:#fde9ef;border-color:#cf6d8c}.m b{background:#cf6d8c}
+.snd{font-size:44px;font-weight:900;font-style:italic;color:#9fd0ff;text-shadow:0 3px 10px rgba(0,0,0,.6);text-align:center;transform:rotate(-4deg);margin:2px 0 12px;letter-spacing:2px}
+.fin{font-size:32px;font-weight:900;color:#f6c66b;text-shadow:0 2px 12px rgba(246,160,60,.4);text-align:center;margin:10px 0 6px}
+.end{padding:8px 14px 18px}.end .card{margin-top:6px}
+.end h2{font-size:26px;font-weight:900;color:#153552;margin:4px 0 12px}
+.end h2+p{margin-top:0}
+.end .q{background:#153552;color:#fff4dc;border-radius:16px;padding:16px;font-size:22px;font-weight:800;text-align:center}
+.flame{font-size:48px;text-align:center;margin:8px 0 2px}
+.again{display:block;margin:18px auto 4px;border:0;border-radius:30px;background:#f6c66b;color:#153552;font:900 18px Nunito,sans-serif;padding:14px 28px}
+.sig{text-align:center;color:#f4e6cf;font-weight:800;font-size:14px;letter-spacing:2px;margin-top:16px;opacity:.85}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+nav button{width:64px;height:64px;border-radius:50%;border:0;background:#f6c66b;color:#153552;font-size:30px;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,.3);display:grid;place-items:center}
+nav button:disabled{opacity:.25}
+.bar{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#f6c66b;border-radius:8px;transition:width .3s}
+.hint{color:#f4e6cf;padding:0 14px;text-align:center;font-weight:700;font-size:15px;margin-top:10px;opacity:.8}
+#msg{flex:1;display:grid;place-items:center;padding:28px;text-align:center;color:#f4e6cf}
+#msg div{max-width:420px}
+#msg .flame{margin-bottom:14px}
+#msg p{font-size:21px;line-height:1.5;font-weight:700}
+.more{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#f6c66b;color:#153552;font-weight:900;font-size:16px;padding:8px 16px;border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,.35);pointer-events:none;transition:opacity .3s;z-index:5}
+
+.breath{text-align:center;margin:6px 0 18px}
+.lamp{width:150px;height:200px;margin:4px auto 0;position:relative}
+.lamp svg{width:100%;height:100%;overflow:visible}
+.lamp .glow{position:absolute;left:50%;top:56%;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,196,90,.85) 0%,rgba(255,150,60,.35) 40%,rgba(255,150,60,0) 70%);opacity:.12;transform:scale(.6);
+  transition:opacity 4s ease-in-out,transform 4s ease-in-out}
+.lamp .light{opacity:.25;transition:opacity 4s ease-in-out}
+.lamp.on .glow{opacity:1;transform:scale(1.05)}
+.lamp.on .light{opacity:1}
+.phase{font-size:26px;font-weight:900;color:#153552;margin-top:6px;min-height:36px}
+.num{font-size:54px;font-weight:900;color:#e0662f;line-height:1;min-height:56px}
+.go{border:0;border-radius:30px;background:#153552;color:#fff4dc;font:900 19px Nunito,sans-serif;padding:13px 26px;margin-top:8px}
+.go[hidden]{display:none}
+.vir{font-size:19px!important;line-height:1.45}.vir strong{color:#c9862f}
+.end h2{margin-top:10px}
+.mus{display:block;margin:12px auto 0;border:2px solid #153552;background:transparent;color:#153552;border-radius:22px;font:800 15px Nunito,sans-serif;padding:7px 16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body oncontextmenu="return false">
+<div id="app">
+  <header>
+    <div class="brand"><img src="../logo.png" alt="" draggable="false"><span>MIRAI KOKORO</span></div>
+    <div class="count" id="count" hidden></div>
+  </header>
+  <div id="msg"><div><div class="flame">🏮</div><p id="msgText">Acendendo as lanternas…</p></div></div>
+  <div id="viewport" hidden></div>
+  <div class="more" id="more" hidden>↓ continue lendo</div>
+  <nav id="nav" hidden>
+    <button id="prev" aria-label="Página anterior">‹</button>
+    <div class="bar"><i id="prog"></i></div>
+    <button id="next" aria-label="Próxima página">›</button>
+  </nav>
+</div>
+<script>
+(async()=>{
+const EXP=new Date('2026-12-31T23:59:59+09:00');
+const SK='mirai-lanternas-k';
+const $=id=>document.getElementById(id);
+const say=t=>{$('msgText').textContent=t;$('msg').hidden=false};
+
+// pega a chave do link e tira ela da barra de endereço
+let key=null;
+const m=location.hash.match(/k=([A-Za-z0-9_-]+)/);
+if(m){key=m[1];try{sessionStorage.setItem(SK,key)}catch(e){}history.replaceState(null,'',location.pathname)}
+else{try{key=sessionStorage.getItem(SK)}catch(e){}}
+
+if(Date.now()>EXP){say('Este gibi ficou disponível até 31 de dezembro. Obrigada por ler com a gente!');return}
+if(!key){say('Este gibi abre pelo link enviado no grupo do Mirai Kokoro Project.');return}
+
+let data;
+try{
+  const b64=key.replace(/-/g,'+').replace(/_/g,'/')+'=='.slice(0,(4-key.length%4)%4);
+  const raw=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+  const ck=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  const res=await fetch('conteudo.bin',{cache:'no-store'});
+  if(!res.ok)throw 0;
+  const buf=new Uint8Array(await res.arrayBuffer());
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12),additionalData:new TextEncoder().encode('mirai-lanternas')},ck,buf.slice(12));
+  data=JSON.parse(new TextDecoder().decode(plain));
+}catch(e){say('Este link não está completo. Abra o gibi pelo link enviado no grupo do Mirai Kokoro Project.');return}
+if(Date.now()>new Date(data.exp)){say('Este gibi ficou disponível até 31 de dezembro. Obrigada por ler com a gente!');return}
+
+const pages=data.pages,N=pages.length,vp=$('viewport');
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const NAMES={k:'Kenji',l:'Lanterninha',m:'Menina'};
+const BREATH='<div class="breath"><div class="lamp"><div class="glow"></div><svg viewBox="0 0 150 200"><defs><radialGradient id="lg" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".55" stop-color="#ff9a4a"/><stop offset="1" stop-color="#e2502a"/></radialGradient></defs><path d="M75 6v14" stroke="#7a5230" stroke-width="3"/><rect x="45" y="20" width="60" height="14" rx="4" fill="#2b2b2b"/><ellipse cx="75" cy="105" rx="62" ry="72" fill="#c9442a"/><ellipse class="light" cx="75" cy="105" rx="62" ry="72" fill="url(#lg)"/><g stroke="#a8361f" stroke-width="2" fill="none" opacity=".45"><path d="M17 70h116M14 90h122M13 110h124M15 130h120M20 150h110"/></g><rect x="45" y="172" width="60" height="14" rx="4" fill="#2b2b2b"/><circle cx="56" cy="100" r="7" fill="#2b1d16"/><circle cx="94" cy="100" r="7" fill="#2b1d16"/><circle cx="58" cy="97" r="2.2" fill="#fff"/><circle cx="96" cy="97" r="2.2" fill="#fff"/><ellipse cx="45" cy="118" rx="8" ry="5" fill="#ff8fa0" opacity=".7"/><ellipse cx="105" cy="118" rx="8" ry="5" fill="#ff8fa0" opacity=".7"/><path d="M66 120q9 9 18 0" stroke="#2b1d16" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="phase">Pronto para começar?</div><div class="num"></div><button class="go">▶ Começar</button><button class="mus" aria-pressed="true">🎵 Música: ligada</button></div>';
+const els=pages.map((p,i)=>{
+  const d=document.createElement('section');d.className='page right'+(p.end?' end':'');
+  let h='';
+  if(p.img){
+    h+='<div class="frame"><canvas class="pic"></canvas>';
+    if(p.title)h+='<h1 class="title"><small>MIRAI KOKORO PROJECT</small>O festival das lanternas dançantes</h1>';
+    h+='</div>';
+  }
+  const body=p.blocks.map(([t,s])=>
+    t==='n'?`<p>${esc(s)}</p>`:
+    t==='s'?`<div class="snd">${esc(s)}</div>`:
+    t==='f'?`<div class="fin">${esc(s)}</div>`:
+    t==='h'?`<h2>${esc(s)}</h2>`:
+    t==='q'?`<div class="q">${esc(s)}</div>`:
+    t==='b'?BREATH:
+    t==='v'?(()=>{const [a,b]=s.split('|');return `<p class="vir"><strong>🌟 ${esc(a)}:</strong> ${esc(b)}</p>`})():
+    `<div class="bub ${t}"><b>${NAMES[t]}</b><p>${esc(s)}</p></div>`).join('');
+  if(p.end)h+='<div class="card">'+body+'</div>';
+  else h+='<div class="txt">'+body+'</div>';
+  if(i===0)h+='<div class="hint">Deslize para o lado ou toque na seta ›</div>';
+  if(p.end)h+='<button class="again">↺ Ler de novo</button><div class="sig">MIRAI KOKORO PROJECT</div>';
+  d.innerHTML=h;vp.appendChild(d);
+  if(p.img){
+    const c=d.querySelector('canvas'),im=new Image();
+    im.onload=()=>{c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0)};
+    im.src=p.img;p.img=null;
+  }
+  return d;
+});
+vp.querySelector('.again').onclick=()=>go(0);
+const br=vp.querySelector('.breath');
+if(br){
+  const lamp=br.querySelector('.lamp'),ph=br.querySelector('.phase'),nu=br.querySelector('.num'),bt=br.querySelector('.go');
+  let timer=null,musOn=true;
+  const au=new Audio('musica-japao3.mp3');au.preload='auto';
+  const mb=br.querySelector('.mus');
+  mb.onclick=()=>{musOn=!musOn;mb.textContent='🎵 Música: '+(musOn?'ligada':'desligada');if(!musOn&&!au.paused){stop();br.stop()}};
+  const stop=()=>{clearTimeout(timer);lamp.classList.remove('on');au.pause();au.currentTime=0};
+  const EV=[[0,'Preparados?','']];
+  [3,2,1].forEach((n,i)=>EV.push([1+i,'Preparados?',n]));
+  for(let c=0;c<4;c++)for(let k=0;k<8;k++)EV.push([4+8*c+k,k<4?'Inspire pelo nariz…':'Solte pelo nariz…',k%4+1,k===0?'on':k===4?'off':null]);
+  EV.push([36,'A chama ficou tranquila 🏮','','off','end']);
+  bt.onclick=()=>{
+    bt.hidden=true;setTimeout(checkMore,50);
+    let i=0,t0=performance.now(),useAu=false;
+    if(musOn){try{au.currentTime=0;const pr=au.play();useAu=true;if(pr)pr.catch(()=>{useAu=false;t0=performance.now()})}catch(e){useAu=false}}
+    const now=()=>useAu&&!au.paused?au.currentTime:(performance.now()-t0)/1000;
+    const loop=()=>{
+      const t=now();
+      while(i<EV.length&&EV[i][0]<=t){
+        const [,p1,n1,l1,end]=EV[i];ph.textContent=p1;nu.textContent=n1;
+        if(l1==='on')lamp.classList.add('on');if(l1==='off')lamp.classList.remove('on');
+        i++;
+        if(end){bt.textContent='↺ Fazer de novo';bt.hidden=false;checkMore();return}
+      }
+      timer=setTimeout(loop,30);
+    };
+    ph.textContent='Preparados?';nu.textContent='';
+    if(useAu&&au.paused){au.addEventListener('playing',function f(){au.removeEventListener('playing',f);loop()})}else loop();
+  };
+  br.stop=()=>{stop();ph.textContent='Pronto para começar?';nu.textContent='';bt.textContent='▶ Começar';bt.hidden=false};
+}
+
+
+let cur=0;
+function go(n){
+  if(n<0||n>=N)return;
+  els.forEach((e,i)=>{e.classList.toggle('left',i<n);e.classList.toggle('right',i>n);if(i===n)e.scrollTop=0});
+  if(br&&n!==N-1)br.stop();
+  cur=n;$('count').textContent=`${n+1} / ${N}`;$('prog').style.width=`${(n+1)/N*100}%`;
+  $('prev').disabled=n===0;$('next').disabled=n===N-1;
+  setTimeout(checkMore,420);
+}
+function checkMore(){const e=els[cur];$('more').hidden=!(e.scrollHeight-e.clientHeight-e.scrollTop>40)}
+els.forEach(e=>e.addEventListener('scroll',()=>{if(e===els[cur])checkMore()},{passive:true}));
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let sx=0,sy=0,t0=0;
+vp.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;t0=Date.now()},{passive:true});
+vp.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3&&Date.now()-t0<800)go(cur+(dx<0?1:-1))},{passive:true});
+addEventListener('dragstart',e=>e.preventDefault());
+
+$('msg').hidden=true;vp.hidden=false;$('nav').hidden=false;$('count').hidden=false;
+requestAnimationFrame(()=>go(0));
+})();
+</script>
+</body>
+</html>
