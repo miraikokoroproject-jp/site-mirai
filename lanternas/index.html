@@ -111,8 +111,8 @@ const say=t=>{$('msgText').textContent=t;$('msg').hidden=false};
 // pega a chave do link e tira ela da barra de endereço
 let key=null;
 const m=location.hash.match(/k=([A-Za-z0-9_-]+)/);
-if(m){key=m[1];try{sessionStorage.setItem(SK,key)}catch(e){}history.replaceState(null,'',location.pathname)}
-else{try{key=sessionStorage.getItem(SK)}catch(e){}}
+if(m){key=m[1];try{localStorage.setItem(SK,key)}catch(e){}try{sessionStorage.setItem(SK,key)}catch(e){}history.replaceState(null,'',location.pathname)}
+else{try{key=localStorage.getItem(SK)||sessionStorage.getItem(SK)}catch(e){}}
 
 if(Date.now()>EXP){say('Este gibi ficou disponível até 31 de dezembro. Obrigada por ler com a gente!');return}
 if(!key){say('Este gibi abre pelo link enviado no grupo do Mirai Kokoro Project.');return}
