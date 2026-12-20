@@ -82,6 +82,7 @@ nav button:disabled{opacity:.25}
 .go[hidden]{display:none}
 .vir{font-size:19px!important;line-height:1.45}.vir strong{color:#c9862f}
 .end h2{margin-top:10px}
+.mus{display:block;margin:12px auto 0;border:2px solid #153552;background:transparent;color:#153552;border-radius:22px;font:800 15px Nunito,sans-serif;padding:7px 16px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -132,7 +133,7 @@ if(Date.now()>new Date(data.exp)){say('Este gibi ficou disponível até 31 de de
 const pages=data.pages,N=pages.length,vp=$('viewport');
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const NAMES={k:'Kenji',l:'Lanterninha',m:'Menina'};
-const BREATH='<div class="breath"><div class="lamp"><div class="glow"></div><svg viewBox="0 0 150 200"><defs><radialGradient id="lg" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".55" stop-color="#ff9a4a"/><stop offset="1" stop-color="#e2502a"/></radialGradient></defs><path d="M75 6v14" stroke="#7a5230" stroke-width="3"/><rect x="45" y="20" width="60" height="14" rx="4" fill="#2b2b2b"/><ellipse cx="75" cy="105" rx="62" ry="72" fill="#c9442a"/><ellipse class="light" cx="75" cy="105" rx="62" ry="72" fill="url(#lg)"/><g stroke="#a8361f" stroke-width="2" fill="none" opacity=".45"><path d="M17 70h116M14 90h122M13 110h124M15 130h120M20 150h110"/></g><rect x="45" y="172" width="60" height="14" rx="4" fill="#2b2b2b"/><circle cx="56" cy="100" r="7" fill="#2b1d16"/><circle cx="94" cy="100" r="7" fill="#2b1d16"/><circle cx="58" cy="97" r="2.2" fill="#fff"/><circle cx="96" cy="97" r="2.2" fill="#fff"/><ellipse cx="45" cy="118" rx="8" ry="5" fill="#ff8fa0" opacity=".7"/><ellipse cx="105" cy="118" rx="8" ry="5" fill="#ff8fa0" opacity=".7"/><path d="M66 120q9 9 18 0" stroke="#2b1d16" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="phase">Pronto para começar?</div><div class="num"></div><button class="go">▶ Começar</button></div>';
+const BREATH='<div class="breath"><div class="lamp"><div class="glow"></div><svg viewBox="0 0 150 200"><defs><radialGradient id="lg" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".55" stop-color="#ff9a4a"/><stop offset="1" stop-color="#e2502a"/></radialGradient></defs><path d="M75 6v14" stroke="#7a5230" stroke-width="3"/><rect x="45" y="20" width="60" height="14" rx="4" fill="#2b2b2b"/><ellipse cx="75" cy="105" rx="62" ry="72" fill="#c9442a"/><ellipse class="light" cx="75" cy="105" rx="62" ry="72" fill="url(#lg)"/><g stroke="#a8361f" stroke-width="2" fill="none" opacity=".45"><path d="M17 70h116M14 90h122M13 110h124M15 130h120M20 150h110"/></g><rect x="45" y="172" width="60" height="14" rx="4" fill="#2b2b2b"/><circle cx="56" cy="100" r="7" fill="#2b1d16"/><circle cx="94" cy="100" r="7" fill="#2b1d16"/><circle cx="58" cy="97" r="2.2" fill="#fff"/><circle cx="96" cy="97" r="2.2" fill="#fff"/><ellipse cx="45" cy="118" rx="8" ry="5" fill="#ff8fa0" opacity=".7"/><ellipse cx="105" cy="118" rx="8" ry="5" fill="#ff8fa0" opacity=".7"/><path d="M66 120q9 9 18 0" stroke="#2b1d16" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="phase">Pronto para começar?</div><div class="num"></div><button class="go">▶ Começar</button><button class="mus" aria-pressed="true">🎵 Música: ligada</button></div>';
 const els=pages.map((p,i)=>{
   const d=document.createElement('section');d.className='page right'+(p.end?' end':'');
   let h='';
@@ -166,10 +167,14 @@ vp.querySelector('.again').onclick=()=>go(0);
 const br=vp.querySelector('.breath');
 if(br){
   const lamp=br.querySelector('.lamp'),ph=br.querySelector('.phase'),nu=br.querySelector('.num'),bt=br.querySelector('.go');
-  let timer=null;
-  const stop=()=>{clearTimeout(timer);lamp.classList.remove('on')};
+  let timer=null,musOn=true;
+  const au=new Audio('respiracao.mp3');au.preload='auto';
+  const mb=br.querySelector('.mus');
+  mb.onclick=()=>{musOn=!musOn;mb.textContent='🎵 Música: '+(musOn?'ligada':'desligada');if(!musOn)au.pause()};
+  const stop=()=>{clearTimeout(timer);lamp.classList.remove('on');au.pause();au.currentTime=0};
   bt.onclick=()=>{
     bt.hidden=true;setTimeout(checkMore,50);let cycle=0,step=0;
+    if(musOn){try{au.currentTime=0;au.play().catch(()=>{})}catch(e){}}
     const tick=()=>{
       const inh=step<4,n=step%4+1;
       if(step===0)lamp.classList.add('on');
@@ -178,7 +183,7 @@ if(br){
       nu.textContent=n;
       step++;
       if(step===8){step=0;cycle++}
-      if(cycle===3){timer=setTimeout(()=>{ph.textContent='A chama ficou tranquila 🏮';nu.textContent='';bt.textContent='↺ Fazer de novo';bt.hidden=false;checkMore()},1000);return}
+      if(cycle===4){timer=setTimeout(()=>{ph.textContent='A chama ficou tranquila 🏮';nu.textContent='';bt.textContent='↺ Fazer de novo';bt.hidden=false;checkMore()},1000);return}
       timer=setTimeout(tick,1000);
     };
     tick();
