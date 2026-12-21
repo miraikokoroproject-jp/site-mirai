@@ -508,23 +508,19 @@ function cartaoEncontro(e, comAdmin) {
     }
   }
   {
-    const temAlgo = e.pagina || e.materialLink;
-    const b = bloco("📖", "Material para ler", e.pagina ? "A aula completa, escrita" : (e.materialLink ? "Abre em uma nova aba" : "Em breve"));
+    const temAudio = e.audioPartes > 0 || e.audioLink;
+    const temAlgo = e.pagina || e.materialLink || temAudio;
+    const dica = e.pagina && temAudio ? "A aula completa: ler ou ouvir em podcast" : (e.pagina ? "A aula completa, escrita" : (temAudio ? "Ouvir em podcast" : (e.materialLink ? "Abre em uma nova aba" : "Em breve")));
+    const b = bloco("📖", "Material para ler", dica);
     if (e.pagina) {
-      const ler = el("button", { textContent: "Ler a aula" });
+      const ler = el("button", { textContent: "📖 Ler a aula" });
       ler.onclick = () => abrirAula(e);
       b.append(el("div", { className: "acao" }, ler));
     }
+    if (e.audioPartes > 0) b.append(playerInterno(e));
+    else if (e.audioLink) b.append(botao(linkVer(e.audioLink), "▶ Ouvir o podcast"));
     if (e.materialLink) b.append(botao(linkVer(e.materialLink), "Abrir material"));
     if (!temAlgo) b.append(emBreve("O material deste encontro vai aparecer aqui."));
-    corpo.append(b);
-  }
-  {
-    const b = bloco("🎧", "Ouvir em podcast", (e.audioPartes || e.audioLink) ? "O mesmo conteúdo, em áudio" : "Em breve");
-    if (e.audioPartes > 0) b.append(playerInterno(e));
-    else if (e.audioLink && linkPlayer(e.audioLink)) b.append(el("div", { className: "audio" }, el("iframe", { src: linkPlayer(e.audioLink), title: "Áudio do encontro", allow: "autoplay" })));
-    else if (e.audioLink) b.append(botao(e.audioLink, "Ouvir o podcast"));
-    else b.append(emBreve("O áudio deste encontro vai aparecer aqui."));
     corpo.append(b);
   }
   if (!comAdmin) {
