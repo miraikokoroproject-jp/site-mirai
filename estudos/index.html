@@ -121,6 +121,7 @@ button:disabled{opacity:.55;cursor:default}
 .leitor{position:fixed;inset:0;z-index:50;background:#f4ede4;display:flex;flex-direction:column}
 .leitorTopo{padding:10px 14px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(30,48,59,.08)}
 .leitor iframe{flex:1;width:100%;border:0;background:#f4ede4}
+.leitorTopo{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.leitorTopo .tocador{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:0}.leitorTopo .tocador button{background:#153b67;min-width:200px;font-size:18px}.leitorTopo .tocador .tempo{font-weight:700;color:var(--navy);font-size:17px}.leitorTopo .tocador .ajuda{margin:0}
 @media(min-width:700px){.topo .arteWrap{max-width:none}.topo .arteWrap picture{display:block}.topo .arte{width:100%;max-width:none;height:clamp(380px,40vw,640px);object-fit:cover}}
 @media(max-width:699px){
 .barra{border-radius:20px;padding:14px 16px;flex-direction:column;align-items:stretch;gap:10px;text-align:center}
@@ -415,8 +416,12 @@ function abrirAula(e) {
   const fr = el("iframe", { title: e.titulo || "Aula" });
   fr.setAttribute("sandbox", "allow-scripts allow-popups");
   fr.srcdoc = e.pagina;
-  v.append(el("div", { className: "leitorTopo" }, voltar), fr);
-  const fechar = () => { v.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", tecla); };
+  const topo = el("div", { className: "leitorTopo" }, voltar);
+  let lugar = null;
+  const jog = e.audioPartes > 0 ? playerInterno(e) : null;
+  if (jog) { lugar = document.createComment("podcast"); if (jog.parentNode) jog.parentNode.replaceChild(lugar, jog); topo.append(jog); }
+  v.append(topo, fr);
+  const fechar = () => { if (jog && lugar && lugar.parentNode) lugar.parentNode.replaceChild(jog, lugar); v.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", tecla); };
   const tecla = ev => { if (ev.key === "Escape") fechar(); };
   voltar.onclick = fechar;
   document.addEventListener("keydown", tecla);
@@ -426,8 +431,11 @@ function abrirAula(e) {
 
 /* ---------- ENCONTROS (lista) ---------- */
 const PEDACO_AUDIO = 700000;
+const jogadores = {};
 function playerInterno(e) {
+  if (jogadores[e.id]) return jogadores[e.id];
   const area = el("div", { className: "acao tocador" });
+  jogadores[e.id] = area;
   const tocar = el("button", { textContent: "▶ Ouvir o podcast" });
   const tempo = el("span", { className: "tempo" });
   const info = el("p", { className: "ajuda" });
