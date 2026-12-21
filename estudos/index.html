@@ -109,6 +109,7 @@ button:disabled{opacity:.55;cursor:default}
 .bloco .audio{margin:0 12px 12px;border-radius:12px;overflow:hidden}
 .bloco .acao{padding:0 16px 16px}
 .bloco .acao .btn{background:var(--cor,#153b67)}
+.bloco .tocador{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.bloco .tocador button{background:var(--cor,#153b67);min-width:200px;font-size:18px}.bloco .tocador .tempo{font-weight:700;color:var(--navy);font-size:17px}.bloco .tocador .ajuda{flex-basis:100%;margin:0}
 .duvidas{background:linear-gradient(160deg,#fff,#f3f7fc)}
 .duvidas .chat{background:#fff;border:1.5px dashed #b9c8dc}
 .duvidas h2::before{content:"💬 "}
@@ -426,22 +427,30 @@ function abrirAula(e) {
 /* ---------- ENCONTROS (lista) ---------- */
 const PEDACO_AUDIO = 700000;
 function playerInterno(e) {
-  const area = el("div", { className: "acao" });
+  const area = el("div", { className: "acao tocador" });
   const tocar = el("button", { textContent: "▶ Ouvir o podcast" });
+  const tempo = el("span", { className: "tempo" });
   const info = el("p", { className: "ajuda" });
+  const audio = new Audio();
+  const mmss = t => { t = Math.floor(t || 0); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+  let pronto = false;
+  audio.addEventListener("timeupdate", () => { tempo.textContent = mmss(audio.currentTime) + " de " + mmss(audio.duration); });
+  audio.addEventListener("ended", () => { tocar.textContent = "▶ Ouvir de novo"; });
+  audio.addEventListener("pause", () => { if (!audio.ended) tocar.textContent = "▶ Continuar"; });
+  audio.addEventListener("play", () => { tocar.textContent = "⏸ Pausar"; });
   tocar.onclick = async () => {
+    if (pronto) { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); return; }
     tocar.disabled = true; info.textContent = "Carregando o áudio…";
     try {
       const partes = await Promise.all(Array.from({ length: e.audioPartes }, (_, i) => getDoc(doc(db, "formacaoAudios", e.id, "partes", String(i)))));
       const b64 = partes.map(s => (s.data() || {}).d || "").join("");
       const blob = await (await fetch("data:" + (e.audioTipo || "audio/mpeg") + ";base64," + b64)).blob();
-      const audio = el("audio", { controls: true, src: URL.createObjectURL(blob) });
-      audio.style.width = "100%";
-      area.replaceChildren(audio);
-      audio.play().catch(() => {});
+      audio.src = URL.createObjectURL(blob);
+      pronto = true; info.textContent = ""; tocar.disabled = false;
+      audio.play().catch(() => { tocar.textContent = "▶ Ouvir o podcast"; });
     } catch { tocar.disabled = false; info.textContent = "Não foi possível carregar o áudio agora. Tente de novo daqui a pouco."; }
   };
-  area.append(tocar, info);
+  area.append(tocar, tempo, info);
   return area;
 }
 function arquivoEmBase64(arq) {
