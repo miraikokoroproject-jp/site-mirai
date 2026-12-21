@@ -250,7 +250,10 @@ button:disabled{opacity:.55;cursor:default}
           <label for="encPagina">Página da aula (arquivo que o Claude preparou)</label>
           <input id="encPagina" type="file" accept=".html,text/html">
           <p class="ajuda" id="encPaginaInfo">Escolha o arquivo da aula. Ele fica guardado aqui dentro e só abre com login.</p>
-          <label for="encAudio">Link do áudio em podcast (Google Drive)</label>
+          <label for="encAudioArq">Áudio do podcast (arquivo)</label>
+          <input id="encAudioArq" type="file" accept="audio/*,.mp3,.m4a">
+          <p class="ajuda" id="encAudioInfo">Escolha o arquivo do podcast. Ele fica guardado aqui dentro e só toca para quem entrou com login e está na sua lista.</p>
+          <label for="encAudio">Link do áudio em podcast (Google Drive, opcional)</label>
           <input id="encAudio" placeholder="Cole aqui o link do áudio no Drive">
           <p class="ajuda">Para subir o vídeo, o PDF ou o áudio: coloque o arquivo na pasta da Formação no Google Drive, copie o link e cole aqui. Pode deixar vazio o que ainda não tiver. No Drive, compartilhe a pasta da Formação só com o e-mail de cada participante. Assim o material não fica aberto para qualquer pessoa.</p>
           <div class="row">
@@ -421,6 +424,29 @@ function abrirAula(e) {
 }
 
 /* ---------- ENCONTROS (lista) ---------- */
+const PEDACO_AUDIO = 700000;
+function playerInterno(e) {
+  const area = el("div", { className: "acao" });
+  const tocar = el("button", { textContent: "▶ Ouvir o podcast" });
+  const info = el("p", { className: "ajuda" });
+  tocar.onclick = async () => {
+    tocar.disabled = true; info.textContent = "Carregando o áudio…";
+    try {
+      const partes = await Promise.all(Array.from({ length: e.audioPartes }, (_, i) => getDoc(doc(db, "formacaoAudios", e.id, "partes", String(i)))));
+      const b64 = partes.map(s => (s.data() || {}).d || "").join("");
+      const blob = await (await fetch("data:" + (e.audioTipo || "audio/mpeg") + ";base64," + b64)).blob();
+      const audio = el("audio", { controls: true, src: URL.createObjectURL(blob) });
+      audio.style.width = "100%";
+      area.replaceChildren(audio);
+      audio.play().catch(() => {});
+    } catch { tocar.disabled = false; info.textContent = "Não foi possível carregar o áudio agora. Tente de novo daqui a pouco."; }
+  };
+  area.append(tocar, info);
+  return area;
+}
+function arquivoEmBase64(arq) {
+  return new Promise((ok, erro) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1] || ""); r.onerror = erro; r.readAsDataURL(arq); });
+}
 function bloco(icone, titulo, dica) {
   const b = el("div", { className: "bloco" });
   b.append(el("div", { className: "tit" }, el("span", { className: "ic", textContent: icone }), el("span", {}, titulo, el("small", { textContent: dica }))));
@@ -477,8 +503,9 @@ function cartaoEncontro(e, comAdmin) {
     corpo.append(b);
   }
   {
-    const b = bloco("🎧", "Ouvir em podcast", e.audioLink ? "O mesmo conteúdo, em áudio" : "Em breve");
-    if (e.audioLink && linkPlayer(e.audioLink)) b.append(el("div", { className: "audio" }, el("iframe", { src: linkPlayer(e.audioLink), title: "Áudio do encontro", allow: "autoplay" })));
+    const b = bloco("🎧", "Ouvir em podcast", (e.audioPartes || e.audioLink) ? "O mesmo conteúdo, em áudio" : "Em breve");
+    if (e.audioPartes > 0) b.append(playerInterno(e));
+    else if (e.audioLink && linkPlayer(e.audioLink)) b.append(el("div", { className: "audio" }, el("iframe", { src: linkPlayer(e.audioLink), title: "Áudio do encontro", allow: "autoplay" })));
     else if (e.audioLink) b.append(botao(e.audioLink, "Ouvir o podcast"));
     else b.append(emBreve("O áudio deste encontro vai aparecer aqui."));
     corpo.append(b);
@@ -613,7 +640,8 @@ document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
 });
 
 function limparFormEncontro() {
-  ["encId", "encNumero", "encTitulo", "encDesc", "encVideo", "encExtras", "encMaterial", "encAudio", "encPagina"].forEach(i => $(i).value = "");
+  ["encId", "encNumero", "encTitulo", "encDesc", "encVideo", "encExtras", "encMaterial", "encAudio", "encPagina", "encAudioArq"].forEach(i => $(i).value = "");
+  $("encAudioInfo").textContent = "Escolha o arquivo do podcast. Ele fica guardado aqui dentro e só toca para quem entrou com login e está na sua lista.";
   $("encPaginaInfo").textContent = "Escolha o arquivo da aula. Ele fica guardado aqui dentro e só abre com login.";
   $("tituloFormEncontro").textContent = "Colocar material de um encontro";
   mostrar($("cancelarEncontro"), false);
@@ -621,7 +649,8 @@ function limparFormEncontro() {
 function editarEncontro(e) {
   $("encId").value = e.id; $("encNumero").value = e.numero || ""; $("encTitulo").value = e.titulo || "";
   $("encDesc").value = e.descricao || ""; $("encVideo").value = e.videoLink || ""; $("encExtras").value = e.extras || ""; $("encMaterial").value = e.materialLink || ""; $("encAudio").value = e.audioLink || "";
-  $("encPagina").value = "";
+  $("encPagina").value = ""; $("encAudioArq").value = "";
+  $("encAudioInfo").textContent = e.audioPartes ? "Este encontro já tem o podcast guardado aqui. Escolha um arquivo só se quiser trocar." : "Escolha o arquivo do podcast. Ele fica guardado aqui dentro e só toca para quem entrou com login e está na sua lista.";
   $("encPaginaInfo").textContent = e.pagina ? "Este encontro já tem a página da aula. Escolha um arquivo só se quiser trocar." : "Escolha o arquivo da aula. Ele fica guardado aqui dentro e só abre com login.";
   $("tituloFormEncontro").textContent = "Editar encontro";
   mostrar($("cancelarEncontro"), true);
@@ -637,11 +666,23 @@ $("salvarEncontro").onclick = async () => {
     if (arq.size > 900000) return aviso($("msgEncontro"), "O arquivo da aula é grande demais para guardar aqui.");
     dados.pagina = await arq.text();
   }
+  const audioArq = $("encAudioArq").files[0];
+  if (audioArq && audioArq.size > 9000000) return aviso($("msgEncontro"), "O arquivo do podcast é grande demais (até 9 MB).");
   $("salvarEncontro").disabled = true;
   try {
-    const id = $("encId").value;
-    if (id) await setDoc(doc(db, "formacaoEncontros", id), dados, { merge: true });
-    else await addDoc(collection(db, "formacaoEncontros"), { ...dados, criadoEm: serverTimestamp() });
+    const existente = $("encId").value;
+    const ref = existente ? doc(db, "formacaoEncontros", existente) : doc(collection(db, "formacaoEncontros"));
+    if (audioArq) {
+      const b64 = await arquivoEmBase64(audioArq);
+      const total = Math.ceil(b64.length / PEDACO_AUDIO);
+      for (let i = 0; i < total; i++) {
+        aviso($("msgEncontro"), "Guardando o podcast… parte " + (i + 1) + " de " + total, true);
+        await setDoc(doc(db, "formacaoAudios", ref.id, "partes", String(i)), { d: b64.slice(i * PEDACO_AUDIO, (i + 1) * PEDACO_AUDIO) });
+      }
+      dados.audioPartes = total; dados.audioTipo = audioArq.type || "audio/mpeg"; dados.audioLink = "";
+    }
+    if (existente) await setDoc(ref, dados, { merge: true });
+    else await setDoc(ref, { ...dados, criadoEm: serverTimestamp() });
     limparFormEncontro(); aviso($("msgEncontro"), "Pronto! O material já aparece para os participantes.", true);
   } catch { aviso($("msgEncontro"), "Não foi possível salvar. Confira se as regras de acesso já foram atualizadas."); }
   finally { $("salvarEncontro").disabled = false; }
