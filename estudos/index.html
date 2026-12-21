@@ -433,9 +433,10 @@ function abrirAula(e) {
 const PEDACO_AUDIO = 700000;
 const jogadores = {};
 function playerInterno(e) {
-  if (jogadores[e.id]) return jogadores[e.id];
+  const chave = e.id + "|" + (e.audioVersao || "");
+  if (jogadores[chave]) return jogadores[chave];
   const area = el("div", { className: "acao tocador" });
-  jogadores[e.id] = area;
+  jogadores[chave] = area;
   const tocar = el("button", { textContent: "▶ Ouvir o podcast" });
   const tempo = el("span", { className: "tempo" });
   const info = el("p", { className: "ajuda" });
@@ -693,7 +694,7 @@ $("salvarEncontro").onclick = async () => {
         aviso($("msgEncontro"), "Guardando o podcast… parte " + (i + 1) + " de " + total, true);
         await setDoc(doc(db, "formacaoAudios", ref.id, "partes", String(i)), { d: b64.slice(i * PEDACO_AUDIO, (i + 1) * PEDACO_AUDIO) });
       }
-      dados.audioPartes = total; dados.audioTipo = audioArq.type || "audio/mpeg"; dados.audioLink = "";
+      dados.audioPartes = total; dados.audioTipo = audioArq.type || "audio/mpeg"; dados.audioLink = ""; dados.audioVersao = Date.now();
     }
     if (existente) await setDoc(ref, dados, { merge: true });
     else await setDoc(ref, { ...dados, criadoEm: serverTimestamp() });
