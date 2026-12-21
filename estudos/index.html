@@ -740,23 +740,13 @@ function iniciarAdmin() {
     $("totalNaoLidas").textContent = novas ? "(" + novas + ")" : "";
   }));
 
-  paraParar.push(onSnapshot(collection(db, "formacaoConvites"), snap => {
-    const box = $("listaConvites"); if (!box) return; box.replaceChildren();
-    snap.forEach(d => {
-      const c = d.data();
-      const item = el("div", { className: "item" });
-      item.append(el("h3", { textContent: c.nome || "(sem nome)" }), el("p", { className: "sub", textContent: c.email + " · já tem conta no Mirai · entra com o mesmo e-mail e senha" }));
-      const r = el("div", { className: "row" });
-      const rm = el("button", { className: "perigo", textContent: "Cancelar convite" });
-      rm.onclick = () => deleteDoc(doc(db, "formacaoConvites", d.id));
-      r.append(rm); item.append(r); box.append(item);
-    });
-  }, () => {}));
-  paraParar.push(onSnapshot(collection(db, "formacao"), snap => {
-    const lista = $("listaPessoas"); lista.replaceChildren();
-    if (snap.empty) lista.append(el("p", { className: "vazio", textContent: "Nenhum participante ainda." }));
-    snap.forEach(d => {
-      const p = d.data();
+  let convitesSnap = null, pessoasSnap = null;
+  function desenharPessoas() {
+    const lista = $("listaPessoas"), box = $("listaConvites");
+    lista.replaceChildren(); if (box) box.replaceChildren();
+    const emails = new Set();
+    if (pessoasSnap) pessoasSnap.forEach(d => {
+      const p = d.data(); emails.add(String(p.email || "").toLowerCase());
       const item = el("div", { className: "item" });
       item.append(el("h3", { textContent: p.nome || "(sem nome)" }), el("p", { className: "sub", textContent: p.email + (p.ativo === false ? " · acesso pausado" : " · acesso liberado") }));
       const r = el("div", { className: "row" });
@@ -766,13 +756,30 @@ function iniciarAdmin() {
       s.onclick = async () => { try { await sendPasswordResetEmail(auth, p.email); alertaPessoa("E-mail de senha enviado para " + p.email + ".", true); } catch { alertaPessoa("Não foi possível enviar agora."); } };
       r.append(t, s); item.append(r); lista.append(item);
     });
-  }));
+    let convites = 0;
+    if (convitesSnap && box) convitesSnap.forEach(d => {
+      const c = d.data();
+      if (emails.has(String(c.email || d.id).toLowerCase())) return;
+      convites++;
+      const item = el("div", { className: "item" });
+      item.append(el("h3", { textContent: c.nome || "(sem nome)" }), el("p", { className: "sub", textContent: c.email + " · já tem conta no Mirai · entra com o mesmo e-mail e senha" }));
+      const r = el("div", { className: "row" });
+      const rm = el("button", { className: "perigo", textContent: "Cancelar convite" });
+      rm.onclick = () => deleteDoc(doc(db, "formacaoConvites", d.id));
+      r.append(rm); item.append(r); box.append(item);
+    });
+    if (!emails.size && !convites) lista.append(el("p", { className: "vazio", textContent: "Nenhum participante ainda." }));
+    window.__emailsFormacao = emails;
+  }
+  paraParar.push(onSnapshot(collection(db, "formacaoConvites"), snap => { convitesSnap = snap; desenharPessoas(); }, () => {}));
+  paraParar.push(onSnapshot(collection(db, "formacao"), snap => { pessoasSnap = snap; desenharPessoas(); }));
 }
 const alertaPessoa = (t, ok) => aviso($("msgPessoa"), t, ok);
 
 $("addPessoa").onclick = async () => {
   const nome = $("pNome").value.trim(), email = $("pEmail").value.trim().toLowerCase();
   if (!nome || !email) return alertaPessoa("Preencha o nome e o e-mail.");
+  if (window.__emailsFormacao && window.__emailsFormacao.has(email)) return alertaPessoa("Este e-mail já está na lista de participantes.");
   $("addPessoa").disabled = true;
   const appAux = getApps().find(a => a.name === "AuxFormacao") || initializeApp(firebaseConfig, "AuxFormacao");
   const authAux = getAuth(appAux); authAux.languageCode = "pt-BR";
