@@ -421,7 +421,7 @@ function abrirAula(e) {
   const jog = e.audioPartes > 0 ? playerInterno(e) : null;
   if (jog) { lugar = document.createComment("podcast"); if (jog.parentNode) jog.parentNode.replaceChild(lugar, jog); topo.append(jog); }
   v.append(topo, fr);
-  const fechar = () => { if (jog && lugar && lugar.parentNode) lugar.parentNode.replaceChild(jog, lugar); v.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", tecla); };
+  const fechar = () => { if (jog && lugar && lugar.parentNode) lugar.parentNode.replaceChild(jog, lugar); else if (jog && jog._audio) jog._audio.pause(); v.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", tecla); };
   const tecla = ev => { if (ev.key === "Escape") fechar(); };
   voltar.onclick = fechar;
   document.addEventListener("keydown", tecla);
@@ -440,6 +440,7 @@ function playerInterno(e) {
   const tempo = el("span", { className: "tempo" });
   const info = el("p", { className: "ajuda" });
   const audio = new Audio();
+  area._audio = audio;
   const mmss = t => { t = Math.floor(t || 0); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
   let pronto = false;
   audio.addEventListener("timeupdate", () => { tempo.textContent = mmss(audio.currentTime) + " de " + mmss(audio.duration); });
@@ -513,12 +514,12 @@ function cartaoEncontro(e, comAdmin) {
     const dica = e.pagina && temAudio ? "A aula completa: ler ou ouvir em podcast" : (e.pagina ? "A aula completa, escrita" : (temAudio ? "Ouvir em podcast" : (e.materialLink ? "Abre em uma nova aba" : "Em breve")));
     const b = bloco("📖", "Material para ler", dica);
     if (e.pagina) {
-      const ler = el("button", { textContent: "📖 Ler a aula" });
+      const ler = el("button", { textContent: temAudio ? "📖 Abrir a aula: ler ou ouvir" : "📖 Ler a aula" });
       ler.onclick = () => abrirAula(e);
       b.append(el("div", { className: "acao" }, ler));
     }
-    if (e.audioPartes > 0) b.append(playerInterno(e));
-    else if (e.audioLink) b.append(botao(linkVer(e.audioLink), "▶ Ouvir o podcast"));
+    if (!e.pagina && e.audioPartes > 0) b.append(playerInterno(e));
+    else if (!e.pagina && e.audioLink) b.append(botao(linkVer(e.audioLink), "▶ Ouvir o podcast"));
     if (e.materialLink) b.append(botao(linkVer(e.materialLink), "Abrir material"));
     if (!temAlgo) b.append(emBreve("O material deste encontro vai aparecer aqui."));
     corpo.append(b);
