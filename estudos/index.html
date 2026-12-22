@@ -93,6 +93,15 @@ button:disabled{opacity:.55;cursor:default}
 @media(min-width:700px){.boasvindas{grid-template-columns:1.1fr 1fr;align-items:center}}
 .trilha{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .trilha{flex-wrap:nowrap}.trilha span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;background:#fff;color:var(--navy);border:2px dashed #9fb3cc}
+.trilha span.trancada{border-style:solid;background:#f3efe6;color:#8a8170}
+.encontro.trancado .numero{background:#b9b2a4}
+.trancado-aviso{display:flex;gap:14px;align-items:center;margin-top:14px;padding:16px 18px;border-radius:16px;background:#f8f6f1;color:var(--navy);font-size:18px;font-weight:700}
+.trancado-aviso .cadeado{font-size:34px;line-height:1}
+.trancado-aviso small{display:block;font-weight:500;color:var(--muted);font-size:16px}
+.selo-trancado{display:inline-block;margin:10px 0 0;padding:6px 12px;border-radius:999px;background:#f3efe6;color:#6b604c;font-weight:700;font-size:15px}
+.selo-liberado{display:inline-block;margin:10px 0 0;padding:6px 12px;border-radius:999px;background:#e3f3e8;color:#2f6b45;font-weight:700;font-size:15px}
+.check{display:flex;gap:10px;align-items:center;margin-top:16px;font-weight:700;color:var(--navy)}
+.check input{width:24px;height:24px}
 .trilha span.feito{background:var(--navy);color:#fff;border:2px solid var(--navy)}
 .trilha i{flex:1 1 8px;max-width:16px;height:2px;background:#9fb3cc}
 .secao{font-size:15px}
@@ -258,6 +267,8 @@ button:disabled{opacity:.55;cursor:default}
           <label for="encAudio">Link do áudio em podcast (Google Drive, opcional)</label>
           <input id="encAudio" placeholder="Cole aqui o link do áudio no Drive">
           <p class="ajuda">Para subir o vídeo, o PDF ou o áudio: coloque o arquivo na pasta da Formação no Google Drive, copie o link e cole aqui. Pode deixar vazio o que ainda não tiver. No Drive, compartilhe a pasta da Formação só com o e-mail de cada participante. Assim o material não fica aberto para qualquer pessoa.</p>
+          <label class="check"><input type="checkbox" id="encLiberado"> Liberar agora para os participantes</label>
+          <p class="ajuda">Se deixar sem marcar, a aula aparece para os participantes com um cadeado 🔒. Você libera depois, com o botão "Liberar agora" no encontro.</p>
           <div class="row">
             <button id="salvarEncontro">Salvar e publicar</button>
             <button id="cancelarEncontro" class="sec hide">Cancelar edição</button>
@@ -497,8 +508,16 @@ function cartaoEncontro(e, comAdmin) {
   const c = el("article", { className: "card encontro" });
   const [cor, fundo] = CORES[((Number(e.numero) || 1) - 1) % CORES.length];
   c.style.setProperty("--cor", cor); c.style.setProperty("--cor-fundo", fundo);
+  const trancado = e.liberado === false;
   c.append(el("div", { className: "cab" }, el("div", { className: "numero", textContent: e.numero || "" }), el("div", {}, el("div", { className: "rotulo", textContent: "ENCONTRO " + (e.numero || "") }), el("h3", { textContent: e.titulo || "" }))));
   const corpo = el("div", { className: "corpo" });
+  if (trancado && !comAdmin) {
+    c.classList.add("trancado");
+    corpo.append(el("div", { className: "trancado-aviso" }, el("span", { className: "cadeado", textContent: "🔒" }), el("span", {}, "Esta aula já está pronta", el("small", { textContent: "Ela abre aqui quando for liberada." }))));
+    c.append(corpo);
+    return c;
+  }
+  if (comAdmin) corpo.append(el("span", { className: trancado ? "selo-trancado" : "selo-liberado", textContent: trancado ? "🔒 Trancada: os participantes veem só o cadeado" : "🔓 Liberada para os participantes" }));
   if (e.descricao) corpo.append(el("p", { className: "sub", textContent: e.descricao }));
   const emBreve = texto => el("div", { className: "acao" }, el("p", { className: "sub", style: "margin:0", textContent: texto }));
   const botao = (link, texto) => el("div", { className: "acao" }, el("a", { className: "btn", href: link, target: "_blank", rel: "noopener", textContent: texto }));
@@ -555,6 +574,12 @@ function cartaoEncontro(e, comAdmin) {
   }
   if (comAdmin) {
     const r = el("div", { className: "row" });
+    const lib = el("button", { textContent: trancado ? "🔓 Liberar agora" : "🔒 Trancar de novo" });
+    lib.onclick = async () => {
+      lib.disabled = true;
+      try { await setDoc(doc(db, "formacaoEncontros", e.id), { liberado: trancado }, { merge: true }); }
+      catch { lib.disabled = false; alert("Não foi possível mudar agora. Tente de novo."); }
+    };
     const ed = el("button", { className: "sec", textContent: "Editar" });
     ed.onclick = () => editarEncontro(e);
     const ap = el("button", { className: "perigo", textContent: "Apagar" });
@@ -562,7 +587,7 @@ function cartaoEncontro(e, comAdmin) {
       if (!confirm("Apagar o " + (e.titulo || "encontro") + "? Os participantes deixam de ver.")) return;
       await deleteDoc(doc(db, "formacaoEncontros", e.id));
     };
-    r.append(ed, ap); corpo.append(r);
+    r.append(lib, ed, ap); corpo.append(r);
   }
   c.append(corpo);
   return c;
@@ -572,15 +597,15 @@ function ouvirEncontros(destino, comAdmin) {
   paraParar.push(onSnapshot(q, snap => {
     destino.replaceChildren();
     if (snap.empty) destino.append(el("div", { className: "card" }, el("p", { className: "vazio", textContent: "Ainda não há materiais. Eles aparecem aqui depois de cada encontro." })));
-    const feitos = new Set();
-    snap.forEach(d => { const e = { id: d.id, ...d.data() }; feitos.add(Number(e.numero)); destino.append(cartaoEncontro(e, comAdmin)); });
+    const feitos = new Set(), trancadas = new Set();
+    snap.forEach(d => { const e = { id: d.id, ...d.data() }; (e.liberado === false ? trancadas : feitos).add(Number(e.numero)); destino.append(cartaoEncontro(e, comAdmin)); });
     if (!comAdmin) carregarNotas(destino);
     const t = $("trilha");
     if (t && !comAdmin) {
       t.replaceChildren();
       for (let i = 1; i <= 6; i++) {
         if (i > 1) t.append(el("i"));
-        t.append(el("span", { className: feitos.has(i) ? "feito" : "", textContent: i, title: "Encontro " + i }));
+        t.append(el("span", { className: feitos.has(i) ? "feito" : (trancadas.has(i) ? "trancada" : ""), textContent: trancadas.has(i) && !feitos.has(i) ? "🔒" : i, title: "Encontro " + i + (trancadas.has(i) && !feitos.has(i) ? " (ainda não liberado)" : "") }));
       }
     }
   }, () => destino.replaceChildren(el("p", { className: "vazio", textContent: "Não foi possível carregar os materiais agora." }))));
@@ -677,6 +702,7 @@ document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
 
 function limparFormEncontro() {
   ["encId", "encNumero", "encTitulo", "encDesc", "encVideo", "encExtras", "encMaterial", "encAudio", "encPagina", "encAudioArq"].forEach(i => $(i).value = "");
+  $("encLiberado").checked = false;
   $("encAudioInfo").textContent = "Escolha o arquivo do podcast. Ele fica guardado aqui dentro e só toca para quem entrou com login e está na sua lista.";
   $("encPaginaInfo").textContent = "Escolha o arquivo da aula. Ele fica guardado aqui dentro e só abre com login.";
   $("tituloFormEncontro").textContent = "Colocar material de um encontro";
@@ -686,6 +712,7 @@ function editarEncontro(e) {
   $("encId").value = e.id; $("encNumero").value = e.numero || ""; $("encTitulo").value = e.titulo || "";
   $("encDesc").value = e.descricao || ""; $("encVideo").value = e.videoLink || ""; $("encExtras").value = e.extras || ""; $("encMaterial").value = e.materialLink || ""; $("encAudio").value = e.audioLink || "";
   $("encPagina").value = ""; $("encAudioArq").value = "";
+  $("encLiberado").checked = e.liberado !== false;
   $("encAudioInfo").textContent = e.audioPartes ? "Este encontro já tem o podcast guardado aqui. Escolha um arquivo só se quiser trocar." : "Escolha o arquivo do podcast. Ele fica guardado aqui dentro e só toca para quem entrou com login e está na sua lista.";
   $("encPaginaInfo").textContent = e.pagina ? "Este encontro já tem a página da aula. Escolha um arquivo só se quiser trocar." : "Escolha o arquivo da aula. Ele fica guardado aqui dentro e só abre com login.";
   $("tituloFormEncontro").textContent = "Editar encontro";
@@ -696,7 +723,7 @@ $("cancelarEncontro").onclick = limparFormEncontro;
 $("salvarEncontro").onclick = async () => {
   const numero = Number($("encNumero").value), titulo = $("encTitulo").value.trim();
   if (!numero || !titulo) return aviso($("msgEncontro"), "Preencha o número e o título do encontro.");
-  const dados = { numero, titulo, descricao: $("encDesc").value.trim(), videoLink: $("encVideo").value.trim(), extras: $("encExtras").value.trim(), materialLink: $("encMaterial").value.trim(), audioLink: $("encAudio").value.trim(), atualizadoEm: serverTimestamp() };
+  const dados = { numero, titulo, descricao: $("encDesc").value.trim(), videoLink: $("encVideo").value.trim(), extras: $("encExtras").value.trim(), materialLink: $("encMaterial").value.trim(), audioLink: $("encAudio").value.trim(), liberado: $("encLiberado").checked, atualizadoEm: serverTimestamp() };
   const arq = $("encPagina").files[0];
   if (arq) {
     if (arq.size > 900000) return aviso($("msgEncontro"), "O arquivo da aula é grande demais para guardar aqui.");
@@ -719,7 +746,7 @@ $("salvarEncontro").onclick = async () => {
     }
     if (existente) await setDoc(ref, dados, { merge: true });
     else await setDoc(ref, { ...dados, criadoEm: serverTimestamp() });
-    limparFormEncontro(); aviso($("msgEncontro"), "Pronto! O material já aparece para os participantes.", true);
+    const liberou = dados.liberado; limparFormEncontro(); aviso($("msgEncontro"), liberou ? "Pronto! O material já aparece para os participantes." : "Pronto! A aula aparece para os participantes com o cadeado 🔒.", true);
   } catch { aviso($("msgEncontro"), "Não foi possível salvar. Confira se as regras de acesso já foram atualizadas."); }
   finally { $("salvarEncontro").disabled = false; }
 };
