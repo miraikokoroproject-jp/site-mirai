@@ -7,7 +7,7 @@
 <title>Página de Estudos — Formação Mirai</title>
 <link rel="icon" type="image/png" href="icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Lora:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#153b67;--navy2:#294f73;--navy3:#0f2c4f;--azul-claro:#e8eff7;--gold:#9A642B;--gold2:#c49a5e;--olive:#66724D;--cream:#f7f5f0;--paper:#fff;--ink:#27323a;--muted:#46535c;--line:#D8D3C9;--erro:#9A4A3B;--ok:#3A6650}
 *{box-sizing:border-box}
@@ -141,6 +141,22 @@ button:disabled{opacity:.55;cursor:default}
 .tabs button{flex:1;padding:10px 6px;font-size:14px;min-height:46px}
 }
 .extra{padding:10px 0;border-top:1px solid var(--line)}.extra:first-child{border-top:0;padding-top:0}
+
+/* fundo azul da Biblioteca, brisas discretas, números em Lora (25/12) */
+body{background:linear-gradient(180deg,#192e45 0,#101f31 420px,#101f31);background-color:#101f31}
+.topo,.topo .titulo{background:#192e45}
+.topo .arteWrap::after{background:linear-gradient(180deg,rgba(25,46,69,0),#192e45)}
+.secao{color:#e2c48c}
+.secao::after{background:rgba(255,255,255,.16)}
+.onda{width:min(130px,34%);margin:30px auto 0;filter:brightness(0) invert(1);opacity:.32}
+.rodape{color:#b8c6d8}
+.rodape img{width:96px;filter:brightness(0) invert(1);opacity:.32}
+.card,.barra{border-color:transparent}
+.card{box-shadow:0 18px 44px rgba(0,0,0,.28)}
+#carregando{color:#b8c6d8}
+.encontro .numero,.trilha span{font-family:Lora,serif;font-weight:500;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.encontro .numero{font-size:30px}
+.trilha span{font-size:16px}
 </style>
 </head>
 <body>
@@ -148,7 +164,7 @@ button:disabled{opacity:.55;cursor:default}
   <div class="arteWrap"><picture><source media="(min-width: 700px)" srcset="formacao-topo-largo.jpg"><img class="arte" src="formacao-topo.jpg" alt="Formação Mirai — Facilitadores, 1ª turma"></picture></div>
   <div class="titulo">
     <h1>Página de Estudos</h1>
-    <p>Seu espaço para rever os encontros, assistir, ouvir e tirar dúvidas.</p>
+    <p>Seu espaço para rever os encontros, ouvir e tirar dúvidas.</p>
   </div>
 </header>
 <div class="wrap">
@@ -188,7 +204,7 @@ button:disabled{opacity:.55;cursor:default}
       <div class="card boasvindas">
         <div>
           <h2>Que bom ter você aqui ✨</h2>
-          <p>Depois de cada encontro, aparecem aqui o vídeo, o material para ler e o áudio em podcast. Se surgir alguma dúvida, é só escrever lá embaixo.</p>
+          <p>Depois de cada encontro, aparecem aqui o material para ler e o áudio em podcast. Se surgir alguma dúvida, é só escrever lá embaixo.</p>
           <p style="margin:14px 0 0;font-weight:700">Sua trilha</p>
           <div class="trilha" id="trilha"></div>
         </div>
@@ -198,7 +214,7 @@ button:disabled{opacity:.55;cursor:default}
       <div class="secao"><span class="emo">🌱</span> PARA COMEÇAR</div>
       <article class="card encontro" id="historiaInicio">
         <div class="cab">
-          <div class="numero">🛒</div>
+          <div class="numero">📖</div>
           <div>
             <div class="rotulo">UMA HISTÓRIA PARA REFLETIR</div>
             <h3>Laura, Alice e o biscoito</h3>
@@ -522,13 +538,12 @@ function cartaoEncontro(e, comAdmin) {
   if (e.descricao) corpo.append(el("p", { className: "sub", textContent: e.descricao }));
   const emBreve = texto => el("div", { className: "acao" }, el("p", { className: "sub", style: "margin:0", textContent: texto }));
   const botao = (link, texto) => el("div", { className: "acao" }, el("a", { className: "btn", href: link, target: "_blank", rel: "noopener", textContent: texto }));
-  {
-    const b = bloco("▶", "Assistir ao vídeo", e.videoLink ? "Toque no vídeo para começar" : "Em breve");
+  if (e.videoLink) {
+    const b = bloco("▶", "Assistir ao vídeo", "Toque no vídeo para começar");
     const yt = String(e.videoLink || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
     if (e.videoLink && linkPlayer(e.videoLink)) b.append(el("div", { className: "video" }, el("iframe", { src: linkPlayer(e.videoLink), title: "Vídeo do encontro", allow: "autoplay; fullscreen", allowFullscreen: true })));
     else if (yt) b.append(el("div", { className: "video" }, el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + yt[1], title: "Vídeo do encontro", allow: "autoplay; fullscreen", allowFullscreen: true })));
-    else if (e.videoLink) b.append(botao(e.videoLink, "Assistir ao vídeo"));
-    else b.append(emBreve("O vídeo deste encontro vai aparecer aqui."));
+    else b.append(botao(e.videoLink, "Assistir ao vídeo"));
     corpo.append(b);
   }
   if (e.extras) {
