@@ -1,62 +1,31 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Espaço da família · Mirai Kokoro Project</title>
-<link rel="icon" href="../logo.png">
-
-<link rel="stylesheet" href="capa.css">
-<style>
-.apresentacao { background:#f8f3eb; color:#173a59; text-align:center; padding:clamp(2.5rem,8vw,6rem) 1.5rem; }
-.apresentacao h1 { margin:0 0 .75rem; font-family:Georgia,serif; font-size:clamp(2rem,5vw,3.5rem); }
-.apresentacao p { max-width:45ch; margin:0 auto; }
-</style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400&amp;display=swap">
-</head>
-<body data-tema="abertura">
-<main>
-  <div class="abertura">
-      <div class="abertura__ceu" aria-hidden="true">
-        <span class="bolha bolha--1"></span><span class="bolha bolha--2"></span><span class="bolha bolha--3"></span>
-        <span class="pontos pontos--1"></span><span class="pontos pontos--2"></span>
-      </div>
-      <svg class="abertura__linha" viewBox="0 0 400 700" aria-hidden="true" preserveAspectRatio="none">
-        <path d="M330 120 C250 150 210 90 150 140 S40 160 30 250 S90 420 60 470 S110 560 200 520 S350 470 360 400" fill="none" stroke="#123a5e" stroke-width="2.4" stroke-linecap="round"/>
-      </svg>
-      <svg class="aviaozinho" viewBox="0 0 64 48" aria-hidden="true"><path d="M2 22 62 2 40 46 30 30Z" fill="#eaf6ff"/><path d="M62 2 30 30 26 44 22 28Z" fill="#c7e4fb"/><path d="M2 22 62 2 30 30Z" fill="#fff"/></svg>
-      <div class="abertura__centro">
-        <div class="logo logo--grande">
-    <span class="logo__selo">MIRAI</span>
-    <svg class="logo__titulo" viewBox="0 0 380 220" role="img" aria-label="Minhas Descobertas">
-      <g transform="rotate(-4 190 110)">
-        <text x="190" y="92" text-anchor="middle" textLength="290" lengthAdjust="spacingAndGlyphs" class="logo__l1">Minhas</text>
-        <text x="190" y="178" text-anchor="middle" textLength="356" lengthAdjust="spacingAndGlyphs" class="logo__l2">Descobertas</text>
-        <path d="M110 205 Q190 192 280 197" class="logo__traco"/>
-      </g>
-    </svg>
-  </div>
-        <p class="abertura__frase">Treinando Virtudes todos os dias</p>
-      </div>
-      <div class="abertura__chao" aria-hidden="true">
-        <svg viewBox="0 0 400 260" preserveAspectRatio="none">
-          <path d="M0 70 C80 20 160 90 240 60 S360 10 400 40 V260 H0Z" fill="#9cc98a"/>
-          <path d="M0 110 C90 70 170 130 260 100 S370 70 400 90 V260 H0Z" fill="#fbf1dc"/>
-          <path d="M0 200 C60 170 120 200 150 260 H0Z" fill="#f2805f"/>
-          <path d="M290 260 C320 200 370 190 400 170 V260Z" fill="#9cc98a"/>
-        </svg>
-      </div>
-
-    <div class="abertura__acao">
-      <a class="botao botao--navy botao--largo" href="#espaco-da-familia">Espaço da família</a>
-      <p class="assinatura">MIRAI KOKORO PROJECT</p>
-    </div>
-  </div>
-  <section class="apresentacao" id="espaco-da-familia" tabindex="-1">
-    <h1>Espaço da família</h1>
-    <p>Um espaço dedicado às famílias do Mirai para acompanhar as descobertas e as práticas das crianças em casa.</p>
-  </section>
-</main>
-</body>
-</html>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minhas Descobertas, o aplicativo · Mirai Kokoro Project</title><meta name="description" content="Conheça o Minhas Descobertas, o aplicativo que acompanha crianças e adolescentes entre um encontro e outro do Mirai Kokoro Project."><link rel="icon" href="../logo.png"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css?v=20261226j"><style>.app-page section{padding:88px 0}.app-page .page-intro{padding-top:56px}
+.app-page h1,.app-page h2,.app-page h3,.app-page p{text-align:left;margin-left:0;margin-right:0}
+.app-linha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+.app-linha+.app-linha{margin-top:104px}.app-inverte>.app-telas{order:-1}
+.app-page .app-frase{font:500 clamp(1.5rem,2.3vw,2rem)/1.35 "Cormorant Garamond",serif;color:#8a6433;margin:0 0 18px}
+.app-page h2{font-size:clamp(2.1rem,3.2vw,3rem);line-height:1.15;margin:0 0 18px}
+.app-page .app-texto p:not(.app-frase){font-size:1.08rem;max-width:34em;margin:0 0 14px}
+.app-telas{display:flex;gap:24px;justify-content:center;align-items:center}
+.app-par figure{flex:1 1 0;min-width:0;max-width:270px;margin:0}
+.app-par figure:nth-child(2){margin-top:48px}
+.app-telas figcaption{font-size:.95rem;text-align:center;margin-top:14px;color:#33505f}
+.app-tela{display:block;width:100%;height:auto;border-radius:26px;border:5px solid #fffdf8;box-shadow:0 18px 40px #12355026}
+.app-pilha{flex-direction:column;max-width:360px;margin:0 auto;gap:18px}
+.app-acesso .wrap{max-width:820px}.app-page .app-acesso h2,.app-page .app-acesso p{text-align:center;margin-left:auto;margin-right:auto}.app-acesso .button{display:table;margin:28px auto 0}
+@media(max-width:900px){.app-page section{padding:60px 0}.app-page .page-intro{padding-top:36px}.app-linha{grid-template-columns:minmax(0,1fr);gap:32px}.app-linha+.app-linha{margin-top:72px}.app-inverte>.app-telas{order:0}.app-telas{gap:14px}.app-tela{border-width:4px;border-radius:20px}.app-par figure:nth-child(2){margin-top:28px}}
+@media(max-width:600px){.page-intro .app-par{flex-direction:column;gap:26px}.page-intro .app-par figure{width:100%;max-width:330px;flex:none}.app-page .page-intro .app-par figure:nth-child(2){margin-top:0}}
+</style></head><body class="app-page"><header><div class="wrap nav"><a class="brand" href="../index.html" aria-label="Mirai Kokoro Project, início"><img src="../logo.png" alt=""><span>MIRAI KOKORO<small>PROJECT</small></span></a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" aria-label="Navegação principal"><a href="../index.html">Início</a><a href="../projeto.html">O projeto</a><a href="../percursos.html">Os encontros</a><a href="../materiais.html">Recursos</a><a href="../respiracao.html">Respiração</a><a href="../formacao.html">Formação</a><a href="./" aria-current="page">O aplicativo</a><div class="library-access"><a class="library-button" href="/biblioteca/" target="_blank" rel="noopener">Acessar a biblioteca</a><small>Acesso restrito a facilitadores autorizados</small></div></nav></div></header><main id="conteudo">
+<section class="page-intro"><div class="wrap"><a class="back-link" href="../index.html">Início</a><div class="app-linha">
+<div class="app-texto"><h1>Minhas Descobertas</h1><p class="app-frase">Treinando virtudes todos os dias</p><p>O aplicativo que acompanha crianças e adolescentes entre um encontro e outro.</p><p>São 14 práticas para cada virtude. Cada uma começa com a respiração consciente e segue por pequenas etapas.</p></div>
+<div class="app-telas app-par"><figure><img class="app-tela " src="../images/app-trilha.webp" width="760" height="732" alt="Tela do aplicativo com uma trilha colorida que começa pela respiração" loading="lazy"><figcaption>6 a 10 anos</figcaption></figure><figure><img class="app-tela " src="../images/app-rota.webp" width="760" height="563" alt="Tela do aplicativo com a lista de etapas do dia, começando pela respiração" loading="lazy"><figcaption>11 a 14 anos</figcaption></figure></div>
+</div></div></section>
+<section><div class="wrap">
+<div class="app-linha app-inverte"><div class="app-texto"><h2>Um card e um desafio</h2><p>Cada prática traz uma situação do dia a dia e uma ideia simples para experimentar no dia seguinte.</p><p>As imagens e a linguagem mudam conforme a idade.</p></div>
+<div class="app-telas app-par"><figure><img class="app-tela " src="../images/app-card-crianca.webp" width="760" height="1041" alt="Card com uma capivara no skate recebendo uma dica de um guaxinim, e o desafio do dia: Para amanhã, peça uma dica para aprender" loading="lazy"><figcaption>6 a 10 anos</figcaption></figure><figure><img class="app-tela " src="../images/app-card-adolescente.webp" width="760" height="868" alt="Card com dois adolescentes conversando no treino de futebol e a frase: Admitir um erro não apaga minhas qualidades" loading="lazy"><figcaption>11 a 14 anos</figcaption></figure></div></div>
+<div class="app-linha"><div class="app-texto"><h2>Conversas em família</h2><p>No dia seguinte, o aplicativo pergunta como foi. A criança relembra um momento e conta para alguém da família.</p><p>Algumas perguntas são para conversar juntos, em casa.</p></div>
+<div class="app-telas app-pilha"><img class="app-tela " src="../images/app-ontem.webp" width="760" height="835" alt="Tela O que ficou de ontem, com as respostas Lembrei, Um pouquinho e Não lembrei" loading="lazy"><img class="app-tela " src="../images/app-familia.webp" width="760" height="222" alt="Pergunta para conversar em família: Quem da família te ensinou algo sobre humildade?" loading="lazy"></div></div>
+<div class="app-linha app-inverte"><div class="app-texto"><h2>Uma figura que ganha vida</h2><p>A cada prática, mais uma parte da figura aparece.</p><p>As crianças pintam as peças de um mosaico. Os adolescentes acendem pontos de luz.</p></div>
+<div class="app-telas app-par"><figure><img class="app-tela " src="../images/app-mosaico.webp" width="560" height="676" alt="Mosaico de borboleta para pintar" loading="lazy"><figcaption>6 a 10 anos</figcaption></figure><figure><img class="app-tela " src="../images/app-dragao.webp" width="700" height="620" alt="Desenho de dragão com pontos de luz para acender" loading="lazy"><figcaption>11 a 14 anos</figcaption></figure></div></div>
+</div></section>
+<section class="app-acesso"><div class="wrap"><h2>Como a família recebe o acesso</h2><p>O aplicativo faz parte do acompanhamento com um facilitador Mirai. É ele quem envia o convite para a família.</p><a class="button" href="../facilitadores.html">Encontrar um facilitador</a></div></section>
+</main><footer><div class="wrap footer-layout"><div class="footer-identity"><strong>MIRAI KOKORO PROJECT</strong><p>Desenvolvimento de virtudes e respiração consciente na infância e adolescência</p></div><nav class="footer-links" aria-label="Links do rodapé"><a href="../historia.html">Nossa história</a><a href="../virtudes.html">Virtudes e Virtologia</a><a href="../facilitadores.html">Encontre um facilitador</a><a href="../percursos.html#perguntas">Perguntas frequentes</a><a href="../formacao.html">Formação</a><div class="footer-social"><a href="https://www.instagram.com/miraikokoro_project/" target="_blank" rel="noopener noreferrer">Instagram</a></div></nav></div><div class="wrap footer-bottom"><div class="footer-legal"><a href="../privacidade.html">Política de Privacidade</a><span aria-hidden="true"> · </span><a href="../termos.html">Termos de Uso</a></div><p class="footer-copyright">© 2026 Mirai Kokoro Project. Todos os direitos reservados.</p></div></footer><script src="../site.js"></script></body></html>
