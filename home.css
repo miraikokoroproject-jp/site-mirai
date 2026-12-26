@@ -126,3 +126,17 @@
 .home-page header .library-access{margin:0}
 @media(min-width:1201px){.home-page header .brand{margin:auto}}
 @media(max-width:650px){.home-page header #navigation{font-size:13px;gap:8px}.home-page header #navigation>a{padding:7px 12px}.home-page header .library-access{width:100%;text-align:center}.home-page header .library-access small{margin:6px auto 0}}
+
+/* Entrada para as famílias: momentos do dia a dia e como começar. */
+.home .home-moments{background:#e4ecef}
+.home .home-moments h2,.home .home-start h2{font-size:clamp(2.3rem,3.6vw,3.1rem);line-height:1.12;letter-spacing:-.5px;max-width:760px;margin-bottom:34px;text-wrap:balance}
+.moments-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.moments-list li{padding:28px 30px;border-radius:18px;background:#fbf8f2;color:#153552;font:500 1.65rem/1.25 'Cormorant Garamond',Georgia,serif;text-wrap:balance}
+.moments-close{max-width:760px;margin:34px 0 0;font-size:1.1rem;line-height:1.75}
+.moments-close em{color:#153552;font-weight:500}
+.start-steps{list-style:none;counter-reset:passo;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.start-steps li{counter-increment:passo;padding-top:22px;border-top:1px solid #97703f80}
+.start-steps li::before{content:counter(passo);display:block;font:500 2.6rem/1 'Cormorant Garamond',Georgia,serif;color:#97703f;margin-bottom:14px}
+.home .start-steps h3{font-size:1.9rem;line-height:1.15;margin-bottom:10px;text-align:left}
+.start-steps p{margin:0}
+@media(max-width:800px){.moments-list,.start-steps{grid-template-columns:1fr}.moments-list{gap:14px}.moments-list li{padding:22px 24px;font-size:1.6rem}.start-steps{gap:26px}.start-steps li{display:grid;grid-template-columns:44px 1fr}.start-steps li::before{grid-row:1/3}}
