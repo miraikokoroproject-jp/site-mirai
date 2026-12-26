@@ -535,11 +535,12 @@ function cartaoEncontro(e, comAdmin) {
   const [cor, fundo] = CORES[((Number(e.numero) || 1) - 1) % CORES.length];
   c.style.setProperty("--cor", cor); c.style.setProperty("--cor-fundo", fundo);
   const trancado = e.liberado === false;
-  c.append(el("div", { className: "cab" }, el("div", { className: "numero", textContent: e.numero || "" }), el("div", {}, el("div", { className: "rotulo", textContent: "ENCONTRO " + (e.numero || "") }), el("h3", { textContent: e.titulo || "" }))));
+  const consulta = Number(e.numero) >= 90;
+  c.append(el("div", { className: "cab" }, el("div", { className: "numero", textContent: consulta ? "📖" : (e.numero || "") }), el("div", {}, el("div", { className: "rotulo", textContent: consulta ? "PARA CONSULTAR" : "ENCONTRO " + (e.numero || "") }), el("h3", { textContent: e.titulo || "" }))));
   const corpo = el("div", { className: "corpo" });
   if (trancado && !comAdmin) {
     c.classList.add("trancado");
-    corpo.append(el("div", { className: "trancado-aviso" }, el("span", { className: "cadeado", textContent: "🔒" }), el("span", {}, "Esta aula já está pronta", el("small", { textContent: "Ela abre aqui quando for liberada." }))));
+    corpo.append(el("div", { className: "trancado-aviso" }, el("span", { className: "cadeado", textContent: "🔒" }), el("span", {}, consulta ? "Este material já está pronto" : "Esta aula já está pronta", el("small", { textContent: consulta ? "Ele abre aqui quando for liberado." : "Ela abre aqui quando for liberada." }))));
     c.append(corpo);
     return c;
   }
