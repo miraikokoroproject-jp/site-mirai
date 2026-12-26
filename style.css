@@ -150,3 +150,7 @@ footer .footer-social{display:flex;flex-wrap:wrap;gap:12px 24px;grid-column:1/-1
 @media(max-width:900px){.virtue-kanji{font-size:86px;text-align:left;margin-top:18px;line-height:1}.encontros-page .encounter-layout>div{padding-top:0}}
 
 @font-face{font-family:"Mirai Toku";src:url("images/virtude-toku.ttf") format("truetype");font-display:swap;font-weight:400}
+
+/* Assinatura visual do Mirai: fotos em arco. */
+body img.arch-photo.arch-photo.arch-photo.arch-photo{border-radius:50% 50% 24px 24px/58% 58% 24px 24px;mask:none;-webkit-mask:none;clip-path:none;box-shadow:none;mix-blend-mode:normal}
+.home img.home-encounter-image.arch-photo{max-width:480px;transform:none}
