@@ -149,3 +149,7 @@
 
 /* Assinatura visual: fotos em arco. */
 .home .home-hero>.arch-photo,.start-layout>.arch-photo{border-radius:50% 50% 24px 24px/58% 58% 24px 24px;mix-blend-mode:normal}
+
+/* Os encontros: texto e foto alinhados pelo centro. */
+@media(min-width:651px){.home .home-encounter-media{align-items:center;gap:56px;margin-bottom:48px}.home .home-encounter-media .home-reading p{margin-bottom:0}.home img.home-encounter-image.arch-photo{max-width:none;width:100%;transform:none}}
+@media(max-width:650px){.home .home-encounter-media{gap:24px}}
