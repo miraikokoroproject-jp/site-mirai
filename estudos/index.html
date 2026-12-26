@@ -127,7 +127,7 @@ button:disabled{opacity:.55;cursor:default}
 .caderno{background:linear-gradient(160deg,#fffdf6,#fbf3e3)}
 .caderno h2::before{content:"📝 "}
 .rodape img{display:block;width:180px;margin:0 auto 8px;opacity:.7}
-.leitor{position:fixed;inset:0;z-index:50;background:#f4ede4;display:flex;flex-direction:column}
+.leitor{position:fixed;inset:0;z-index:50;background:#f4ede4;display:flex;flex-direction:column;overflow-x:hidden}
 .leitorTopo{padding:10px 14px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(30,48,59,.08)}
 .leitor iframe{flex:1;width:100%;border:0;background:#f4ede4}
 .leitorTopo{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.leitorTopo .tocador{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:0}.leitorTopo .tocador button{background:#153b67;min-width:200px;font-size:18px}.leitorTopo .tocador .tempo{font-weight:700;color:var(--navy);font-size:17px}.leitorTopo .tocador .ajuda{margin:0}
@@ -448,6 +448,12 @@ const CAIXA_PODCAST = `<div id="miraiPodcast" style="display:flex;align-items:ce
 <span id="mpTempo" style="font:800 18px Nunito,sans-serif;color:#243859"></span>
 </div>
 <script>(function(){var b=document.getElementById('mpBtn'),t=document.getElementById('mpTempo'),cx=document.getElementById('mpBarraCaixa'),r=document.getElementById('mpBarra'),mexendo=false;b.onclick=function(){parent.postMessage({mirai:'podcast',acao:'tocar'},'*');};r.addEventListener('input',function(){mexendo=true;});r.addEventListener('change',function(){mexendo=false;parent.postMessage({mirai:'podcast',acao:'ir',t:Number(r.value)},'*');});window.addEventListener('message',function(e){var d=e.data||{};if(d.mirai==='podcastEstado'){b.textContent=d.botao;b.disabled=!!d.carregando;t.textContent=d.tempo||'';cx.style.display=d.pronto?'block':'none';if(d.dur>0){r.max=Math.floor(d.dur);if(!mexendo)r.value=Math.floor(d.cur||0);}}});})();<\/script>`;
+const ESTILO_CELULAR = `<style id="miraiCelular">html,body{max-width:100%;overflow-x:hidden}body{position:relative}img,svg,video,figure{max-width:100%;height:auto}table{width:100%;max-width:100%;table-layout:fixed}th,td{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}pre{white-space:pre-wrap}@media(max-width:640px){table{font-size:15px!important}th,td{padding:8px 6px!important}}</style>`;
+function comCelular(html) {
+  if (html.includes('id="miraiCelular"')) return html;
+  if (html.includes("</head>")) return html.replace("</head>", ESTILO_CELULAR + "</head>");
+  return ESTILO_CELULAR + html;
+}
 function comPodcast(html) {
   if (html.includes("<!--PODCAST-->")) return html.replace("<!--PODCAST-->", CAIXA_PODCAST);
   const marca = "<p>Perceba como você está agora. Não precisa mudar nada. Só perceber.</p>";
@@ -462,7 +468,7 @@ function abrirAula(e) {
   const fr = el("iframe", { title: e.titulo || "Aula" });
   fr.setAttribute("sandbox", "allow-scripts allow-popups");
   const jog = e.audioPartes > 0 ? playerInterno(e) : null;
-  fr.srcdoc = jog ? comPodcast(e.pagina) : e.pagina;
+  fr.srcdoc = comCelular(jog ? comPodcast(e.pagina) : e.pagina);
   v.append(el("div", { className: "leitorTopo" }, voltar), fr);
   let enviar = () => {};
   if (jog) {
