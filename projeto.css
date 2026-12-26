@@ -48,3 +48,6 @@
 
 .project-page #projeto::after{content:none;display:none}
 
+
+/* Assinatura visual: fotos em arco. */
+img.arch-photo{border-radius:50% 50% 24px 24px/58% 58% 24px 24px;mix-blend-mode:normal}
