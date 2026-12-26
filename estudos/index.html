@@ -441,10 +441,13 @@ const CAIXA_PODCAST = `<div id="miraiPodcast" style="display:flex;align-items:ce
 <div style="width:56px;height:56px;border-radius:50%;background:#243859;color:#fff;display:grid;place-items:center;font-size:28px;flex:none">🎧</div>
 <div style="flex:1;min-width:200px"><div style="font:700 24px Lora,serif;color:#243859">Ouvir em podcast</div><div style="font:600 17px Nunito,sans-serif;color:#5b6475">O mesmo conteúdo desta aula, em áudio</div></div>
 <button type="button" id="mpBtn" style="background:#243859;color:#fff;border:0;border-radius:999px;padding:14px 28px;font:800 19px Nunito,sans-serif;cursor:pointer;min-width:210px">▶ Ouvir o podcast</button>
-<button type="button" id="mpVolta" style="display:none;background:#fff;color:#243859;border:2px solid #243859;border-radius:999px;padding:12px 22px;font:800 18px Nunito,sans-serif;cursor:pointer">⏪ Voltar 15 segundos</button>
+<div id="mpBarraCaixa" style="display:none;flex-basis:100%;width:100%">
+<input type="range" id="mpBarra" min="0" max="100" step="1" value="0" aria-label="Escolher o ponto do podcast" style="width:100%;height:32px;accent-color:#c07a50;cursor:pointer;margin:6px 0 2px">
+<div style="font:600 16px Nunito,sans-serif;color:#5b6475">Arraste a bolinha para ir para qualquer parte do podcast.</div>
+</div>
 <span id="mpTempo" style="font:800 18px Nunito,sans-serif;color:#243859"></span>
 </div>
-<script>(function(){var b=document.getElementById('mpBtn'),t=document.getElementById('mpTempo'),v=document.getElementById('mpVolta');b.onclick=function(){parent.postMessage({mirai:'podcast',acao:'tocar'},'*');};v.onclick=function(){parent.postMessage({mirai:'podcast',acao:'voltar'},'*');};window.addEventListener('message',function(e){var d=e.data||{};if(d.mirai==='podcastEstado'){b.textContent=d.botao;b.disabled=!!d.carregando;t.textContent=d.tempo||'';v.style.display=d.pronto?'inline-block':'none';}});})();<\/script>`;
+<script>(function(){var b=document.getElementById('mpBtn'),t=document.getElementById('mpTempo'),cx=document.getElementById('mpBarraCaixa'),r=document.getElementById('mpBarra'),mexendo=false;b.onclick=function(){parent.postMessage({mirai:'podcast',acao:'tocar'},'*');};r.addEventListener('input',function(){mexendo=true;});r.addEventListener('change',function(){mexendo=false;parent.postMessage({mirai:'podcast',acao:'ir',t:Number(r.value)},'*');});window.addEventListener('message',function(e){var d=e.data||{};if(d.mirai==='podcastEstado'){b.textContent=d.botao;b.disabled=!!d.carregando;t.textContent=d.tempo||'';cx.style.display=d.pronto?'block':'none';if(d.dur>0){r.max=Math.floor(d.dur);if(!mexendo)r.value=Math.floor(d.cur||0);}}});})();<\/script>`;
 function comPodcast(html) {
   if (html.includes("<!--PODCAST-->")) return html.replace("<!--PODCAST-->", CAIXA_PODCAST);
   const marca = "<p>Perceba como você está agora. Não precisa mudar nada. Só perceber.</p>";
@@ -464,13 +467,13 @@ function abrirAula(e) {
   let enviar = () => {};
   if (jog) {
     const btn = jog.querySelector("button"), tempo = jog.querySelector(".tempo"), info = jog.querySelector(".ajuda");
-    enviar = () => { if (fr.contentWindow) fr.contentWindow.postMessage({ mirai: "podcastEstado", botao: info.textContent && btn.disabled ? "Carregando…" : btn.textContent, carregando: btn.disabled, tempo: tempo.textContent, pronto: !!jog._audio.src && !btn.disabled }, "*"); };
-    ["timeupdate", "play", "pause", "ended"].forEach(ev => jog._audio.addEventListener(ev, enviar));
+    enviar = () => { if (fr.contentWindow) fr.contentWindow.postMessage({ mirai: "podcastEstado", botao: info.textContent && btn.disabled ? "Carregando…" : btn.textContent, carregando: btn.disabled, tempo: tempo.textContent, pronto: !!jog._audio.src && !btn.disabled, dur: jog._audio.duration || 0, cur: jog._audio.currentTime || 0 }, "*"); };
+    ["timeupdate", "play", "pause", "ended", "loadedmetadata", "seeked"].forEach(ev => jog._audio.addEventListener(ev, enviar));
     fr.addEventListener("load", enviar);
   }
-  const ouvir = ev => { if (jog && ev.source === fr.contentWindow && ev.data && ev.data.mirai === "podcast") { if (ev.data.acao === "voltar") { const a = jog._audio; if (a.src) { a.currentTime = Math.max(0, (a.currentTime || 0) - 15); if (a.paused) a.play().catch(() => {}); } enviar(); return; } jog.querySelector("button").click(); enviar(); setTimeout(enviar, 300); const espera = setInterval(() => { enviar(); if (!jog.querySelector("button").disabled) clearInterval(espera); }, 500); } };
+  const ouvir = ev => { if (jog && ev.source === fr.contentWindow && ev.data && ev.data.mirai === "podcast") { if (ev.data.acao === "ir") { const a = jog._audio; const t = Number(ev.data.t); if (a.src && isFinite(t)) { a.currentTime = Math.max(0, Math.min(t, (a.duration || t))); } enviar(); return; } jog.querySelector("button").click(); enviar(); setTimeout(enviar, 300); const espera = setInterval(() => { enviar(); if (!jog.querySelector("button").disabled) clearInterval(espera); }, 500); } };
   window.addEventListener("message", ouvir);
-  const fechar = () => { if (jog && jog._audio) { jog._audio.pause(); ["timeupdate", "play", "pause", "ended"].forEach(ev => jog._audio.removeEventListener(ev, enviar)); } window.removeEventListener("message", ouvir); v.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", tecla); };
+  const fechar = () => { if (jog && jog._audio) { jog._audio.pause(); ["timeupdate", "play", "pause", "ended", "loadedmetadata", "seeked"].forEach(ev => jog._audio.removeEventListener(ev, enviar)); } window.removeEventListener("message", ouvir); v.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", tecla); };
   const tecla = ev => { if (ev.key === "Escape") fechar(); };
   voltar.onclick = fechar;
   document.addEventListener("keydown", tecla);
