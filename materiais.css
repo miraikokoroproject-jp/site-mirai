@@ -42,3 +42,23 @@
 .resources-opening-photo img{display:block;width:100%;height:auto;object-fit:contain;border:0;border-radius:0;box-shadow:none}
 @media(max-width:900px){.resources-opening-layout{grid-template-columns:1fr;gap:26px}.resources-opening-photo{width:100%;max-width:680px}}
 @media(max-width:650px){.resources-opening-layout{gap:22px}.resources-opening-photo{max-width:none}}
+
+
+/* Aplicativo Minhas Descobertas, dentro de Treinando Virtudes todos os dias. */
+.app-bloco{margin-top:56px;scroll-margin-top:24px}
+.app-linha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+.app-linha+.app-linha{margin-top:80px}.app-inverte>.app-telas{order:-1}
+.app-texto h3,.app-texto h4,.cards-titulo{font-family:"Cormorant Garamond",serif;font-weight:500;color:#143350;text-align:left;line-height:1.15;margin:0 0 14px}
+.app-texto h3,.cards-titulo{font-size:clamp(2.1rem,3vw,2.8rem)}.app-texto h4{font-size:clamp(1.8rem,2.4vw,2.2rem)}
+.app-texto .app-frase{font:500 clamp(1.4rem,2vw,1.7rem)/1.35 "Cormorant Garamond",serif;color:#80592a;margin:0 0 16px}
+.app-texto p:not(.app-frase){font-size:1.05rem;max-width:34em;margin:0 0 14px}
+.app-telas{display:flex;gap:24px;justify-content:center;align-items:center}
+.app-par figure{flex:1 1 0;min-width:0;max-width:260px;margin:0}
+.app-telas figcaption{font-size:.95rem;text-align:center;margin-top:12px;color:#33505f}
+.app-tela{display:block;width:100%;height:auto;border-radius:24px;border:5px solid #fffdf8;box-shadow:0 16px 36px #12355024}
+.app-pilha{flex-direction:column;max-width:340px;margin:0 auto;gap:16px}
+.cards-titulo{margin-top:104px}
+@media(min-width:901px){.daily-material .daily-showcase{grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:none}}
+@media(max-width:900px){.app-linha{grid-template-columns:minmax(0,1fr);gap:28px}.app-linha+.app-linha{margin-top:60px}.app-inverte>.app-telas{order:0}.app-telas{gap:14px}.app-tela{border-width:4px;border-radius:18px}.cards-titulo{margin-top:76px}}
+@media(max-width:650px){.app-linha:first-child .app-par{flex-direction:column;gap:22px}.app-linha:first-child .app-par figure{width:100%;max-width:320px;flex:none}}
+@media(max-width:650px){.daily-material .daily-showcase{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.daily-material .daily-showcase figure{width:100%;max-width:none}}
