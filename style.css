@@ -161,6 +161,3 @@ body img.arch-photo.arch-photo.arch-photo.arch-photo{border-radius:50% 50% 24px 
 
 /* Caminho de volta sempre alinhado com o titulo. */
 .page-intro .wrap>.back-link{display:table;margin-left:0;margin-right:auto}
-
-/* Foto com pessoas perto das bordas: curva mais suave para nao cortar as cabecas. */
-body .encounters-intro-photo img.arch-photo.arch-photo.arch-photo.arch-photo{border-radius:50% 50% 24px 24px/33% 33% 24px 24px}
