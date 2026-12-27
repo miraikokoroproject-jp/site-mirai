@@ -28,7 +28,7 @@ p{margin:0 0 12px}
 .secao{font-family:Cinzel,serif;color:var(--gold);letter-spacing:.14em;font-size:14px;margin:30px 4px 12px;display:flex;align-items:center;gap:12px}
 .secao::after{content:"";flex:1;height:1px;background:var(--line)}
 label{display:block;font-weight:600;font-size:16px;margin:14px 0 6px;color:var(--navy)}
-input,textarea{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1.5px solid #c4bdb0;border-radius:12px;background:#fff;color:var(--ink)}
+input,textarea,select{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1.5px solid #c4bdb0;border-radius:12px;background:#fff;color:var(--ink)}
 textarea{min-height:110px;resize:vertical}
 input:focus,textarea:focus{outline:3px solid #c9d6e6;border-color:var(--navy)}
 button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:16px;padding:13px 22px;border-radius:999px;border:0;background:var(--navy);color:#fff;cursor:pointer;text-decoration:none;min-height:50px}
@@ -261,8 +261,11 @@ body{background:linear-gradient(180deg,#192e45 0,#101f31 420px,#101f31);backgrou
         <div class="card">
           <h2 id="tituloFormEncontro">Colocar material de um encontro</h2>
           <input type="hidden" id="encId">
-          <label for="encNumero">Número do encontro</label>
-          <input id="encNumero" type="number" min="1" max="99" placeholder="Ex.: 1">
+          <label for="encTipo">Tipo de material</label>
+          <select id="encTipo"><option value="aula">Aula (encontro da trilha)</option><option value="consulta">Para consultar</option></select>
+          <div id="encNumeroBox"><label for="encNumero">Número do encontro</label>
+          <input id="encNumero" type="number" min="1" max="99" placeholder="Ex.: 1"></div>
+          <p class="ajuda hide" id="encConsultaInfo">Materiais para consultar aparecem depois das aulas, com o selo "Para consultar", sem número.</p>
           <label for="encTitulo">Título</label>
           <input id="encTitulo" placeholder="Ex.: Encontro 1 — O que são virtudes">
           <label for="encDesc">Texto curto (opcional)</label>
@@ -618,13 +621,20 @@ function cartaoEncontro(e, comAdmin) {
   c.append(corpo);
   return c;
 }
+let numerosUsados = [];
+function tipoEncontro(t) {
+  $("encTipo").value = t;
+  mostrar($("encNumeroBox"), t !== "consulta");
+  mostrar($("encConsultaInfo"), t === "consulta");
+}
 function ouvirEncontros(destino, comAdmin) {
   const q = query(collection(db, "formacaoEncontros"), orderBy("numero"));
   paraParar.push(onSnapshot(q, snap => {
     destino.replaceChildren();
     if (snap.empty) destino.append(el("div", { className: "card" }, el("p", { className: "vazio", textContent: "Ainda não há materiais. Eles aparecem aqui depois de cada encontro." })));
     const feitos = new Set(), trancadas = new Set();
-    snap.forEach(d => { const e = { id: d.id, ...d.data() }; (e.liberado === false ? trancadas : feitos).add(Number(e.numero)); destino.append(cartaoEncontro(e, comAdmin)); });
+    numerosUsados = [];
+    snap.forEach(d => { const e = { id: d.id, ...d.data() }; numerosUsados.push(Number(e.numero) || 0); (e.liberado === false ? trancadas : feitos).add(Number(e.numero)); destino.append(cartaoEncontro(e, comAdmin)); });
     if (!comAdmin) carregarNotas(destino);
     const t = $("trilha");
     if (t && !comAdmin) {
@@ -729,6 +739,7 @@ document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
 function limparFormEncontro() {
   ["encId", "encNumero", "encTitulo", "encDesc", "encVideo", "encExtras", "encMaterial", "encAudio", "encPagina", "encAudioArq"].forEach(i => $(i).value = "");
   $("encLiberado").checked = false;
+  tipoEncontro("aula");
   $("encAudioInfo").textContent = "Escolha o arquivo do podcast. Ele fica guardado aqui dentro e só toca para quem entrou com login e está na sua lista.";
   $("encPaginaInfo").textContent = "Escolha o arquivo da aula. Ele fica guardado aqui dentro e só abre com login.";
   $("tituloFormEncontro").textContent = "Colocar material de um encontro";
@@ -739,6 +750,7 @@ function editarEncontro(e) {
   $("encDesc").value = e.descricao || ""; $("encVideo").value = e.videoLink || ""; $("encExtras").value = e.extras || ""; $("encMaterial").value = e.materialLink || ""; $("encAudio").value = e.audioLink || "";
   $("encPagina").value = ""; $("encAudioArq").value = "";
   $("encLiberado").checked = e.liberado !== false;
+  tipoEncontro(Number(e.numero) >= 90 ? "consulta" : "aula");
   $("encAudioInfo").textContent = e.audioPartes ? "Este encontro já tem o podcast guardado aqui. Escolha um arquivo só se quiser trocar." : "Escolha o arquivo do podcast. Ele fica guardado aqui dentro e só toca para quem entrou com login e está na sua lista.";
   $("encPaginaInfo").textContent = e.pagina ? "Este encontro já tem a página da aula. Escolha um arquivo só se quiser trocar." : "Escolha o arquivo da aula. Ele fica guardado aqui dentro e só abre com login.";
   $("tituloFormEncontro").textContent = "Editar encontro";
@@ -746,7 +758,10 @@ function editarEncontro(e) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 $("cancelarEncontro").onclick = limparFormEncontro;
+$("encTipo").onchange = () => tipoEncontro($("encTipo").value);
 $("salvarEncontro").onclick = async () => {
+  if ($("encTipo").value === "consulta" && !(Number($("encNumero").value) >= 90)) $("encNumero").value = Math.max(89, ...numerosUsados) + 1;
+  if ($("encTipo").value === "aula" && Number($("encNumero").value) >= 90) return aviso($("msgEncontro"), "Para uma aula da trilha, use um número de 1 a 89.");
   const numero = Number($("encNumero").value), titulo = $("encTitulo").value.trim();
   if (!numero || !titulo) return aviso($("msgEncontro"), "Preencha o número e o título do encontro.");
   const dados = { numero, titulo, descricao: $("encDesc").value.trim(), videoLink: $("encVideo").value.trim(), extras: $("encExtras").value.trim(), materialLink: $("encMaterial").value.trim(), audioLink: $("encAudio").value.trim(), liberado: $("encLiberado").checked, atualizadoEm: serverTimestamp() };
